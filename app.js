@@ -1073,7 +1073,7 @@
     const offer = mine ? h('p', { class: 'thanks', text: T('plan.thanks') })
       : account.signedIn ? [
         h('button', { class: 'go', type: 'button', text: T('plan.buy', { price }), disabled: !account.selling, onclick: buy }),
-        h('p', { class: 'fine', text: T('plan.fine') })]
+        h('p', { class: 'fine' }, T('plan.fine') + ' ', h('a', { href: '/legal.html', text: T('plan.legal') }))]
       : [
         h('a', { class: 'google', href: '/api/auth/google' }, googleSign(), h('span', { text: T('account.signin') })),
         h('p', { class: 'fine', text: T('plan.signin') })];

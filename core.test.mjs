@@ -153,6 +153,31 @@ test('the days already played keep the questions they were played with', () => {
   assert.deepEqual(ids(12), ['eiffel-mass', 'heart-day', 'mcdo', 'heart-life', 'everest']);
 });
 
+test('questions added to the bank never change a day that was already dealt', () => {
+  // the days dealt from the 102-question bank, recorded before the questions from around the world were added
+  const ids = (day) => C.pickDaily(QUESTIONS, day, 5).map((q) => q.id);
+  assert.deepEqual(ids(14), ['life-meals', 'hen-eggs', 'elephant-pregnancy', 'concorde', 'a380']);
+  assert.deepEqual(ids(17), ['paris-marseille', 'sleep-years', 'count-billion', 'blue-whale', 'pyramid']);
+  assert.deepEqual(ids(19), ['speed-sound', 'burj', 'sun-dist', 'louvre', 'earth-in-sun']);
+  assert.deepEqual(ids(21), ['plane-speed', 'speed-light', 'tdf', 'births-day', 'genome']);
+});
+
+test('every question belongs to a bank, and joins the deal from that bank\'s first day', () => {
+  // To add questions: put them at the end of questions.js and add a bank that starts on a day not dealt yet.
+  const last = C.BANKS[C.BANKS.length - 1];
+  assert.equal(last.size, QUESTIONS.length, 'the newest bank holds every question: add a bank for the new ones');
+  for (let k = 1; k < C.BANKS.length; k++) {
+    assert.ok(C.BANKS[k].from > C.BANKS[k - 1].from && C.BANKS[k].size > C.BANKS[k - 1].size, 'bank ' + k + ' comes later and is bigger');
+    const fresh = QUESTIONS.slice(C.BANKS[k - 1].size, C.BANKS[k].size).map((q) => q.id);
+    const before = new Set();
+    for (let day = 1; day < C.BANKS[k].from; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) before.add(q.id);
+    for (const id of fresh) assert.ok(!before.has(id), id + ' is dealt before its bank starts');
+    const after = new Set();
+    for (let day = C.BANKS[k].from; day < C.BANKS[k].from + 30; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) after.add(q.id);
+    for (const id of fresh) assert.ok(after.has(id), id + ' is dealt within 30 days of joining');
+  }
+});
+
 test('from the new deal on, every day is two easy, two medium and one hard question, easiest first', () => {
   for (let day = C.NEW_DEAL_DAY; day < C.NEW_DEAL_DAY + 400; day++) {
     const round = C.pickDaily(QUESTIONS, day, 5);

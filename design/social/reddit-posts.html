@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fermi Frog — Reddit posts</title>
+<style>
+  body { font: 15px/1.5 -apple-system, system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; color: #1d2a1f; background: #f4f7f1; }
+  h1 { font-size: 20px; } h2.section { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b5d; margin-top: 32px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px #0001; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef2ec; vertical-align: top; }
+  th { background: #e6efe2; font-weight: 600; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .status { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #dde7d9; white-space: nowrap; }
+  .status.posted { background: #9fd3a6; }
+  .post { background: #fff; border-radius: 12px; padding: 16px 20px; margin: 18px 0; box-shadow: 0 1px 3px #0001; }
+  .post h3 { font-size: 16px; margin: 0 0 4px; }
+  .meta { color: #5b6b5d; font-size: 13px; margin-bottom: 10px; }
+  .field { margin: 10px 0; }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5b6b5d; }
+  pre { white-space: pre-wrap; font: inherit; background: #f4f7f1; padding: 8px 10px; border-radius: 8px; margin: 4px 0; }
+  a.btn { font-size: 13px; border-radius: 8px; padding: 6px 12px; background: #2f6b3a; color: #fff; text-decoration: none; display: inline-block; }
+  button.copy { font: inherit; font-size: 13px; border: 0; border-radius: 8px; padding: 4px 10px; cursor: pointer; background: #dde7d9; }
+  button.copied { background: #9fd3a6; }
+  .tip { font-size: 13px; color: #5b6b5d; }
+</style>
+</head>
+<body>
+<h1>🐸 Fermi Frog: Reddit</h1>
+
+<h2 class="section">Tracker</h2>
+<table id="tracker"></table>
+<p class="tip">Numbers come from your post's "Insights" on Reddit (views, upvote %, comments). Tell Claude the numbers and it updates this table.</p>
+
+<h2 class="section">Still to post</h2>
+<p class="tip">Video posts: drag in <code>design/social/fermi-frog-clip-8s.mp4</code>. If the paragraphs get glued together when you paste (like in the first post), switch the editor to "Markdown" before pasting.</p>
+<div id="posts"></div>
+
+<script>
+const LINK = 'frog.eliott.website';
+
+// The log: one row per subreddit. Claude updates the numbers when you send them.
+const posts = [
+  {
+    sub: 'playmygame', kind: 'video', date: '2026-12-04', posted: true,
+    title: "how many McDonald's are there in the world ?",
+    url: '', views: null, upvotes: null, comments: null, checked: '',
+    note: 'link went in the body, paragraphs got glued together',
+  },
+  {
+    sub: 'indiegames', kind: 'video', date: '2026-12-05',
+    title: 'guess before the clip ends: how many mcdonald\'s are there in the world?',
+    body: "this is my game. the frog only eats if the real answer is inside your range, and the narrower your range the more points you get\n\nanswer's at the end of the video. what was your guess?",
+    comment: LINK + " if you want today's 5",
+  },
+  {
+    sub: 'SideProject', kind: 'text', date: '2026-12-06',
+    title: 'you count one number every second and never sleep. how long until you hit a billion?',
+    body: "that's one of the questions in a daily game i've been building. you can't look the answers up, you just have to estimate\n\nfirst version was a text box where you typed a number. it looked like homework and nobody played it. so i rebuilt it: you drag a range instead, a frog shoots his tongue at it, and he climbs from a pond up to the moon as you score\n\n113 questions so far, 5 a day, plus a calculator and a 1 minute timer. ask me anything about how it's built\n\n(the billion one is in there, no spoilers)",
+    comment: LINK,
+  },
+  {
+    sub: 'IndieGaming', kind: 'video', date: '2026-12-07',
+    title: 'how many boulangeries are there in france?',
+    body: "it's today's question in my game, so no googling\n\nyou drag a range on a scale and a frog shoots his tongue at it. if the real number isn't in there he goes hungry. 5 questions a day, same for everyone",
+    comment: LINK,
+    why: 'On 7 Dec the boulangeries question is in the daily round (once the country-questions branch is live).',
+  },
+  {
+    sub: 'WebGames', kind: 'link', date: '2026-12-08',
+    title: "Fermi Frog - how many tennis balls does wimbledon go through in 2 weeks? guess it and a frog eats if you're close",
+    comment: "made this one, what's the question you got most wrong?",
+  },
+];
+
+const enc = encodeURIComponent;
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const day = (d) => new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const n = (v) => (v == null ? '–' : v);
+
+function submitUrl(p) {
+  if (p.kind === 'text') return `https://old.reddit.com/r/${p.sub}/submit?selftext=true&title=${enc(p.title)}&text=${enc(p.body)}`;
+  if (p.kind === 'link') return `https://old.reddit.com/r/${p.sub}/submit?url=${enc('https://' + LINK)}&title=${enc(p.title)}`;
+  return `https://www.reddit.com/r/${p.sub}/submit/?type=MEDIA`;
+}
+
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.classList.add('copied'); btn.textContent = 'copied ✓';
+  setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'copy'; }, 1500);
+}
+
+document.getElementById('tracker').innerHTML =
+  '<tr><th>Day</th><th>Subreddit</th><th>Title</th><th>Status</th><th class="num">Views</th><th class="num">Upvotes</th><th class="num">Comments</th></tr>' +
+  posts.map((p) => `<tr>
+    <td>${day(p.date)}</td>
+    <td>${p.url ? `<a href="${esc(p.url)}" target="_blank">r/${p.sub}</a>` : 'r/' + p.sub}</td>
+    <td>${esc(p.title)}${p.note ? `<div class="tip">${esc(p.note)}</div>` : ''}</td>
+    <td><span class="status ${p.posted ? 'posted' : ''}">${p.posted ? 'posted' : 'planned'}</span>${p.checked ? `<div class="tip">checked ${esc(p.checked)}</div>` : ''}</td>
+    <td class="num">${n(p.views)}</td><td class="num">${n(p.upvotes)}</td><td class="num">${n(p.comments)}</td>
+  </tr>`).join('');
+
+function field(label, text) {
+  return `<div class="field"><span class="label">${label}</span> <button class="copy" data-text="${esc(text)}">copy</button><pre>${esc(text)}</pre></div>`;
+}
+
+const root = document.getElementById('posts');
+for (const p of posts.filter((p) => !p.posted)) {
+  const note = p.kind === 'video' ? 'Video post: copy the title and body, drag the clip in.'
+            : p.kind === 'text' ? 'Text post: the button fills in the title and text. Check them, then click Post.'
+            : 'Link post: the button fills in the link and title. Check them, then click Post.';
+  const el = document.createElement('div');
+  el.className = 'post';
+  el.innerHTML = `
+    <h3>${day(p.date)}: r/${p.sub}</h3>
+    <div class="meta">${note}${p.why ? '<br>' + esc(p.why) : ''}</div>
+    <a class="btn" target="_blank" href="${submitUrl(p)}">open post form</a>
+    ${field('Title', p.title)}${p.body ? field('Body', p.body) : ''}${field('First comment', p.comment)}`;
+  el.querySelectorAll('button.copy').forEach((b) => (b.onclick = () => copy(b.dataset.text, b)));
+  root.append(el);
+}
+</script>
+</body>
+</html>

@@ -12,7 +12,8 @@
      source  where the number comes from
 
    The first 41 entries are the bank the game started with: keep them first and in this order, because the days
-   already played were dealt from them (core.js, oldDeal). To add a question, add an entry at the end. `node --test` checks that it is complete. */
+   already played were dealt from them (core.js, oldDeal). To add a question, add an entry at the end and a bank
+   for it in core.js (BANKS), so the days already dealt keep their questions. `node --test` checks that it is complete. */
 (function (root) {
   'use strict';
 
@@ -779,6 +780,83 @@
       answer: 4.02e13, text: 'About 40 trillion km',
       how: 'Its light takes 4.2 years to arrive, and light covers 9.5 trillion km in a year. 4.2 × 9.5 ≈ 40 trillion.',
       source: 'Proxima Centauri: 4.25 light-years.',
+    },
+    {
+      id: 'boulangeries', level: 2, short: 'Bakeries in France',
+      q: 'How many bakeries (boulangeries) are there in France?',
+      answer: 35000, text: 'About 35,000 bakeries',
+      how: 'France has about 35,000 towns and villages, and a big city has hundreds of bakeries. Many villages have none, so about one bakery for every 2,000 people. 68 million ÷ 2,000 ≈ 34,000.',
+      source: 'French bakers’ confederation (CNBPF): about 33,000 businesses running 35,000 shops.',
+    },
+    {
+      id: 'poland-parishes', level: 2, short: 'Catholic parishes in Poland',
+      q: 'How many Catholic parishes are there in Poland?',
+      answer: 10350, text: 'About 10,350 parishes',
+      how: 'Poland has about 37 million people, and most are Catholic. If one parish serves about 3,500 people: 37 million ÷ 3,500 ≈ 10,500.',
+      source: 'Institute for Catholic Church Statistics, 2021: 10,352 parishes.',
+    },
+    {
+      id: 'mcdo-usa', level: 2, short: 'McDonald’s in the United States',
+      q: 'How many McDonald’s restaurants are there in the United States?',
+      answer: 13557, text: 'About 13,500 restaurants',
+      how: 'The US has about 340 million people. If one McDonald’s serves about 25,000 people: 340 million ÷ 25,000 ≈ 13,600.',
+      source: 'McDonald’s, restaurants by market, end of 2024: 13,557.',
+    },
+    {
+      id: 'pizzerias-italy', level: 2, short: 'Pizzerias in Italy',
+      q: 'How many pizzerias are there in Italy?',
+      answer: 34406, text: 'About 34,000 pizzerias',
+      how: 'Italy has about 59 million people. If one pizzeria serves about 1,700 people: 59 million ÷ 1,700 ≈ 35,000.',
+      source: 'CGA by NIQ, Guida Horeca Italia, 2024: 34,406.',
+    },
+    {
+      id: 'pubs-uk', level: 2, short: 'Pubs in the United Kingdom',
+      q: 'How many pubs are there in the United Kingdom?',
+      answer: 45000, text: 'About 45,000 pubs',
+      how: 'The UK has about 69 million people. If one pub serves about 1,500 people: 69 million ÷ 1,500 ≈ 46,000. In 2002 there were 60,000.',
+      source: 'British Beer and Pub Association, 2024.',
+    },
+    {
+      id: 'vending-japan', level: 2, short: 'Vending machines in Japan',
+      q: 'How many vending machines are there in Japan?',
+      answer: 3.97e6, text: 'About 4 million machines',
+      how: 'Japan has about 124 million people. One machine for every 30 people: 124 million ÷ 30 ≈ 4 million. Half of them sell drinks.',
+      source: 'Yano Research Institute, 2022: about 3.97 million.',
+    },
+    {
+      id: 'sheep-nz', level: 1, short: 'Sheep in New Zealand',
+      q: 'How many sheep are there in New Zealand?',
+      answer: 23.6e6, text: 'About 23.6 million sheep',
+      how: 'New Zealand has about 5.3 million people, and more than four sheep for each of them. 5.3 million × 4.5 ≈ 24 million. In 1982 there were 70 million.',
+      source: 'Stats NZ, June 2024.',
+    },
+    {
+      id: 'bikes-nl', level: 1, short: 'Bicycles in the Netherlands',
+      q: 'How many bicycles are there in the Netherlands?',
+      answer: 24.1e6, text: 'About 24 million bicycles',
+      how: 'The Netherlands has about 18 million people, and more bikes than people: about 1.3 each. 18 million × 1.3 ≈ 23 million.',
+      source: 'RAI Vereniging and KiM (Dutch transport institute), 2023.',
+    },
+    {
+      id: 'starbucks-china', level: 3, short: 'Starbucks in China',
+      q: 'How many Starbucks coffee shops are there in China?',
+      answer: 8000, text: 'About 8,000 shops',
+      how: 'The first one opened in Beijing in 1999. Opening about 300 a year for 26 years: 300 × 26 ≈ 7,800.',
+      source: 'Starbucks China, 2025.',
+    },
+    {
+      id: 'lakes-finland', level: 3, short: 'Lakes in Finland',
+      q: 'How many lakes bigger than 500 m² are there in Finland?',
+      answer: 187888, text: 'About 188,000 lakes',
+      how: 'Finland is about 340,000 km², and a tenth of it is water. If a lake takes up about 0.2 km² on average: 34,000 ÷ 0.2 ≈ 170,000.',
+      source: 'Finnish lake survey: 187,888 lakes over 500 m².',
+    },
+    {
+      id: 'islands-sweden', level: 3, short: 'Islands in Sweden',
+      q: 'How many islands does Sweden have?',
+      answer: 267570, text: 'About 267,000 islands',
+      how: 'Sweden’s coast and lakes are full of small rocky islands, counted down to 25 m². Its Stockholm archipelago alone has about 30,000. Count about ten coasts and lake areas like it: ≈ 300,000.',
+      source: 'Geografiska Annaler (2005): 267,570 islands. More than any other country.',
     },
   ];
 })(typeof globalThis !== 'undefined' ? globalThis : this);

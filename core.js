@@ -189,16 +189,30 @@
   // Each level is its own deck. When a deck runs out it is reshuffled, but the half dealt last goes back
   // under the half dealt first, so a question never returns a few days after it was played.
   const MIX = [[1, 2], [2, 2], [3, 1]]; // [level, how many a day]
-  function levelDeal(questions, level, perDay, n) {
-    const cards = questions.filter((q) => q.level === level);
+  // New questions go in a new bank that starts on a day not dealt yet, like a fresh deck instead of cards
+  // shuffled into the one being dealt: the days before it keep their questions. `size` is how many of the
+  // first questions in questions.js the bank holds.
+  const BANKS = [
+    { from: NEW_DEAL_DAY, size: 102 },
+    { from: 22, size: 113 }, // 7 Dec 2026: questions from around the world
+  ];
+  function levelDeal(questions, level, perDay, day) {
+    let k = BANKS.length - 1;
+    while (k > 0 && day < BANKS[k].from) k--;
+    const cards = questions.slice(0, BANKS[k].size).filter((q) => q.level === level);
     const days = Math.max(1, Math.floor(cards.length / perDay));
+    const n = day - BANKS[k].from;
     const cycle = Math.floor(n / days);
-    // before the first shuffle, the "half dealt last" is what the old deal gave on its last three days
+    // before the first shuffle, the "half dealt last" is what the deal before this bank gave on its last days
     let recent = new Set();
-    for (let day = NEW_DEAL_DAY - 3; day < NEW_DEAL_DAY; day++) for (const q of oldDeal(questions, day, ROUND)) recent.add(q.id);
+    if (k === 0) {
+      for (let d = NEW_DEAL_DAY - 3; d < NEW_DEAL_DAY; d++) for (const q of oldDeal(questions, d, ROUND)) recent.add(q.id);
+    } else {
+      for (let d = BANKS[k].from - Math.ceil(days / 2); d < BANKS[k].from; d++) for (const q of levelDeal(questions, level, perDay, d)) recent.add(q.id);
+    }
     let deck = [];
     for (let c = 0; c <= cycle; c++) {
-      const mixed = shuffle(cards, hashString('fermi-level-' + level + '-cycle-' + c));
+      const mixed = shuffle(cards, hashString('fermi-level-' + level + (k ? '-bank-' + k : '') + '-cycle-' + c));
       deck = mixed.filter((q) => !recent.has(q.id)).concat(mixed.filter((q) => recent.has(q.id)));
       recent = new Set(deck.slice(Math.ceil(days / 2) * perDay).map((q) => q.id));
     }
@@ -209,7 +223,7 @@
   // The questions of a day, the same for everyone. (`count` only matters to the old deal: the mix makes a round.)
   function pickDaily(questions, day, count) {
     if (day < NEW_DEAL_DAY) return oldDeal(questions, day, count);
-    return MIX.flatMap(([level, perDay]) => levelDeal(questions, level, perDay, day - NEW_DEAL_DAY));
+    return MIX.flatMap(([level, perDay]) => levelDeal(questions, level, perDay, day));
   }
 
   /* ---------- names and sharing ---------- */
@@ -244,7 +258,7 @@
 
   root.FermiCore = {
     NAME, ROUND, WIDTHS, POINTS, MAX_SCORE, ZONES, AVATARS, SUPPORTER_AVATARS, cleanAvatar,
-    TIME_LIMIT, ESCAPED, NEW_DEAL_DAY,
+    TIME_LIMIT, ESCAPED, NEW_DEAL_DAY, BANKS,
     formatAmount, compactAmount, roundSig, localeOf: (lang) => numbersOf(lang).locale,
     pointsForRatio, rangeFor, scoreRange, secondsLeft, zoneFor,
     hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily,

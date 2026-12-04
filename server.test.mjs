@@ -49,6 +49,18 @@ test('the server gives the game pages, and nothing else', async () => {
   });
 });
 
+test('the legal notice says who sells, and at what terms', async () => {
+  await withServer(async (base) => {
+    const res = await fetch(base + '/legal.html');
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /text\/html/);
+    const page = await res.text();
+    for (const must of [/SIRET/, /Entrepreneur individuel/, /293 B/, /Vercel/, /refund/i, /href="\/privacy\.html"/, /href="\/"/]) assert.match(page, must);
+    const P = globalThis.FermiProfile.PLAN; // the price on the page is the price the game charges
+    assert.match(page, new RegExp('\\b' + P.cents / 100 + ' euros'));
+  });
+});
+
 test('post a score, then read the board', async () => {
   await withServer(async (base) => {
     const posted = await (await fetch(base + '/api/scores', score('player-aaaa-0000-0001', 'Léa'))).json();

@@ -249,6 +249,7 @@ h2:focus { outline: none; }
 .steps li { counter-increment: step; padding: 0.35rem 0.3rem 0.45rem; border-radius: 7px; background: rgb(247 243 227 / 0.1); text-align: center; font-size: 1.1rem; line-height: 1; }
 .steps li::before { content: counter(step); display: block; font-size: 1.6rem; color: var(--yellow); }
 .fine { font-size: 1.05rem; text-align: center; opacity: 0.8; }
+.fine a { color: var(--yellow); } /* the legal notice link under the buy button */
 
 /* ---------- the climb: result and leaderboard ---------- */
 

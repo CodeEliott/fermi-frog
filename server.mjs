@@ -32,6 +32,7 @@ const PAGES = {
   '/privacy.html': ['privacy.html', 'text/html; charset=utf-8'],
   '/legal.html': ['legal.html', 'text/html; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
+  '/fonts/jersey-20.woff2': ['fonts/jersey-20.woff2', 'font/woff2'],
   '/boot.js': ['boot.js', 'text/javascript; charset=utf-8'],
   '/core.js': ['core.js', 'text/javascript; charset=utf-8'],
   '/profile.js': ['profile.js', 'text/javascript; charset=utf-8'],
@@ -51,8 +52,8 @@ const PAGES = {
 const PICTURE = /^\/img\/(frog|frog-plain|anim|pond|bugs|world|perch|badge|ui)\/([a-z0-9-]+)\.(webp|png|jpg)$/;
 const PICTURE_TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' };
 
-// The page may run only its own code. Fonts come from Google Fonts.
-const CSP = "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+// The page may run only its own code, with its own fonts.
+const CSP = "default-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
 // Scores in one JSON file. Good for one computer; a hosted game needs a real database.
 export function fileStore(path) {

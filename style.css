@@ -2,6 +2,13 @@
    A handheld game: the world on top (the scene), the controls below (the deck).
    Everything borrows from the frog stickers: dark navy outlines, flat bright colours, chunky pixels. */
 
+/* The pixel lettering, served from our own site (licence in fonts/OFL.txt). The latin set covers French and Spanish. */
+@font-face {
+  font-family: "Jersey 20";
+  src: url("fonts/jersey-20.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root, [data-colour="pond"] {
   --navy: #1B2340;      /* the frog's outline colour: borders and text on light */
   --night: #0E1428;     /* under the buttons, behind the game */

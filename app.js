@@ -337,7 +337,7 @@
   function outcome(i) {
     const q = game.qs[i];
     const [low, high] = game.ranges[i];
-    return { q, low, high, score: C.scoreRange(low, high, q.answer) };
+    return { q, low, high, score: C.scoreRange(low, high, q.answer, today) };
   }
 
   function total() {
@@ -719,11 +719,13 @@
         await climb(before, before + o.score.points);
       } else {
         stage.pose('panic');
-        rangeLine.textContent = T(timedOut ? 'play.timeup' : 'play.missed');
+        rangeLine.textContent = o.score.near ? T('play.near', { n: o.score.points }) : T(timedOut ? 'play.timeup' : 'play.missed');
+        if (o.score.near) showPop('+' + o.score.points);
         const side = landing.x > screen.clientWidth / 2 ? -80 : screen.clientWidth + 80;
         await flyMove(landing, { x: side, y: landing.y - 260 }, 650, 'ease-in');
         fly.hidden = true;
-        drawHud(before);
+        if (o.score.near) await climb(before, before + o.score.points);
+        else drawHud(before);
       }
 
       const words = said(o.q);
@@ -915,7 +917,7 @@
         stage ? null : head,
         h('ul', { class: 'catches', 'aria-label': T('end.flies') },
           rows.map((o) => h('li', { class: o.score.hit ? 'caught' : 'missed', title: said(o.q).short + ' = ' + said(o.q).text,
-            text: o.score.hit ? '+' + o.score.points : T('end.miss') }))),
+            text: o.score.points ? '+' + o.score.points : T('end.miss') }))),
         daily ? boardSection(tree) : null,
         shareBox,
         h('div', { class: 'pair' },
@@ -933,7 +935,7 @@
     let mine = null;
     if (done) {
       const qs = C.pickDaily(QUESTIONS, today, ROUND);
-      mine = C.sum(store.days[today].ranges.map((r, i) => C.scoreRange(r[0], r[1], qs[i].answer).points));
+      mine = C.sum(store.days[today].ranges.map((r, i) => C.scoreRange(r[0], r[1], qs[i].answer, today).points));
     }
     const tree = makeTree(mine);
     // On a computer, like the result: a wide scene of the player's frog (at its height once today's round is done),
@@ -1021,7 +1023,7 @@
       h('button', { class: 'home-link', type: 'button', text: '◀ ' + T('end.home'), onclick: showHome })));
     const scoreOf = (day) => {
       const qs = C.pickDaily(QUESTIONS, day, ROUND);
-      return C.sum(store.days[day].ranges.map((r, i) => C.scoreRange(r[0], r[1], qs[i].answer).points));
+      return C.sum(store.days[day].ranges.map((r, i) => C.scoreRange(r[0], r[1], qs[i].answer, day).points));
     };
     const days = [];
     for (let day = today - 1; day >= 1; day--) {

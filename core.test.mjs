@@ -107,6 +107,24 @@ test('scoreRange: a catch scores, a miss scores nothing', () => {
   assert.equal(tooLow.off, 3);
 });
 
+test('scoreRange: from day 26, a near miss (within 3 times) still earns a few points', () => {
+  const day = C.NEAR_MISS_DAY;
+  assert.equal(day, 26, '11 Dec 2026');
+  // the range 100–200; the answer 3 times above or below it is near, a bit more is not
+  assert.deepEqual(C.scoreRange(100, 200, 600, day), { hit: false, points: C.NEAR_POINTS, ratio: 2, side: 'low', off: 3, near: true });
+  assert.equal(C.scoreRange(100, 200, 34, day).points, C.NEAR_POINTS, 'too high, but near');
+  assert.equal(C.scoreRange(100, 200, 601, day).points, 0, 'more than 3 times off: nothing');
+  assert.equal(C.scoreRange(100, 200, 601, day).near, undefined);
+  assert.ok(C.NEAR_POINTS > 0 && C.NEAR_POINTS < Math.min(...C.POINTS), 'a catch always pays more than a near miss');
+  assert.equal(C.scoreRange(...C.ESCAPED, 1, day).points, 0, 'a fly that escaped on time still earns nothing');
+  assert.equal(C.scoreRange(1, 101, 300, day).points, 0, 'a range too wide to score earns nothing when near either');
+});
+
+test('scoreRange: days before 26 keep the old rule, so past scores do not change', () => {
+  assert.equal(C.scoreRange(100, 200, 600, C.NEAR_MISS_DAY - 1).points, 0);
+  assert.equal(C.scoreRange(100, 200, 600).points, 0, 'no day given: the old rule');
+});
+
 test('scoreRange: the edges of the range count as inside', () => {
   assert.equal(C.scoreRange(100, 200, 100).hit, true);
   assert.equal(C.scoreRange(100, 200, 200).hit, true);
@@ -160,6 +178,15 @@ test('questions added to the bank never change a day that was already dealt', ()
   assert.deepEqual(ids(17), ['paris-marseille', 'sleep-years', 'count-billion', 'blue-whale', 'pyramid']);
   assert.deepEqual(ids(19), ['speed-sound', 'burj', 'sun-dist', 'louvre', 'earth-in-sun']);
   assert.deepEqual(ids(21), ['plane-speed', 'speed-light', 'tdf', 'births-day', 'genome']);
+  // the days dealt from the 113-question bank, recorded before the 25 hard questions were added
+  assert.deepEqual(ids(22), ['countries', 'blinks-day', 'boulangeries', 'full-moons', 'lakes-finland']);
+  assert.deepEqual(ids(23), ['life-days', 'china-pop', 'poland-parishes', 'walk-equator', 'voyager']);
+  assert.deepEqual(ids(24), ['deepest', 'dinosaurs', 'universe', 'hair', 'birds']);
+  assert.deepEqual(ids(25), ['day-minutes', 'week-hours', 'titanic', 'heart-life', 'islands-sweden']);
+});
+
+test('the hard deck lasts at least six weeks', () => {
+  assert.ok(QUESTIONS.filter((q) => q.level === 3).length >= 42);
 });
 
 test('every question belongs to a bank, and joins the deal from that bank\'s first day', () => {
@@ -172,9 +199,20 @@ test('every question belongs to a bank, and joins the deal from that bank\'s fir
     const before = new Set();
     for (let day = 1; day < C.BANKS[k].from; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) before.add(q.id);
     for (const id of fresh) assert.ok(!before.has(id), id + ' is dealt before its bank starts');
-    const after = new Set();
-    for (let day = C.BANKS[k].from; day < C.BANKS[k].from + 30; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) after.add(q.id);
-    for (const id of fresh) assert.ok(after.has(id), id + ' is dealt within 30 days of joining');
+    // each level is its own deck, so a new question comes up within one pass through its level's deck
+    const perDay = { 1: 2, 2: 2, 3: 1 };
+    // (a newer bank that starts before that pass ends reshuffles the deck: then one pass through the newer deck)
+    const pass = (b, level) => Math.ceil(QUESTIONS.slice(0, C.BANKS[b].size).filter((q) => q.level === level).length / perDay[level]);
+    const deadline = (level) => {
+      let b = k;
+      while (b + 1 < C.BANKS.length && C.BANKS[b + 1].from < C.BANKS[b].from + pass(b, level)) b++;
+      return C.BANKS[b].from + pass(b, level);
+    };
+    const firstDay = {};
+    for (let day = C.BANKS[k].from + 120; day >= C.BANKS[k].from; day--) for (const q of C.pickDaily(QUESTIONS, day, 5)) firstDay[q.id] = day;
+    for (const q of QUESTIONS.filter((q) => fresh.includes(q.id))) {
+      assert.ok(firstDay[q.id] < deadline(q.level), q.id + ' is dealt within one pass through its deck');
+    }
   }
 });
 

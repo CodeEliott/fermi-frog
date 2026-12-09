@@ -111,13 +111,23 @@
     return [Math.pow(10, centre - half), Math.pow(10, centre + half)];
   }
 
+  // From this day (11 Dec 2026) a near miss earns a few points: the answer at most NEAR times outside the range.
+  // The days before keep the old rule, because a saved round is scored again each time it is shown.
+  const NEAR_MISS_DAY = 26;
+  const NEAR = 3;
+  const NEAR_POINTS = 5; // less than the smallest catch, so a catch always pays more
+
   // Did the answer land inside [low, high]? If not, by how many times did the range miss?
-  function scoreRange(low, high, truth) {
+  // `day` is the round's day number: it says which rule applies. Without it, the old rule (no near misses).
+  function scoreRange(low, high, truth, day = 0) {
     const ratio = high / low;
     if (low === ESCAPED[0] && high === ESCAPED[1]) return { hit: false, points: 0, ratio, escaped: true };
     const slack = 1e-9; // the edges count as inside
-    if (truth < low * (1 - slack)) return { hit: false, points: 0, ratio, side: 'high', off: low / truth };
-    if (truth > high * (1 + slack)) return { hit: false, points: 0, ratio, side: 'low', off: truth / high };
+    const miss = (side, off) => (day >= NEAR_MISS_DAY && off <= NEAR * (1 + slack) && pointsForRatio(ratio) > 0
+      ? { hit: false, points: NEAR_POINTS, ratio, side, off, near: true }
+      : { hit: false, points: 0, ratio, side, off });
+    if (truth < low * (1 - slack)) return miss('high', low / truth);
+    if (truth > high * (1 + slack)) return miss('low', truth / high);
     return { hit: true, points: pointsForRatio(ratio), ratio };
   }
 
@@ -195,10 +205,13 @@
   const BANKS = [
     { from: NEW_DEAL_DAY, size: 102 },
     { from: 22, size: 113 }, // 7 Dec 2026: questions from around the world
+    { from: 26, size: 138 }, // 11 Dec 2026: 25 more hard questions
   ];
   function levelDeal(questions, level, perDay, day) {
+    // the newest bank that has started and brought cards of this level: a bank of hard questions leaves the other decks alone
+    const brings = (b) => questions.slice(BANKS[b - 1].size, BANKS[b].size).some((q) => q.level === level);
     let k = BANKS.length - 1;
-    while (k > 0 && day < BANKS[k].from) k--;
+    while (k > 0 && (day < BANKS[k].from || !brings(k))) k--;
     const cards = questions.slice(0, BANKS[k].size).filter((q) => q.level === level);
     const days = Math.max(1, Math.floor(cards.length / perDay));
     const n = day - BANKS[k].from;
@@ -258,7 +271,7 @@
 
   root.FermiCore = {
     NAME, ROUND, WIDTHS, POINTS, MAX_SCORE, ZONES, AVATARS, SUPPORTER_AVATARS, cleanAvatar,
-    TIME_LIMIT, ESCAPED, NEW_DEAL_DAY, BANKS,
+    TIME_LIMIT, ESCAPED, NEW_DEAL_DAY, BANKS, NEAR_MISS_DAY, NEAR, NEAR_POINTS,
     formatAmount, compactAmount, roundSig, localeOf: (lang) => numbersOf(lang).locale,
     pointsForRatio, rangeFor, scoreRange, secondsLeft, zoneFor,
     hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily,

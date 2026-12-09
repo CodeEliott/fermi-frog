@@ -86,7 +86,7 @@ export function createBoard(store, options = {}) {
     if (!entry) {
       if (entries.length >= maxPerDay) return { status: 409, error: 'The leaderboard for this round is full.' };
       const questions = C.pickDaily(QUESTIONS, day, C.ROUND);
-      const pts = questions.map((q, i) => C.scoreRange(ranges[i][0], ranges[i][1], q.answer).points);
+      const pts = questions.map((q, i) => C.scoreRange(ranges[i][0], ranges[i][1], q.answer, day).points);
       entry = { id: randomBytes(6).toString('hex'), player, name, avatar, pts, total: C.sum(pts), at: now, ...(gold ? { gold: true } : {}) };
       await store.add(day, entry);
     }

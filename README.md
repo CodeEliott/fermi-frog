@@ -20,7 +20,7 @@ You cannot know the answer, but you can reason your way to the right size.
 
 1. **Drag the scale.** Each step to the right is ten times more, so 1 and 1 trillion fit on one strip.
 2. **Pick a width.** Five widths, from 100 times wide (10 points) to 1.3 times wide (100 points).
-3. **Catch the fly.** The fly lands on the true answer. Inside your range: the frog eats it and climbs.
+3. **Catch the fly.** The fly lands on the true answer. Inside your range: the frog eats it and climbs. Within 3 times of it: a near miss, still worth 5 points.
 
 Each question has a one-minute stopwatch: at zero, the fly escapes. A small calculator helps with the sums, and its
 result can be put on the scale with one press. Every day deals two easy questions, two medium ones and a hard one,

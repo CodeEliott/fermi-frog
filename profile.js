@@ -50,7 +50,7 @@
       const ranges = saved && Array.isArray(saved.ranges) ? saved.ranges : [];
       if (ranges.length < C.ROUND) continue;
       const round = C.pickDaily(questions, Number(day), C.ROUND);
-      const total = C.sum(round.map((q, i) => C.scoreRange(ranges[i][0], ranges[i][1], q.answer).points));
+      const total = C.sum(round.map((q, i) => C.scoreRange(ranges[i][0], ranges[i][1], q.answer, Number(day)).points));
       played++;
       best = Math.max(best, total);
       reached[C.ZONES.indexOf(C.zoneFor(total))] = true;
@@ -70,7 +70,7 @@
       const ranges = saved && Array.isArray(saved.ranges) ? saved.ranges : [];
       if (ranges.length < C.ROUND) continue;
       C.pickDaily(questions, Number(day), C.ROUND).forEach((q, i) => {
-        const s = C.scoreRange(ranges[i][0], ranges[i][1], q.answer);
+        const s = C.scoreRange(ranges[i][0], ranges[i][1], q.answer, Number(day));
         out.flies++;
         points += s.points;
         if (s.hit) out.caught++;

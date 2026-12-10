@@ -23,8 +23,9 @@ You cannot know the answer, but you can reason your way to the right size.
 3. **Catch the fly.** The fly lands on the true answer. Inside your range: the frog eats it and climbs. Within 3 times of it: a near miss, still worth 5 points.
 
 Each question has a one-minute stopwatch: at zero, the fly escapes. A small calculator helps with the sums, and its
-result can be put on the scale with one press. Every day deals two easy questions, two medium ones and a hard one,
-from a bank of 102, so no question comes back for at least 10 days.
+result can be put on the scale with one press. Every day deals one easy question, three medium ones and a hard one,
+from a bank of about 200, so no question comes back for at least two weeks. Practice deals the questions you have not
+practised yet first, and never today's.
 
 | Height | 0 | 100 | 200 | 300 | 400 | 500 |
 |---|---|---|---|---|---|---|

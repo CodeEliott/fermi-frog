@@ -307,9 +307,14 @@
     if (game.ranges.length < ROUND) showPlay(); else showEnd();
   }
 
+  // Practice remembers, on this device, which questions it has dealt, so it deals the ones not played yet first.
   function startPractice() {
     const seed = C.hashString('practice' + Math.random());
-    game = { mode: 'practice', qs: C.shuffle(QUESTIONS, seed).slice(0, ROUND), ranges: [] };
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(STORE_KEY + '-practice') || '[]'); } catch (e) { /* private window: no memory */ }
+    const dealt = C.practiceDeal(QUESTIONS, today, Array.isArray(seen) ? seen : [], seed);
+    try { localStorage.setItem(STORE_KEY + '-practice', JSON.stringify(dealt.seen)); } catch (e) { /* same */ }
+    game = { mode: 'practice', qs: dealt.qs, ranges: [] };
     showPlay();
   }
 

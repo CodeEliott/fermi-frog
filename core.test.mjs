@@ -183,6 +183,7 @@ test('questions added to the bank never change a day that was already dealt', ()
   assert.deepEqual(ids(23), ['life-days', 'china-pop', 'poland-parishes', 'walk-equator', 'voyager']);
   assert.deepEqual(ids(24), ['deepest', 'dinosaurs', 'universe', 'hair', 'birds']);
   assert.deepEqual(ids(25), ['day-minutes', 'week-hours', 'titanic', 'heart-life', 'islands-sweden']);
+  assert.deepEqual(ids(26), ['world-pop', 'sheep-nz', 'sec-year', 'mcdo', 'alveoli']);
 });
 
 test('the hard deck lasts at least six weeks', () => {
@@ -200,9 +201,9 @@ test('every question belongs to a bank, and joins the deal from that bank\'s fir
     for (let day = 1; day < C.BANKS[k].from; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) before.add(q.id);
     for (const id of fresh) assert.ok(!before.has(id), id + ' is dealt before its bank starts');
     // each level is its own deck, so a new question comes up within one pass through its level's deck
-    const perDay = { 1: 2, 2: 2, 3: 1 };
+    const perDay = (level, day) => C.mixFor(day).find(([l]) => l === level)[1];
     // (a newer bank that starts before that pass ends reshuffles the deck: then one pass through the newer deck)
-    const pass = (b, level) => Math.ceil(QUESTIONS.slice(0, C.BANKS[b].size).filter((q) => q.level === level).length / perDay[level]);
+    const pass = (b, level) => Math.ceil(QUESTIONS.slice(0, C.BANKS[b].size).filter((q) => q.level === level).length / perDay(level, C.BANKS[b].from));
     const deadline = (level) => {
       let b = k;
       while (b + 1 < C.BANKS.length && C.BANKS[b + 1].from < C.BANKS[b].from + pass(b, level)) b++;
@@ -219,7 +220,8 @@ test('every question belongs to a bank, and joins the deal from that bank\'s fir
 test('from the new deal on, every day is two easy, two medium and one hard question, easiest first', () => {
   for (let day = C.NEW_DEAL_DAY; day < C.NEW_DEAL_DAY + 400; day++) {
     const round = C.pickDaily(QUESTIONS, day, 5);
-    assert.deepEqual(round.map((q) => q.level), [1, 1, 2, 2, 3], 'day ' + day);
+    // from 12 Dec 2026 (day 27): one easy, three medium, one hard
+    assert.deepEqual(round.map((q) => q.level), day < 27 ? [1, 1, 2, 2, 3] : [1, 2, 2, 2, 3], 'day ' + day);
     assert.equal(new Set(round.map((q) => q.id)).size, 5, 'day ' + day + ' has five different questions');
   }
 });
@@ -245,6 +247,61 @@ test('the new deal gives 20 days without any repeat', () => {
       seen.add(q.id);
     }
   }
+});
+
+
+const RETIRED = ['week-hours', 'day-minutes', 'year-minutes', 'life-days', 'piano-keys', 'bones', 'countries', 'france-pop',
+  'china-pop', 'earth-round', 'speed-light', 'plane-alt', 'iss-alt', 'earth-age', 'everest', 'deepest', 'moon-dist', 'mont-blanc'];
+
+test('from 12 Dec 2026 the dullest easy questions are no longer dealt, and no question comes back within 2 weeks', () => {
+  const lastSeen = new Map();
+  for (let day = 27; day < 27 + 400; day++) {
+    for (const q of C.pickDaily(QUESTIONS, day, 5)) {
+      assert.ok(!RETIRED.includes(q.id), q.id + ' is retired but dealt on day ' + day);
+      if (lastSeen.has(q.id)) assert.ok(day - lastSeen.get(q.id) >= 14, q.id + ' comes back after ' + (day - lastSeen.get(q.id)) + ' days');
+      lastSeen.set(q.id, day);
+    }
+  }
+});
+
+test('the decks from 12 Dec 2026: easy and hard last about two months, medium about four weeks', () => {
+  const count = (level) => QUESTIONS.filter((q) => q.level === level && !RETIRED.includes(q.id)).length;
+  assert.ok(count(1) >= 60, 'easy: ' + count(1));
+  assert.ok(count(2) >= 3 * 27, 'medium: ' + count(2));
+  assert.ok(count(3) >= 58, 'hard: ' + count(3));
+});
+
+test('practice deals the day\'s mix, never today\'s questions, and no repeat until a level is used up', () => {
+  const day = 30;
+  const today = new Set(C.pickDaily(QUESTIONS, day, 5).map((q) => q.id));
+  const played = { 1: [], 2: [], 3: [] };
+  let seen = [];
+  for (let n = 0; n < 15; n++) {
+    const dealt = C.practiceDeal(QUESTIONS, day, seen, 1000 + n);
+    assert.deepEqual(dealt.qs.map((q) => q.level), [1, 2, 2, 2, 3]);
+    for (const q of dealt.qs) {
+      assert.ok(!today.has(q.id), q.id + ' is one of today\'s questions');
+      assert.ok(!RETIRED.includes(q.id), q.id + ' is retired');
+      assert.ok(!played[q.level].includes(q.id), q.id + ' repeats in practice before its level is used up');
+      played[q.level].push(q.id);
+    }
+    seen = dealt.seen;
+  }
+});
+
+test('practice starts a level over once every question of it has been played', () => {
+  const day = 30;
+  const pool = (level) => QUESTIONS.filter((q) => q.level === level && !RETIRED.includes(q.id)).length;
+  let seen = [];
+  const hard = [];
+  for (let n = 0; n < pool(3) + 5; n++) {
+    const dealt = C.practiceDeal(QUESTIONS, day, seen, 7 + n);
+    assert.equal(dealt.qs.length, 5, 'always five questions');
+    hard.push(dealt.qs[4].id);
+    seen = dealt.seen;
+  }
+  const firstPass = hard.slice(0, pool(3) - 1); // today's hard question is never dealt
+  assert.equal(new Set(firstPass).size, firstPass.length, 'every hard question once before any comes back');
 });
 
 test('a fly that escaped when the time ran out is a real range that never scores', () => {

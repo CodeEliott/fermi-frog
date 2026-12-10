@@ -202,17 +202,45 @@
   // New questions go in a new bank that starts on a day not dealt yet, like a fresh deck instead of cards
   // shuffled into the one being dealt: the days before it keep their questions. `size` is how many of the
   // first questions in questions.js the bank holds.
+  // A bank may also change the day's mix (`mix`, from its first day on) and stop dealing questions (`drop`, ids):
+  // the days before it keep theirs.
   const BANKS = [
     { from: NEW_DEAL_DAY, size: 102 },
     { from: 22, size: 113 }, // 7 Dec 2026: questions from around the world
     { from: 26, size: 138 }, // 11 Dec 2026: 25 more hard questions
+    { // 12 Dec 2026: 79 more interesting questions, one easy and three medium a day, and the dullest easy ones retire
+      from: 27, size: 217, mix: [[1, 1], [2, 3], [3, 1]],
+      drop: ['week-hours', 'day-minutes', 'year-minutes', 'life-days', 'piano-keys', 'bones', 'countries', 'france-pop',
+        'china-pop', 'earth-round', 'speed-light', 'plane-alt', 'iss-alt', 'earth-age', 'everest', 'deepest',
+        'moon-dist', 'mont-blanc'],
+    },
   ];
-  function levelDeal(questions, level, perDay, day) {
-    // the newest bank that has started and brought cards of this level: a bank of hard questions leaves the other decks alone
-    const brings = (b) => questions.slice(BANKS[b - 1].size, BANKS[b].size).some((q) => q.level === level);
+
+  // The bank in use on a day (the newest that has started), the mix of that day, and a bank's cards of one level.
+  function bankAt(day) {
     let k = BANKS.length - 1;
-    while (k > 0 && (day < BANKS[k].from || !brings(k))) k--;
-    const cards = questions.slice(0, BANKS[k].size).filter((q) => q.level === level);
+    while (k > 0 && day < BANKS[k].from) k--;
+    return k;
+  }
+  function mixFor(day) {
+    for (let k = bankAt(day); k >= 0; k--) if (BANKS[k].mix) return BANKS[k].mix;
+    return MIX;
+  }
+  const perDayFor = (level, day) => (mixFor(day).find(([l]) => l === level) || [level, 0])[1];
+  function bankCards(questions, k, level) {
+    const dropped = new Set(BANKS.slice(0, k + 1).flatMap((b) => b.drop || []));
+    return questions.slice(0, BANKS[k].size).filter((q) => q.level === level && !dropped.has(q.id));
+  }
+
+  function levelDeal(questions, level, day) {
+    const perDay = perDayFor(level, day);
+    // the newest bank that has started and changed this level's deck (its cards, or how many a day): a bank of hard
+    // questions leaves the other decks alone
+    const ids = (k) => bankCards(questions, k, level).map((q) => q.id).join();
+    const changes = (b) => ids(b) !== ids(b - 1) || perDayFor(level, BANKS[b].from) !== perDayFor(level, BANKS[b].from - 1);
+    let k = bankAt(day);
+    while (k > 0 && !changes(k)) k--;
+    const cards = bankCards(questions, k, level);
     const days = Math.max(1, Math.floor(cards.length / perDay));
     const n = day - BANKS[k].from;
     const cycle = Math.floor(n / days);
@@ -221,7 +249,7 @@
     if (k === 0) {
       for (let d = NEW_DEAL_DAY - 3; d < NEW_DEAL_DAY; d++) for (const q of oldDeal(questions, d, ROUND)) recent.add(q.id);
     } else {
-      for (let d = BANKS[k].from - Math.ceil(days / 2); d < BANKS[k].from; d++) for (const q of levelDeal(questions, level, perDay, d)) recent.add(q.id);
+      for (let d = BANKS[k].from - Math.ceil(days / 2); d < BANKS[k].from; d++) for (const q of levelDeal(questions, level, d)) recent.add(q.id);
     }
     let deck = [];
     for (let c = 0; c <= cycle; c++) {
@@ -236,7 +264,27 @@
   // The questions of a day, the same for everyone. (`count` only matters to the old deal: the mix makes a round.)
   function pickDaily(questions, day, count) {
     if (day < NEW_DEAL_DAY) return oldDeal(questions, day, count);
-    return MIX.flatMap(([level, perDay]) => levelDeal(questions, level, perDay, day));
+    return mixFor(day).flatMap(([level]) => levelDeal(questions, level, day));
+  }
+
+  // Five practice questions, in the day's mix, from the questions the daily round deals that day, never today's own.
+  // `seen` lists the ids already played in practice on this device: those wait until the rest of their level has
+  // been played, then that level starts over. Returns the questions and the new `seen`.
+  function practiceDeal(questions, day, seen, seed) {
+    const k = bankAt(day);
+    const today = new Set(pickDaily(questions, day, ROUND).map((q) => q.id));
+    let next = new Set(seen || []);
+    const qs = [];
+    mixFor(day).forEach(([level, count], i) => {
+      const pool = bankCards(questions, k, level).filter((q) => !today.has(q.id));
+      let fresh = pool.filter((q) => !next.has(q.id));
+      if (fresh.length < count) { // this level is used up: start it over
+        for (const q of pool) next.delete(q.id);
+        fresh = pool;
+      }
+      for (const q of shuffle(fresh, seed + i).slice(0, count)) { qs.push(q); next.add(q.id); }
+    });
+    return { qs, seen: [...next] };
   }
 
   /* ---------- names and sharing ---------- */
@@ -274,7 +322,7 @@
     TIME_LIMIT, ESCAPED, NEW_DEAL_DAY, BANKS, NEAR_MISS_DAY, NEAR, NEAR_POINTS,
     formatAmount, compactAmount, roundSig, localeOf: (lang) => numbersOf(lang).locale,
     pointsForRatio, rangeFor, scoreRange, secondsLeft, zoneFor,
-    hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily,
+    hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily, practiceDeal, mixFor,
     cleanName, squares, sum, streak,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -334,6 +334,8 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 /* ---------- the pond: the frog on a lily pad, seen from above ---------- */
 
 .me-chip.pond-chip { left: auto; right: 0.6rem; } /* the same round button as the profile's, in the other corner */
+.me-chip.sound-chip { left: auto; right: 0.6rem; top: 3.75rem; width: 2.2rem; height: 2.2rem; padding: 0.3rem; color: var(--navy); } /* a smaller one under the lily pad */
+.sound-chip svg { display: block; width: 100%; height: 100%; }
 .pond-screen .hud { pointer-events: none; }
 .pond-screen .hud > * { pointer-events: auto; }
 /* the water: paler where it is shallow in the middle, deeper at the banks */
@@ -497,6 +499,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   .pop { font-size: 3.6rem; }
   .me-chip { left: 1rem; top: 0.9rem; width: 3.2rem; height: 3.2rem; }
   .me-chip.pond-chip { right: 1rem; }
+  .me-chip.sound-chip { right: 1.5rem; top: 4.7rem; width: 2.4rem; height: 2.4rem; }
   .pond-foot { bottom: 1.4rem; }
 
   /* the panel's words, a size up */
@@ -616,6 +619,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   .home .perch { width: min(40cqh, 31cqw); }
   .home .me-chip { left: 1.8rem; top: 1.2rem; width: 3.6rem; height: 3.6rem; }
   .home .me-chip.pond-chip { left: auto; right: 1.8rem; }
+  .home .me-chip.sound-chip { right: 2.4rem; top: 5.5rem; width: 2.6rem; height: 2.6rem; }
   .home .pond-foot { bottom: 1.4rem; }
   /* the pond after today's round: pond.js sizes everything by the pond's width, so on a wide screen the frog floats
      in a 4:3 middle part; the water itself still runs from edge to edge */

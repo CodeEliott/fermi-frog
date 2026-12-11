@@ -46,6 +46,7 @@ const PAGES = {
   '/pond.js': ['pond.js', 'text/javascript; charset=utf-8'],
   '/sprites.js': ['sprites.js', 'text/javascript; charset=utf-8'],
   '/sheets.js': ['sheets.js', 'text/javascript; charset=utf-8'],
+  '/sound.js': ['sound.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
 };
 // The game's pictures, in nine known folders under img/. The strict pattern keeps every other file out.

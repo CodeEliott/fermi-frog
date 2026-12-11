@@ -19,6 +19,7 @@
   const Pond = window.FermiPond;
   const Sprites = window.FermiSprites;
   const SHEETS = window.FERMI_SHEETS;
+  const Sound = window.FermiSound;
   const ROUND = C.ROUND;
   const STORE_KEY = 'fermi-frog:v1'; // boot.js reads the same key
   const FEET = 0.74; // where the frog's feet are in the scene, as a share of the scene's height (same as style.css)
@@ -454,6 +455,24 @@
 
   /* ---------- screen: start ---------- */
 
+  // A speaker under the lily pad: sound on or off. This browser remembers it (sound.js).
+  const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>';
+  const WAVES = '<path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.7 3 2.7 8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const HUSH = '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function soundChip() {
+    const chip = h('button', { class: 'me-chip sound-chip', type: 'button' });
+    const draw = () => {
+      const off = Sound.muted();
+      chip.innerHTML = SPEAKER + (off ? HUSH : WAVES);
+      chip.setAttribute('aria-pressed', String(!off));
+      chip.setAttribute('aria-label', T('home.sound'));
+      chip.title = T(off ? 'home.sound.off' : 'home.sound.on');
+    };
+    chip.addEventListener('click', () => { Sound.setMuted(!Sound.muted()); draw(); Sound.play('hop'); });
+    draw();
+    return chip;
+  }
+
   function showHome() {
     game = null;
     const waitingForMidnight = isDone(today);
@@ -470,7 +489,8 @@
         h('img', { src: face(profile.avatar), alt: '' })),
       // a lily pad in the other corner: the pond, on the whole screen
       h('button', { class: 'me-chip pond-chip', type: 'button', 'aria-label': T('home.pond'), title: T('home.pond'), onclick: showPond },
-        h('img', { src: 'img/pond/leaf-1.webp', alt: '' })));
+        h('img', { src: 'img/pond/leaf-1.webp', alt: '' })),
+      soundChip());
 
     const started = !!store.days[today] && !isDone(today);
     const label = T(isDone(today) ? 'home.result' : started ? 'home.continue' : 'home.play');
@@ -716,6 +736,7 @@
     // The frog jumps up by the points it just won.
     async function climb(from, to) {
       stage.pose('jump');
+      Sound.play('hop');
       stage.frog.classList.add('hop');
       stage.setHeight(to, true);
       countUp(from, to, 850);
@@ -723,11 +744,11 @@
       stage.frog.classList.remove('hop');
       stage.pose(to >= C.MAX_SCORE ? 'astronaut' : 'cheer');
       drawHud(to);
-      if (C.zoneFor(to) !== C.zoneFor(from)) { showPop(T('play.zone', { zone: zoneWord(C.zoneFor(to)) })); await sleep(650); }
+      if (C.zoneFor(to) !== C.zoneFor(from)) { Sound.play('zone'); showPop(T('play.zone', { zone: zoneWord(C.zoneFor(to)) })); await sleep(650); }
     }
 
     function press() {
-      if (phase === 'done') return index + 1 < ROUND ? ask(index + 1) : showEnd();
+      if (phase === 'done') return index + 1 < ROUND ? ask(index + 1) : showEnd(true);
       answerNow(false);
     }
 
@@ -759,12 +780,14 @@
         await flyMove(landing, local({ x: box.left + box.width * 1.02, y: box.top + box.height * 0.1 }), 320, 'ease-in');
         fly.hidden = true;
         stage.pose('catch');
+        Sound.play('catch');
         rangeLine.textContent = T('play.caught', { n: o.score.points });
         showPop('+' + o.score.points);
         await sleep(650);
         await climb(before, before + o.score.points);
       } else {
         stage.pose('panic');
+        Sound.play(o.score.near ? 'near' : 'miss');
         rangeLine.textContent = o.score.near ? T('play.near', { n: o.score.points }) : T(timedOut ? 'play.timeup' : 'play.missed');
         if (o.score.near) showPop('+' + o.score.points);
         const side = landing.x > screen.clientWidth / 2 ? -80 : screen.clientWidth + 80;
@@ -944,13 +967,15 @@
 
   /* ---------- screen: the climb (result) ---------- */
 
-  function showEnd() {
+  // `finished`: the player has just caught the last fly, so the result tune plays (not when coming back to the result later).
+  function showEnd(finished) {
     const daily = game.mode === 'daily';
     const rows = game.qs.map((q, i) => outcome(i));
     const points = rows.map((o) => o.score.points);
     const sum = C.sum(points);
     const zone = C.zoneFor(sum);
     const tree = makeTree(sum);
+    if (finished === true) Sound.play('end', C.ZONES.indexOf(zone));
 
     let shareBox = null;
     if (daily) {

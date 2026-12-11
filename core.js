@@ -9,6 +9,7 @@
   const LAUNCH_UTC = Date.UTC(2026, 10, 16); // round no. 1 is 16 Nov 2026
   const DAY_MS = 86400000;
   const TIME_LIMIT = 60;                     // seconds to answer one question
+  const ESTIMATHON_TIME = 90;                // seconds for one question of the Estimathon mode (estimathon.js)
   // What is kept for a fly that escaped because the time ran out: a real range (so every check accepts it)
   // far below the scale, which starts at 1. It can never hold an answer.
   const ESCAPED = [1e-9, 1e-9];
@@ -132,8 +133,9 @@
   }
 
   // Seconds left on the stopwatch of a question asked at `startedAt` (both are clock times, in milliseconds).
-  function secondsLeft(startedAt, now) {
-    return Math.max(0, Math.min(TIME_LIMIT, Math.ceil(TIME_LIMIT - (now - startedAt) / 1000)));
+  // `limit` is the seconds a question gets: a minute unless told (the Estimathon mode gives 90).
+  function secondsLeft(startedAt, now, limit = TIME_LIMIT) {
+    return Math.max(0, Math.min(limit, Math.ceil(limit - (now - startedAt) / 1000)));
   }
 
   function zoneFor(score) {
@@ -273,17 +275,34 @@
   function practiceDeal(questions, day, seen, seed) {
     const k = bankAt(day);
     const today = new Set(pickDaily(questions, day, ROUND).map((q) => q.id));
-    let next = new Set(seen || []);
+    const next = new Set(seen || []);
     const qs = [];
     mixFor(day).forEach(([level, count], i) => {
-      const pool = bankCards(questions, k, level).filter((q) => !today.has(q.id));
-      let fresh = pool.filter((q) => !next.has(q.id));
-      if (fresh.length < count) { // this level is used up: start it over
-        for (const q of pool) next.delete(q.id);
-        fresh = pool;
-      }
-      for (const q of shuffle(fresh, seed + i).slice(0, count)) { qs.push(q); next.add(q.id); }
+      qs.push(...takeFresh(bankCards(questions, k, level).filter((q) => !today.has(q.id)), count, next, seed + i));
     });
+    return { qs, seen: [...next] };
+  }
+
+  // `count` questions of `pool` not in `next` (the ids already played), at random, added to `next`.
+  // When fewer are left, the pool starts over.
+  function takeFresh(pool, count, next, seed) {
+    let fresh = pool.filter((q) => !next.has(q.id));
+    if (fresh.length < count) { // this level is used up: start it over
+      for (const q of pool) next.delete(q.id);
+      fresh = pool;
+    }
+    const taken = shuffle(fresh, seed).slice(0, count);
+    for (const q of taken) next.add(q.id);
+    return taken;
+  }
+
+  // A round of the Estimathon mode, from its own questions (estimathon.js): one or two medium questions, then hard
+  // ones, five in all. Like practice, `seen` lists the ids already played on this device, so those wait for the rest.
+  function estimathonDeal(questions, seen, seed) {
+    const medium = mulberry32(seed)() < 0.5 ? 1 : 2;
+    const next = new Set(seen || []);
+    const qs = [[2, medium], [3, ROUND - medium]].flatMap(([level, count], i) =>
+      takeFresh(questions.filter((q) => q.level === level), count, next, seed + 1 + i));
     return { qs, seen: [...next] };
   }
 
@@ -319,10 +338,10 @@
 
   root.FermiCore = {
     NAME, ROUND, WIDTHS, POINTS, MAX_SCORE, ZONES, AVATARS, SUPPORTER_AVATARS, cleanAvatar,
-    TIME_LIMIT, ESCAPED, NEW_DEAL_DAY, BANKS, NEAR_MISS_DAY, NEAR, NEAR_POINTS,
+    TIME_LIMIT, ESTIMATHON_TIME, ESCAPED, NEW_DEAL_DAY, BANKS, NEAR_MISS_DAY, NEAR, NEAR_POINTS,
     formatAmount, compactAmount, roundSig, localeOf: (lang) => numbersOf(lang).locale,
     pointsForRatio, rangeFor, scoreRange, secondsLeft, zoneFor,
-    hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily, practiceDeal, mixFor,
+    hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily, practiceDeal, estimathonDeal, mixFor,
     cleanName, squares, sum, streak,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

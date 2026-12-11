@@ -21,6 +21,8 @@
       'home.result': 'See my climb',
       'home.leaderboard': 'Leaderboard',
       'home.practice': 'Practice',
+      'home.estimathon': 'Estimathon',
+      'home.estimathon.time': '90 s',
       'home.round': 'Round {n}, {date}',  // no full stop: the page adds one unless the month already ends with a dot
       'home.streak': '{n} days in a row.',
       'home.profile': 'Your profile',
@@ -68,6 +70,7 @@
       'end.result': 'Your result, ready to copy',
       'end.practice': 'Practice',
       'end.again': 'Practice again',
+      'end.estimathon': 'Another Estimathon',
       'end.home': 'Home',
       'end.midnight': 'New flies at midnight.',
       'share.title': 'Fermi Frog no. {n}',
@@ -153,6 +156,8 @@
       'colour.pond': 'Pond', 'colour.reeds': 'Reeds', 'colour.lotus': 'Lotus', 'colour.dusk': 'Dusk', 'colour.moon': 'Moon',
 
       'unit.km': 'km', 'unit.m': 'm', 'unit.km/h': 'km/h', 'unit.litres': 'litres', 'unit.tonnes': 'tonnes', 'unit.years': 'years', 'unit.days': 'days',
+      'unit.hours': 'hours', 'unit.dollars': 'dollars', 'unit.euros': 'euros', 'unit.light-years': 'light-years', 'unit.terawatts': 'terawatts',
+      'unit.kg': 'kg', 'unit.g': 'g', 'unit.cm': 'cm', 'unit.m²': 'm²', 'unit.m³': 'm³', 'unit.km³': 'km³', 'unit.°C': '°C', 'unit.%': '%', 'unit.m/s': 'm/s', 'unit.km/s': 'km/s', 'unit.TWh': 'TWh',
     },
 
     fr: {
@@ -165,6 +170,8 @@
       'home.result': 'Voir mon ascension',
       'home.leaderboard': 'Classement',
       'home.practice': 'Entraînement',
+      'home.estimathon': 'Estimathon',
+      'home.estimathon.time': '90 s',
       'home.round': 'Manche {n}, {date}',
       'home.streak': '{n} jours d’affilée.',
       'home.profile': 'Ton profil',
@@ -212,6 +219,7 @@
       'end.result': 'Ton résultat, prêt à copier',
       'end.practice': 'Entraînement',
       'end.again': 'Rejouer',
+      'end.estimathon': 'Encore un Estimathon',
       'end.home': 'Accueil',
       'end.midnight': 'Nouvelles mouches à minuit.',
       'share.title': 'Fermi Frog n° {n}',
@@ -297,6 +305,8 @@
       'colour.pond': 'Mare', 'colour.reeds': 'Roseaux', 'colour.lotus': 'Lotus', 'colour.dusk': 'Crépuscule', 'colour.moon': 'Lune',
 
       'unit.km': 'km', 'unit.m': 'm', 'unit.km/h': 'km/h', 'unit.litres': 'litres', 'unit.tonnes': 'tonnes', 'unit.years': 'ans', 'unit.days': 'jours',
+      'unit.hours': 'heures', 'unit.dollars': 'dollars', 'unit.euros': 'euros', 'unit.light-years': 'années-lumière', 'unit.terawatts': 'térawatts',
+      'unit.kg': 'kg', 'unit.g': 'g', 'unit.cm': 'cm', 'unit.m²': 'm²', 'unit.m³': 'm³', 'unit.km³': 'km³', 'unit.°C': '°C', 'unit.%': '%', 'unit.m/s': 'm/s', 'unit.km/s': 'km/s', 'unit.TWh': 'TWh',
     },
 
     es: {
@@ -309,6 +319,8 @@
       'home.result': 'Ver mi subida',
       'home.leaderboard': 'Clasificación',
       'home.practice': 'Práctica',
+      'home.estimathon': 'Estimathon',
+      'home.estimathon.time': '90 s',
       'home.round': 'Ronda {n}, {date}',
       'home.streak': '{n} días seguidos.',
       'home.profile': 'Tu perfil',
@@ -356,6 +368,7 @@
       'end.result': 'Tu resultado, listo para copiar',
       'end.practice': 'Práctica',
       'end.again': 'Practicar otra vez',
+      'end.estimathon': 'Otro Estimathon',
       'end.home': 'Inicio',
       'end.midnight': 'Moscas nuevas a medianoche.',
       'share.title': 'Fermi Frog n.º {n}',
@@ -441,6 +454,8 @@
       'colour.pond': 'Estanque', 'colour.reeds': 'Juncos', 'colour.lotus': 'Loto', 'colour.dusk': 'Atardecer', 'colour.moon': 'Luna',
 
       'unit.km': 'km', 'unit.m': 'm', 'unit.km/h': 'km/h', 'unit.litres': 'litros', 'unit.tonnes': 'toneladas', 'unit.years': 'años', 'unit.days': 'días',
+      'unit.hours': 'horas', 'unit.dollars': 'dólares', 'unit.euros': 'euros', 'unit.light-years': 'años luz', 'unit.terawatts': 'teravatios',
+      'unit.kg': 'kg', 'unit.g': 'g', 'unit.cm': 'cm', 'unit.m²': 'm²', 'unit.m³': 'm³', 'unit.km³': 'km³', 'unit.°C': '°C', 'unit.%': '%', 'unit.m/s': 'm/s', 'unit.km/s': 'km/s', 'unit.TWh': 'TWh',
     },
   };
 

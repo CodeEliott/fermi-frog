@@ -11,6 +11,8 @@
   const I = window.FermiI18n;
   const QUESTIONS = window.FERMI_QUESTIONS;
   const QUESTION_WORDS = window.FERMI_QUESTIONS_TEXT || {}; // the questions in the other languages, by question id
+  const ESTIMATHON = window.FERMI_ESTIMATHON || []; // the Estimathon mode's own questions (estimathon.js)
+  const ESTIMATHON_WORDS = window.FERMI_ESTIMATHON_TEXT || {}; // and their words in French (no Spanish: English stands in)
   const World = window.FermiWorld;
   const Tape = window.FermiTape;
   const K = window.FermiCalc;
@@ -184,7 +186,7 @@
 
   // A question's words in the player's language. A missing translation falls back to English.
   function said(q) {
-    const words = (QUESTION_WORDS[profile.lang] || {})[q.id] || q;
+    const words = (QUESTION_WORDS[profile.lang] || {})[q.id] || (ESTIMATHON_WORDS[profile.lang] || {})[q.id] || q;
     const read = (field) => I.tidy(profile.lang, words[field] || q[field]);
     return { q: read('q'), short: read('short'), text: read('text'), how: read('how'), source: read('source') };
   }
@@ -315,6 +317,18 @@
     const dealt = C.practiceDeal(QUESTIONS, today, Array.isArray(seen) ? seen : [], seed);
     try { localStorage.setItem(STORE_KEY + '-practice', JSON.stringify(dealt.seen)); } catch (e) { /* same */ }
     game = { mode: 'practice', qs: dealt.qs, ranges: [] };
+    showPlay();
+  }
+
+  // The Estimathon mode: training for Jane Street's estimation contest. Harder questions of its own, 90 seconds each,
+  // dealt like practice (the ones not played yet first). Nothing is saved or posted: no score, no streak.
+  function startEstimathon() {
+    const seed = C.hashString('estimathon' + Math.random());
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(STORE_KEY + '-estimathon') || '[]'); } catch (e) { /* private window: no memory */ }
+    const dealt = C.estimathonDeal(ESTIMATHON, Array.isArray(seen) ? seen : [], seed);
+    try { localStorage.setItem(STORE_KEY + '-estimathon', JSON.stringify(dealt.seen)); } catch (e) { /* same */ }
+    game = { mode: 'estimathon', qs: dealt.qs, ranges: [], limit: C.ESTIMATHON_TIME };
     showPlay();
   }
 
@@ -451,6 +465,9 @@
           h('li', { text: T('home.step1') }), h('li', { text: T('home.step2') }), h('li', { text: T('home.step3') })),
         h('button', { class: 'go', type: 'button', text: label, onclick: startDaily }),
         h('div', { class: 'pair' }, ghost(T('home.leaderboard'), showBoard), ghost(T('home.practice'), startPractice)),
+        ESTIMATHON.length ? h('button', { class: 'estimathon', type: 'button', onclick: startEstimathon },
+          h('span', { class: 'approx', 'aria-hidden': 'true', text: '≈' }), T('home.estimathon'),
+          h('span', { class: 'secs', text: T('home.estimathon.time') })) : null,
         supports() ? ghost(T('home.past'), showPast) : null,
         h('p', { class: 'fine', text: fine }))),
     stage ? () => { stage.layout(); stage.setHeight(0, false); } : null);
@@ -618,7 +635,7 @@
       startClock(askedAt(i));
     }
 
-    /* ---- the stopwatch: one minute a question. At zero the fly escapes ---- */
+    /* ---- the stopwatch: one minute a question (90 seconds in the Estimathon mode). At zero the fly escapes ---- */
     let ticking = 0;
     function stopClock() {
       clearInterval(ticking);
@@ -628,7 +645,7 @@
       let shown = -1;
       const tick = () => {
         if (!screen.isConnected) return stopClock(); // the player left this screen
-        const left = C.secondsLeft(startedAt, Date.now());
+        const left = C.secondsLeft(startedAt, Date.now(), game.limit);
         if (left === shown) return;
         if (left <= 10 && shown > 10) stage.pose('panic');
         shown = left;
@@ -926,7 +943,9 @@
         daily ? boardSection(tree) : null,
         shareBox,
         h('div', { class: 'pair' },
-          game.mode === 'past' ? ghost(T('end.past'), showPast) : ghost(T(daily ? 'end.practice' : 'end.again'), startPractice),
+          game.mode === 'past' ? ghost(T('end.past'), showPast)
+            : game.mode === 'estimathon' ? ghost(T('end.estimathon'), startEstimathon)
+            : ghost(T(daily ? 'end.practice' : 'end.again'), startPractice),
           ghost(T('end.home'), showHome)),
         daily ? h('p', { class: 'fine', text: T('end.midnight') }) : null)),
     () => { tree.layout(); if (stage) { stage.layout(); stage.setHeight(sum, false); } });

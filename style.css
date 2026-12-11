@@ -232,6 +232,18 @@ h2:focus { outline: none; }
 .ghost { padding: 0.55rem; border: 3px solid var(--cream); border-radius: 9px; background: transparent; color: var(--cream); font-weight: 600; }
 .ghost:active { transform: translateY(2px); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+/* the Estimathon mode's door on the home screen: green like the frog, with an "about equal" sign and its 90 seconds */
+.estimathon {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; padding: 0.55rem 0.75rem;
+  border: 0; border-radius: 9px; background: var(--green); color: var(--cream); font-size: 1.2rem; font-weight: 700;
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+.estimathon:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.estimathon .approx {
+  display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--cream); color: var(--green-dark); font-size: 1.5rem; line-height: 1;
+}
+.estimathon .secs { padding: 0.1rem 0.45rem; border-radius: 6px; background: var(--navy); color: var(--yellow); font-size: 0.95rem; }
 .link { padding: 0.1rem 0.5rem 0.15rem; border: 2px solid var(--cream); border-radius: 6px; background: transparent; color: var(--cream); font-weight: 600; }
 
 .after { display: flex; flex-direction: column; gap: 0.5rem; min-height: 3.3rem; justify-content: center; }
@@ -493,6 +505,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   /* a mouse can point: say what will answer */
   @media (hover: hover) {
     .go:not(:disabled):hover { filter: brightness(1.08); }
+    .estimathon:hover { filter: brightness(1.08); }
     .ghost:hover, .link:hover, .choices button:hover { background: rgb(247 243 227 / 0.12); }
     .choices button[aria-pressed="true"]:hover { background: var(--yellow); }
     .widths button:not(.on):hover { background: #fff; }

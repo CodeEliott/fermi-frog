@@ -11,7 +11,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "..", "..", "img")
 UI = os.path.join(HERE, "..", "ui")
 SCENES = ["pond", "reeds", "trunk", "canopy", "clouds", "moon"]  # bottom of the world to top
-PERCHES = ["pad", "leaf", "branch", "cloud"]                      # reading order on the magenta sheet
+# The things the frog stands on, in reading order on their magenta sheets. None skips a piece no longer used:
+# the first sheet's leaf floated on a thin stem and its branch was a cut log in the sky, so the second sheet
+# (Google Flow, Nano Banana 2) brings a clump of reeds that rises from the bottom, and a branch that grows out of the trunk.
+PERCH_SHEETS = [("perches-sheet.png", ["pad", None, None, "cloud"]), ("perches2-sheet.jpg", ["branch", "reed"])]  # the reeds reach the bottom: read as a second row
 
 
 def out(folder, name):
@@ -47,8 +50,15 @@ def seasons():
 
 
 def perches():
-    """Cut the four objects off their magenta sheet. Magenta is the only colour with far less green than red and blue."""
-    rgb = np.array(Image.open(os.path.join(HERE, "perches-sheet.png")).convert("RGB")).astype(np.int16)
+    tiles = []
+    for sheet, names in PERCH_SHEETS:
+        tiles += perch_sheet(sheet, names)
+    return tiles
+
+
+def perch_sheet(sheet, names):
+    """Cut the objects off a magenta sheet. Magenta is the only colour with far less green than red and blue."""
+    rgb = np.array(Image.open(os.path.join(HERE, sheet)).convert("RGB")).astype(np.int16)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     solid = ~((r - g > 60) & (b - g > 60))
     # number the separate objects
@@ -61,7 +71,7 @@ def perches():
         count += 1
         ImageDraw.floodfill(im, (int(xs[0]), int(ys[0])), count + 1)
         arr = np.array(im)
-    blobs = sorted((arr == n for n in range(2, count + 2)), key=lambda m: -int(m.sum()))[:len(PERCHES)]
+    blobs = sorted((arr == n for n in range(2, count + 2)), key=lambda m: -int(m.sum()))[:len(names)]
 
     def box(m):
         ys, xs = np.nonzero(m)
@@ -69,7 +79,9 @@ def perches():
     h = rgb.shape[0]
     blobs.sort(key=lambda m: ((box(m)[1] + box(m)[3]) / 2 > h / 2, box(m)[0]))  # top row first, then left to right
     tiles = []
-    for name, mask in zip(PERCHES, blobs):
+    for name, mask in zip(names, blobs):
+        if name is None:
+            continue
         x0, y0, x1, y1 = box(mask)
         tile = Image.fromarray(rgb[y0:y1, x0:x1].astype(np.uint8)).convert("RGBA")
         tile.putalpha(Image.fromarray(np.where(mask[y0:y1, x0:x1], 255, 0).astype(np.uint8)))
@@ -131,12 +143,15 @@ def calculator():
         print(f"ui/{name:11s} {tile.width}x{tile.height}  {os.path.getsize(path) // 1024} KB")
 
 
-scenes()
-seasons()
-tiles = perches()
-icon()
-share()
-calculator()
+if "--perches" in sys.argv:  # make.py --perches: only the things the frog stands on
+    tiles = perches()
+else:
+    scenes()
+    seasons()
+    tiles = perches()
+    icon()
+    share()
+    calculator()
 if "--preview" in sys.argv:
     sheet = Image.new("RGB", (1500, 330), (60, 110, 160))
     x = 20

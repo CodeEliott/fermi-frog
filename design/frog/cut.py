@@ -28,7 +28,9 @@ SHEETS = [
     ("sheet.webp", ["think", "cheer", "ponder", "panic", "write", "wink"], 9, "frog"),
     ("catch-sheet.webp", ["catch"], 22, "frog"),
     ("jump-sheet.png", ["jump"], 18, "frog"),
-    ("moods-sheet.webp", ["sleep", "climb", "splash", "astronaut"], 10, "frog"),
+    ("moods-sheet.webp", ["sleep", None, "splash", "astronaut"], 10, "frog"),  # its climb hugged a stub of trunk
+    # The climb with nothing to hold (Google Flow, Nano Banana 2): the game puts it against the scene's real trunk
+    ("cling-sheet.jpg", ["climb"], 18, "frog"),
     ("flies-sheet.png", ["fly-up", "fly-down", "gold-up", "gold-down"], 10, "bugs"),
     ("moods2-sheet.webp", [None, "shrug", "proud", None, "champion", None], 10, "frog"),
     ("badges-sheet.webp", ["pond", "reeds", "trunk", "canopy", "clouds", "moon"], 10, "badge"),
@@ -158,7 +160,10 @@ def cut(sheet, names, border, folder):
 
 def main():
     tiles = []
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]  # cut.py cling-sheet.jpg: only that sheet
     for sheet, names, border, folder in SHEETS:
+        if only and sheet not in only:
+            continue
         tiles += cut(sheet, names, border, folder)
     if "--preview" in sys.argv:
         size, columns = 190, 7

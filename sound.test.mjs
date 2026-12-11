@@ -48,6 +48,11 @@ test('the result tune grows with the zone, and always climbs', () => {
   }
 });
 
+test('a narrower width ticks a little higher', () => {
+  for (let i = 1; i < 5; i++) assert.ok(S.widthPitch(i) > S.widthPitch(i - 1));
+  assert.ok(S.widthPitch(4) < 2 * S.widthPitch(0), 'never more than an octave apart: soft, not shrill');
+});
+
 test('the result tune stays short, even from the moon', () => {
   const last = S.endTune(5).at(-1);
   assert.ok(last.at + last.len <= 1.2);

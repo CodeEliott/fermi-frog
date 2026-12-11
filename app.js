@@ -558,11 +558,12 @@
     let sum = K.start();
     const calcPending = h('small'), calcNumber = h('b');
     const calcSend = h('button', { class: 'go', type: 'button', text: T('calc.send'), onclick: () => {
+      Sound.play('key');
       tape.goTo(K.value(sum));
       showCalc(false);
     } });
     const key = (name, label, cls, said) => h('button', { type: 'button', class: cls || null, text: label || name, 'aria-label': said || null,
-      onclick: () => calcPress(name) });
+      onclick: () => { Sound.play('key'); calcPress(name); } });
     const point = (1.5).toLocaleString(C.localeOf(profile.lang)).charAt(1);
     const calc = h('div', { class: 'calc', hidden: true, tabindex: '-1', role: 'dialog', 'aria-label': T('play.calc') },
       h('div', { class: 'calc-top' },
@@ -594,6 +595,7 @@
       const name = CALC_KEYS[event.key] || event.key;
       if (!/^[0-9.+*/=-]$/.test(name) && name !== 'back' && name !== 'clear') return;
       event.preventDefault();
+      Sound.play('key');
       calcPress(name);
     });
 
@@ -610,12 +612,16 @@
 
     C.WIDTHS.forEach((ratio, i) => {
       widths.append(h('button', { type: 'button', 'aria-label': T('play.width', { ratio: amount(ratio), points: C.POINTS[i] }),
-        onclick: () => tape.setWidth(i) },
+        onclick: () => pickWidth(i) },
         h('small', { text: '×' + amount(ratio) }), h('b', { text: String(C.POINTS[i]) })));
     });
+    function pickWidth(i) {
+      if (phase === 'ask' && i !== tape.width()) Sound.play('width', i);
+      tape.setWidth(i);
+    }
     tapeEl.addEventListener('pointerdown', () => { if (phase === 'ask') stage.pose('ponder'); });
     screen.addEventListener('keydown', (event) => {
-      if (phase === 'ask' && event.key >= '1' && event.key <= '5') tape.setWidth(Number(event.key) - 1);
+      if (phase === 'ask' && event.key >= '1' && event.key <= '5') pickWidth(Number(event.key) - 1);
       // the arrow keys move the scale wherever the keyboard is (the scale answers them itself when it has the focus)
       if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !tapeEl.contains(event.target)) {
         event.preventDefault();
@@ -748,7 +754,10 @@
     }
 
     function press() {
-      if (phase === 'done') return index + 1 < ROUND ? ask(index + 1) : showEnd(true);
+      if (phase === 'done') {
+        if (index + 1 < ROUND) { Sound.play('next'); return ask(index + 1); }
+        return showEnd(true);
+      }
       answerNow(false);
     }
 

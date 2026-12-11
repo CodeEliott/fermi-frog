@@ -28,7 +28,10 @@
     return SCALE.slice(0, count).map((f, i) => ({ f, at: i * gap, len: i === count - 1 ? 0.35 : 0.12 }));
   }
 
-  root.FermiSound = { KEY, readMuted, writeMuted, endTune };
+  // The tick of a width button: the narrower the range, the higher the tick, a whole tone apart (five steps, under an octave).
+  const widthPitch = (i) => 440 * Math.pow(2, (2 * i) / 12);
+
+  root.FermiSound = { KEY, readMuted, writeMuted, endTune, widthPitch };
 
   /* ---------- in the browser ---------- */
   if (typeof window === 'undefined' || !window.addEventListener) return;
@@ -67,6 +70,9 @@
     miss: () => blip(330, 150, 0, 0.32, 'triangle', 0.07),      // bloop, sliding down
     hop: () => blip(420, 640, 0, 0.09, 'sine', 0.045),          // a light tick
     zone: () => [523.25, 659.25, 783.99].forEach((f, i) => blip(f, f, i * 0.11, 0.2, 'triangle', 0.06)), // a little chime
+    next: () => blip(500, 720, 0, 0.08, 'sine', 0.03),         // a little pop, on to the next fly
+    width: (i) => blip(widthPitch(i), widthPitch(i), 0, 0.06, 'triangle', 0.03), // a tick, higher for a narrower range
+    key: () => blip(620, 560, 0, 0.035, 'triangle', 0.02),      // the faintest tap, for the calculator's keys
     end: (zone) => endTune(zone).forEach((n) => blip(n.f, n.f, n.at, n.len, 'triangle', 0.055)),
   };
 

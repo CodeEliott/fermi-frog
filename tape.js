@@ -13,6 +13,9 @@
   // Which tick marks the scale draws, by how zoomed in it is (screen pixels for one power of ten).
   const stepsFor = (zoom) => (zoom < 80 ? [1] : zoom < 500 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9]);
 
+  // The marks that click while the scale slides: about half of those drawn, spread evenly along the scale (Eliott: "a little bit less").
+  const clickStepsFor = (zoom) => (zoom < 80 ? [1] : zoom < 500 ? [1, 2, 3, 5, 7] : [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+
   // The last tick mark at or left of `centre` (a power of ten): n counts the marks from 1, big is a power of ten.
   // When n changes, a mark has passed under the middle: the dial clicks.
   function notchAt(centre, steps) {
@@ -98,7 +101,7 @@
     }
 
     function move(powers) {
-      const steps = stepsFor(zoom), was = notchAt(centre, steps);
+      const steps = clickStepsFor(zoom), was = notchAt(centre, steps);
       centre = Math.max(MIN, Math.min(MAX, centre + powers));
       const now = notchAt(centre, steps);
       // moving right, the click is the mark just passed; moving left, the mark the middle has just left
@@ -209,5 +212,5 @@
     };
   }
 
-  root.FermiTape = { createTape, notchAt };
+  root.FermiTape = { createTape, notchAt, stepsFor, clickStepsFor };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

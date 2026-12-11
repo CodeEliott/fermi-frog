@@ -21,6 +21,16 @@ test('closer in, every mark between two powers of ten counts', () => {
   assert.deepEqual(T.notchAt(4, NINE), { n: 36, big: true });
 });
 
+test('fewer marks click than are drawn, so dragging is never too busy', () => {
+  for (const zoom of [50, 300, 900]) {
+    const clicks = T.clickStepsFor(zoom), drawn = T.stepsFor(zoom);
+    assert.ok(clicks.every((m) => drawn.includes(m)), 'every click is on a mark you can see');
+    assert.ok(clicks.length <= drawn.length);
+  }
+  assert.equal(T.clickStepsFor(300).length, 5);
+  assert.equal(T.clickStepsFor(900).length, 9);
+});
+
 test('sliding back gives back the same notches', () => {
   const there = T.notchAt(5.31, NINE), back = T.notchAt(5.31, NINE);
   assert.deepEqual(there, back);

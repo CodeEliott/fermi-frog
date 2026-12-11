@@ -72,12 +72,20 @@
     zone: () => [523.25, 659.25, 783.99].forEach((f, i) => blip(f, f, i * 0.11, 0.2, 'triangle', 0.06)), // a little chime
     next: () => blip(500, 720, 0, 0.08, 'sine', 0.03),         // a little pop, on to the next fly
     width: (i) => blip(widthPitch(i), widthPitch(i), 0, 0.06, 'triangle', 0.03), // a tick, higher for a narrower range
+    notch: (big) => blip(big ? 300 : 360, big ? 270 : 330, 0, 0.03, 'triangle', big ? 0.03 : 0.018), // the scale's dial click
     key: () => blip(620, 560, 0, 0.035, 'triangle', 0.02),      // the faintest tap, for the calculator's keys
     end: (zone) => endTune(zone).forEach((n) => blip(n.f, n.f, n.at, n.len, 'triangle', 0.055)),
   };
 
+  // A fast flick passes many marks at once: the dial clicks at most once every 45 ms, so it never buzzes.
+  let lastNotch = 0;
   root.FermiSound.play = function (name, arg) {
     if (muted || !ctx || ctx.state !== 'running' || !SOUNDS[name]) return;
+    if (name === 'notch') {
+      const now = ctx.currentTime;
+      if (now - lastNotch < 0.045) return;
+      lastNotch = now;
+    }
     try { SOUNDS[name](arg); } catch (e) { /* a sound must never break the game */ }
   };
   root.FermiSound.muted = () => muted;

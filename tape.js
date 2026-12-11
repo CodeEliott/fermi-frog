@@ -10,6 +10,18 @@
   const BAND = 0.42;        // the range always takes this share of the strip's width
   const START = 3;          // every question starts centred on one thousand, so the start gives no clue
 
+  // Which tick marks the scale draws, by how zoomed in it is (screen pixels for one power of ten).
+  const stepsFor = (zoom) => (zoom < 80 ? [1] : zoom < 500 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9]);
+
+  // The last tick mark at or left of `centre` (a power of ten): n counts the marks from 1, big is a power of ten.
+  // When n changes, a mark has passed under the middle: the dial clicks.
+  function notchAt(centre, steps) {
+    const d = Math.floor(centre + 1e-9), rest = centre - d;
+    let i = 0;
+    while (i + 1 < steps.length && Math.log10(steps[i + 1]) <= rest + 1e-9) i++;
+    return { n: d * steps.length + i, big: i === 0 };
+  }
+
   function part(cls) {
     const node = document.createElement('div');
     node.className = cls;
@@ -18,6 +30,7 @@
 
   // Build a scale inside `el`. `onChange` runs each time the range moves.
   // `words` come from the page, in the player's language: { hint, label, compact(n) } where compact writes a short number.
+  // `words.notch(big)`, if given, runs each time a tick mark passes under the middle while the player slides the scale.
   function createTape(el, onChange, words) {
     const ticks = part('tape-ticks'), band = part('tape-band'), mark = part('tape-mark'), hint = part('tape-hint');
     hint.textContent = words.hint;
@@ -40,7 +53,7 @@
     function draw() {
       const w = size(), half = w / 2;
       const lo = locked ? locked.lo : centre - span() / 2, hi = locked ? locked.hi : centre + span() / 2;
-      const steps = zoom < 80 ? [1] : zoom < 500 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9];
+      const steps = stepsFor(zoom);
       const marks = document.createDocumentFragment();
       for (let d = Math.floor(centre - half / zoom) - 1; d <= Math.ceil(centre + half / zoom) + 1; d++) {
         if (d < MIN || d > MAX) continue;
@@ -85,7 +98,11 @@
     }
 
     function move(powers) {
+      const steps = stepsFor(zoom), was = notchAt(centre, steps);
       centre = Math.max(MIN, Math.min(MAX, centre + powers));
+      const now = notchAt(centre, steps);
+      // moving right, the click is the mark just passed; moving left, the mark the middle has just left
+      if (now.n !== was.n && words.notch) words.notch((now.n > was.n ? now : was).big);
       draw();
       onChange();
     }
@@ -192,5 +209,5 @@
     };
   }
 
-  root.FermiTape = { createTape };
+  root.FermiTape = { createTape, notchAt };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

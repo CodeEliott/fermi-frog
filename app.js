@@ -608,7 +608,7 @@
     let index = game.ranges.length;
     let phase = 'ask'; // ask -> busy -> done
     const tape = Tape.createTape(tapeEl, refresh,
-      { hint: T('play.drag'), label: T('play.scale'), compact: (n) => C.compactAmount(n, profile.lang) });
+      { hint: T('play.drag'), label: T('play.scale'), compact: (n) => C.compactAmount(n, profile.lang), notch: (big) => Sound.play('notch', big) });
 
     C.WIDTHS.forEach((ratio, i) => {
       widths.append(h('button', { type: 'button', 'aria-label': T('play.width', { ratio: amount(ratio), points: C.POINTS[i] }),

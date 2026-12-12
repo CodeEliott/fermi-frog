@@ -30,6 +30,7 @@ python3 design/world/make.py   prepares the scenes, the perches, the icon and th
 | `ui/icon.png` | icon | the browser tab and the phone home screen |
 | `ui/calc-sheet.png` | calc-board, calc-icon, four blank keys | the calculator: its board, the key that opens it, and its keys; the game writes the signs (Higgsfield, Nano Banana 2; prompt in `ui/calc.txt`) |
 | `ui/share.webp` | share picture | the preview when someone posts the link |
+| `ui/fermi.png` | fermi | Enrico Fermi beside "Who was Fermi?" in the profile (Higgsfield, Nano Banana 2; prompt in `ui/fermi.txt`) |
 
 Not used any more, kept as a record: `world/v1-pond.webp` and `world/v1-sky.webp` (the first two
 backgrounds), and `archive/world-drawn.js` (the first world, drawn in code).

@@ -1320,6 +1320,12 @@
             h('img', { src: badge(zone), alt: zoneWord(zone), title: zoneWord(zone) }))))),
         guessesPart(),
         accountPart(),
+        // what the game is, and who Fermi was
+        h('section', { class: 'part-about' },
+          h('img', { class: 'portrait', src: 'img/ui/fermi.webp', alt: T('about.portrait') }),
+          h('h3', { text: T('about.title') }), h('p', { class: 'note', text: T('about.game') }),
+          h('h3', { text: T('about.who') }), h('p', { class: 'note', text: T('about.fermi') }),
+          h('p', { class: 'note', text: T('about.problem') })),
         ghost(T('end.home'), showHome))),
     () => { stage.layout(); stage.setHeight(0, false); });
 

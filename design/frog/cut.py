@@ -45,6 +45,8 @@ SHEETS = [
     ("supporters/chef.png", ["chef"], 18, "frog"),
     ("supporters/knight.png", ["knight"], 18, "frog"),
     ("supporters/explorer.png", ["explorer"], 18, "frog"),
+    # Enrico Fermi, for the "who was Fermi" part of the profile (Higgsfield, Nano Banana 2; prompt in design/ui/fermi.txt)
+    ("../ui/fermi.png", ["fermi"], 18, "ui"),
 ]
 
 

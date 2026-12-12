@@ -184,6 +184,8 @@ test('questions added to the bank never change a day that was already dealt', ()
   assert.deepEqual(ids(24), ['deepest', 'dinosaurs', 'universe', 'hair', 'birds']);
   assert.deepEqual(ids(25), ['day-minutes', 'week-hours', 'titanic', 'heart-life', 'islands-sweden']);
   assert.deepEqual(ids(26), ['world-pop', 'sheep-nz', 'sec-year', 'mcdo', 'alveoli']);
+  assert.deepEqual(ids(27), ['cheese-france', 'around-the-world', 'wikipedia', 'wc-2022-crowd', 'ocean-volume']);
+  assert.deepEqual(ids(28), ['berlin-wall', 'isner-mahut', 'languages', 'tern-lifetime', 'golden-gate-wire']);
 });
 
 test('the hard deck lasts at least six weeks', () => {
@@ -195,7 +197,8 @@ test('every question belongs to a bank, and joins the deal from that bank\'s fir
   const last = C.BANKS[C.BANKS.length - 1];
   assert.equal(last.size, QUESTIONS.length, 'the newest bank holds every question: add a bank for the new ones');
   for (let k = 1; k < C.BANKS.length; k++) {
-    assert.ok(C.BANKS[k].from > C.BANKS[k - 1].from && C.BANKS[k].size > C.BANKS[k - 1].size, 'bank ' + k + ' comes later and is bigger');
+    // a bank brings new questions, or only retires some
+    assert.ok(C.BANKS[k].from > C.BANKS[k - 1].from && (C.BANKS[k].size > C.BANKS[k - 1].size || (C.BANKS[k].size === C.BANKS[k - 1].size && C.BANKS[k].drop)), 'bank ' + k + ' comes later, and is bigger or retires questions');
     const fresh = QUESTIONS.slice(C.BANKS[k - 1].size, C.BANKS[k].size).map((q) => q.id);
     const before = new Set();
     for (let day = 1; day < C.BANKS[k].from; day++) for (const q of C.pickDaily(QUESTIONS, day, 5)) before.add(q.id);
@@ -250,7 +253,7 @@ test('the new deal gives 20 days without any repeat', () => {
 });
 
 
-const RETIRED = ['week-hours', 'day-minutes', 'year-minutes', 'life-days', 'piano-keys', 'bones', 'countries', 'france-pop',
+const RETIRED = ['world-pop', 'week-hours', 'day-minutes', 'year-minutes', 'life-days', 'piano-keys', 'bones', 'countries', 'france-pop',
   'china-pop', 'earth-round', 'speed-light', 'plane-alt', 'iss-alt', 'earth-age', 'everest', 'deepest', 'moon-dist', 'mont-blanc'];
 
 test('from 12 Dec 2026 the dullest easy questions are no longer dealt, and no question comes back within 2 weeks', () => {
@@ -266,7 +269,7 @@ test('from 12 Dec 2026 the dullest easy questions are no longer dealt, and no qu
 
 test('the decks from 12 Dec 2026: easy and hard last about two months, medium about four weeks', () => {
   const count = (level) => QUESTIONS.filter((q) => q.level === level && !RETIRED.includes(q.id)).length;
-  assert.ok(count(1) >= 60, 'easy: ' + count(1));
+  assert.ok(count(1) >= 58, 'easy: ' + count(1));
   assert.ok(count(2) >= 3 * 27, 'medium: ' + count(2));
   assert.ok(count(3) >= 58, 'hard: ' + count(3));
 });

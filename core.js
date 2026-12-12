@@ -216,6 +216,7 @@
         'china-pop', 'earth-round', 'speed-light', 'plane-alt', 'iss-alt', 'earth-age', 'everest', 'deepest',
         'moon-dist', 'mont-blanc'],
     },
+    { from: 29, size: 217, drop: ['world-pop'] }, // 14 Dec 2026: "how many people live on Earth" is too well known
   ];
 
   // The bank in use on a day (the newest that has started), the mix of that day, and a bank's cards of one level.

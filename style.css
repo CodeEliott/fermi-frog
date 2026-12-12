@@ -232,6 +232,7 @@ h2:focus { outline: none; }
 }
 .go:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--pink-dark); }
 .go:disabled { opacity: 0.55; cursor: default; }
+.go.away { visibility: hidden; } /* while the answer shows: an empty place, which a tap cannot press */
 .ghost { padding: 0.55rem; border: 3px solid var(--cream); border-radius: 9px; background: transparent; color: var(--cream); font-weight: 600; }
 .ghost:active { transform: translateY(2px); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }

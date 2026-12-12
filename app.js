@@ -551,8 +551,12 @@
       howBox.hidden = !howBox.hidden;
       howToggle.setAttribute('aria-expanded', String(!howBox.hidden));
     } });
-    const after = h('div', { class: 'after', hidden: true }, h('div', { class: 'answer-row' }, answer, howToggle), howBox);
-    const go = h('button', { class: 'go', type: 'button', onclick: press });
+    // "Next fly" is its own button, in the answer's place, away from "Catch it": a quick double tap on it lands on the
+    // next fly's widths (harmless), never on "Catch it".
+    const next = h('button', { class: 'go next', type: 'button', onclick: press });
+    const after = h('div', { class: 'after', hidden: true }, h('div', { class: 'answer-row' }, answer, howToggle), next, howBox);
+    const go = h('button', { class: 'go', type: 'button', text: T('play.catch'), onclick: press });
+    let armedAt = 0; // "Catch it" (and Space) only answer from this clock time on: a new fly cannot be caught by accident
 
     /* ---- the calculator: a panel over the controls. Its sums are in calc.js ---- */
     let sum = K.start();
@@ -677,7 +681,9 @@
       howToggle.setAttribute('aria-expanded', 'false');
       tools.hidden = false;
       fly.hidden = true;
-      go.textContent = T('play.catch');
+      go.classList.remove('away');
+      go.disabled = false;
+      armedAt = Date.now() + 600;
       stage.pose('think');
       tape.reset();
       calcPress('clear');
@@ -758,6 +764,7 @@
         if (index + 1 < ROUND) { Sound.play('next'); return ask(index + 1); }
         return showEnd(true);
       }
+      if (Date.now() < armedAt) return;
       answerNow(false);
     }
 
@@ -810,11 +817,11 @@
       answer.textContent = words.text;
       howBox.replaceChildren(h('p', { text: words.how }), h('p', { class: 'source', text: T('play.source', { source: words.source }) }));
       tools.hidden = true;
+      go.classList.add('away'); // it keeps its place, empty, so "Next fly" stays above it
       after.hidden = false;
-      go.textContent = T(index + 1 < ROUND ? 'play.next' : 'play.end');
-      go.disabled = false;
+      next.textContent = T(index + 1 < ROUND ? 'play.next' : 'play.end');
       phase = 'done';
-      go.focus({ preventScroll: true });
+      next.focus({ preventScroll: true });
     }
 
     show(screen, () => { stage.layout(); stage.setHeight(total(), false); tape.refit(); });

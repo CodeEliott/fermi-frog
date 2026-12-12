@@ -1,0 +1,20 @@
+<Rive version="1" kind="fragment">
+    <ImageAsset file="../friend/art/body.png" name="body" id="0:900"/>
+    <ImageAsset file="../friend/art/glasses.png" name="glasses" id="0:901"/>
+    <ImageAsset file="../friend/art/pupil-left.png" name="pupil-left" id="0:902"/>
+    <ImageAsset file="../friend/art/pupil-right.png" name="pupil-right" id="0:903"/>
+    <ImageAsset file="../friend/art/lids-half.png" name="lids-half" id="0:904"/>
+    <ImageAsset file="../friend/art/lids-shut.png" name="lids-shut" id="0:905"/>
+    <ImageAsset file="../friend/art/lids-joy.png" name="lids-joy" id="0:906"/>
+    <ImageAsset file="../friend/art/mouth.png" name="mouth" id="0:907"/>
+    <ImageAsset file="../friend/art/question.png" name="question" id="0:908"/>
+    <ImageAsset file="../friend/art/tongue.png" name="tongue" id="0:909"/>
+    <ImageAsset file="../friend/art/tongue-tip.png" name="tongue-tip" id="0:910"/>
+    <ImageAsset file="../friend/art/pond.webp" name="pond" id="0:911"/>
+    <ImageAsset file="../friend/art/pad.png" name="pad" id="0:912"/>
+    <ImageAsset file="../friend/art/fly-up.png" name="fly-up" id="0:913"/>
+    <ImageAsset file="../friend/art/fly-down.png" name="fly-down" id="0:914"/>
+    <ImageAsset file="art/card.png" name="card" id="0:920"/>
+    <ImageAsset file="art/deck.png" name="deck" id="0:921"/>
+    <ImageAsset file="art/tape.png" name="tape" id="0:922"/>
+</Rive>

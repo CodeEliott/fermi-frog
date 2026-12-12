@@ -1,0 +1,5 @@
+name: frog-answer
+main: Answer
+logs:
+  file: build/rive.log
+  problems: build/problems.log

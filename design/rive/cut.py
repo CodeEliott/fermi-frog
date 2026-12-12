@@ -203,3 +203,36 @@ if SCREEN.exists():
         if (at - 750) % 250:
             tape.paste((137, 139, 146), (at - 2, 142, at + 2, 168))
     tape.save(PLAY / 'tape.png', optimize=True)
+
+# 10. mockup 3 ("Home") borrows the title, the corner buttons and the panel of the real home screen, the same way
+SCREEN = OUT.parents[1] / 'home' / 'screen.jpg'
+if SCREEN.exists():
+    HOME = SCREEN.parent / 'art'
+    HOME.mkdir(exist_ok=True)
+    shot = Image.open(SCREEN).convert('RGB')
+    deck = shot.crop((0, 926, 750, 1624))
+    deck.paste(shot.getpixel((375, 1190)), (20, 1196 - 926, 730, 1324 - 926))  # an empty place: the Play button moves
+    deck.save(HOME / 'deck.png', optimize=True)
+
+    def lifted(box, radius, name):
+        part = shot.crop(box).convert('RGBA')
+        shape = Image.new('L', part.size, 0)
+        ImageDraw.Draw(shape).rounded_rectangle((0, 0, part.width - 1, part.height - 1), radius, fill=255)
+        part.putalpha(shape)
+        part.save(HOME / (name + '.png'), optimize=True)
+
+    lifted((24, 1199, 726, 1321), 18, 'play')
+    lifted((19, 18, 106, 110), 43, 'chip-profile')
+    lifted((644, 18, 731, 110), 43, 'chip-pond')
+    lifted((660, 120, 731, 196), 35, 'chip-sound')
+    logo = Image.open(ROOT / 'img/ui/logo.webp').convert('RGBA')
+    logo.resize((544, round(logo.height * 544 / logo.width)), Image.LANCZOS).save(HOME / 'logo.png', optimize=True)
+    # the Zs of the sleeping frog: everything blue and above its head
+    sleep = Image.open(ROOT / 'img/frog-plain/sleep.webp').convert('RGBA')
+    zs = sleep.crop((round(sleep.width * .62), 0, sleep.width, round(sleep.height * .24)))
+    px = zs.load()
+    for y in range(zs.height):
+        for x in range(zs.width):
+            r, g, b, a = px[x, y]
+            px[x, y] = (247, 243, 227, a) if x > 10 and b > 110 and b > g else (0, 0, 0, 0)  # cream: blue is lost on the water
+    zs.crop(zs.getbbox()).save(HOME / 'zs.png', optimize=True)

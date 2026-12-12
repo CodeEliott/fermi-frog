@@ -40,12 +40,32 @@ test('the server gives the game pages, and nothing else', async () => {
       assert.equal(res.headers.get('content-type'), type);
     }
 
+    const font = await fetch(base + '/fonts/jersey-20.woff2');
+    assert.equal(font.status, 200);
+    assert.equal(font.headers.get('content-type'), 'font/woff2');
+    assert.match(home.headers.get('content-security-policy'), /font-src 'self'/);
+    for (const page of ['/', '/privacy.html', '/legal.html']) {
+      assert.doesNotMatch(await (await fetch(base + page)).text(), /fonts\.(googleapis|gstatic)/, page); // the lettering comes from us, not Google
+    }
+
     const secrets = ['/data/scores.json', '/server.mjs', '/leaderboard.mjs', '/core.test.mjs', '/.claude/launch.json',
       '/%2e%2e/CLAUDE.md', '/nope', '/img/frog/nope.webp', '/img/frog/..%2f..%2fserver.mjs', '/img/frog/', '/img/secret/think.webp', '/img/frog/think.png', '/img/ui/logo.svg',
       '/design/PROMPTS.md', '/design/frog/sheet.webp'];
     for (const secret of secrets) {
       assert.equal((await fetch(base + secret)).status, 404, secret);
     }
+  });
+});
+
+test('the legal notice says who sells, and at what terms', async () => {
+  await withServer(async (base) => {
+    const res = await fetch(base + '/legal.html');
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /text\/html/);
+    const page = await res.text();
+    for (const must of [/SIRET/, /Entrepreneur individuel/, /293 B/, /Vercel/, /refund/i, /href="\/privacy\.html"/, /href="\/"/]) assert.match(page, must);
+    const P = globalThis.FermiProfile.PLAN; // the price on the page is the price the game charges
+    assert.match(page, new RegExp('\\b' + P.cents / 100 + ' euros'));
   });
 });
 

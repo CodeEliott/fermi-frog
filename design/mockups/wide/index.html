@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fermi Frog: wide-screen mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+20&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wide.css">
+</head>
+<body data-mode="A">
+  <!-- A mockup only: nothing here is wired to the real game, its scores or its accounts. -->
+  <main class="stage">
+    <section class="scene" id="scene">
+      <canvas id="sky"></canvas>
+      <div id="decor"></div>
+      <div id="pads"></div>
+      <img id="frog" class="frog" alt="" src="../../../img/frog-plain/think.webp">
+
+      <div class="squares" id="squares"></div>
+      <div class="chip"><span class="dot"></span>Pond <b id="pond">0</b></div>
+      <div class="sign" id="sign"></div>
+
+      <nav class="switch" aria-label="Mockup">
+        <button data-pick="A">A · Panorama</button>
+        <button data-pick="B">B · The crossing</button>
+      </nav>
+    </section>
+
+    <section class="dock">
+      <div class="readout"><b id="lo"></b> to <b id="hi"></b> <span id="unit"></span></div>
+      <div class="ruler" id="ruler">
+        <div id="ticks"></div>
+        <div class="win" id="win"><span>◀ Drag me ▶</span></div>
+      </div>
+      <div class="controls">
+        <div class="stakes" id="stakes"></div>
+        <button class="go" id="go">Catch it</button>
+      </div>
+    </section>
+  </main>
+  <script src="wide.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@
   const Sprites = window.FermiSprites;
   const SHEETS = window.FERMI_SHEETS;
   const Sound = window.FermiSound;
+  const Puppet = window.FermiPuppet;
   const ROUND = C.ROUND;
   const STORE_KEY = 'fermi-frog:v1'; // boot.js reads the same key
   const FEET = 0.74; // where the frog's feet are in the scene, as a share of the scene's height (same as style.css)
@@ -78,7 +79,7 @@
   const face = (avatar) => 'img/frog/' + C.cleanAvatar(avatar) + '.webp'; // a player's frog; anything unknown becomes the first frog
 
   // The pose that sums up a final score, one per zone, from a splash in the pond to an astronaut on the moon.
-  const FINAL_POSES = ['splash', 'shrug', 'climb', 'proud', 'wink', 'astronaut'];
+  const FINAL_POSES = ['splash', 'shrug', 'cheer', 'proud', 'wink', 'astronaut'];
   const finalPose = (points) => FINAL_POSES[C.ZONES.indexOf(C.zoneFor(points))];
 
   const app = document.getElementById('app');
@@ -384,8 +385,6 @@
       img.removeAttribute('style');
       if (kind && !grows && img.dataset.kind !== kind) { img.dataset.kind = kind; img.src = 'img/perch/' + kind + '.webp'; }
       if (kind === 'reed') Object.assign(img.style, px(World.reedBox(at)), { transform: 'none' });
-      // on the tree, nothing is placed by style.css: the pad and the cloud go under the frog's feet here
-      else if (kind && !grows && at.free) Object.assign(img.style, { left: at.x + 'px', top: at.y + 'px', width: at.frog * 1.2 + 'px' });
       if (grows) {
         const box = World.branchBox(at);
         Object.assign(branch.style, px(box), { borderImageWidth: '0 ' + Math.round(box.tip) + 'px 0 0' });
@@ -394,7 +393,7 @@
     return { els: [branch, img], place };
   }
 
-  function makeStage(extra) {
+  function makeStage() {
     const scenery = h('div', { class: 'world', 'aria-hidden': 'true' });
     // where the frog's feet are: style.css puts them lower on a computer
     const feet = () => (el.clientHeight && frog.offsetTop ? frog.offsetTop / el.clientHeight : FEET);
@@ -403,7 +402,7 @@
     const img = h('img', { class: 'frog-img', alt: '', draggable: 'false' });
     const film = h('div', { class: 'frog-film', hidden: true }); // the animated frog, laid exactly over the still one
     const frog = h('div', { class: 'frog' }, img, film);
-    const el = h('div', { class: 'stage' + (extra ? ' ' + extra : '') }, scenery, ...perch.els, frog);
+    const el = h('div', { class: 'stage' }, scenery, ...perch.els, frog);
     let height = 0, pose = '', stop = () => {};
 
     function stand() {
@@ -473,24 +472,16 @@
     return chip;
   }
 
+  let greeted = false; // the frog hops hello the first time the start screen opens, not on every return to it
+  // The painted pond, from edge to edge, with the frog on its lily pad; over it the title, and a dock of big buttons.
   function showHome() {
     game = null;
-    const waitingForMidnight = isDone(today);
-    // Before today's round: the frog writes under the title. After it: nothing left to do, so the scene is the pond.
-    const stage = waitingForMidnight ? null : makeStage('tall');
-    const scene = stage ? stage.el : makePond();
-    if (stage) {
-      stage.pose('write');
-      scene.append(h('img', { class: 'logo', src: 'img/ui/logo.webp', alt: '', draggable: 'false' }));
-    }
-    scene.append(
-      // the player's frog, in the corner: the way to the profile
-      h('button', { class: 'me-chip', type: 'button', 'aria-label': T('home.profile'), title: T('home.profile'), onclick: () => showProfile() },
-        h('img', { src: face(profile.avatar), alt: '' })),
-      // a lily pad in the other corner: the pond, on the whole screen
-      h('button', { class: 'me-chip pond-chip', type: 'button', 'aria-label': T('home.pond'), title: T('home.pond'), onclick: showPond },
-        h('img', { src: 'img/pond/leaf-1.webp', alt: '' })),
-      soundChip());
+    const scenery = h('div', { class: 'world', 'aria-hidden': 'true' });
+    const pad = h('img', { class: 'home-pad', src: 'img/perch/pad.webp', alt: '', hidden: true }); // for a pond without a painted one
+    const spot = h('div', { class: 'living' }, h('img', { src: 'img/puppet/still.webp', alt: '', draggable: 'false' }));
+    // The living frog moves, looks and naps (puppet.js). Players who ask for less motion keep the still one.
+    const puppet = still ? null : Puppet.mount(spot, { sound: (name) => Sound.play(name), hello: !greeted });
+    greeted = true;
 
     const started = !!store.days[today] && !isDone(today);
     const label = T(isDone(today) ? 'home.result' : started ? 'home.continue' : 'home.play');
@@ -499,22 +490,47 @@
     let fine = T('home.round', { n: today, date: date.getUTCDate() + ' ' + I.month(profile.lang, date.getUTCMonth()) });
     if (!fine.endsWith('.')) fine += '.'; // a short month already ends with a dot: "19 nov."
     if (run >= 2) fine += ' ' + T('home.streak', { n: run });
-    if (waitingForMidnight) fine += ' ' + T('end.midnight');
+    if (isDone(today)) fine += ' ' + T('end.midnight');
 
-    show(h('div', { class: 'screen home' },
-      scene,
-      h('div', { class: 'deck' },
-        h('h2', { class: 'tagline', text: T('home.tagline') }),
-        h('ol', { class: 'steps' },
-          h('li', { text: T('home.step1') }), h('li', { text: T('home.step2') }), h('li', { text: T('home.step3') })),
-        h('button', { class: 'go', type: 'button', text: label, onclick: startDaily }),
-        h('div', { class: 'pair' }, ghost(T('home.leaderboard'), showBoard), ghost(T('home.practice'), startPractice)),
-        ESTIMATHON.length ? h('button', { class: 'estimathon', type: 'button', onclick: startEstimathon },
-          h('span', { class: 'approx', 'aria-hidden': 'true', text: '≈' }), T('home.estimathon'),
-          h('span', { class: 'secs', text: T('home.estimathon.time') })) : null,
-        supports() ? ghost(T('home.past'), showPast) : null,
-        h('p', { class: 'fine', text: fine }))),
-    stage ? () => { stage.layout(); stage.setHeight(0, false); } : null);
+    const head = h('div', { class: 'home-head' },
+      h('img', { class: 'logo', src: 'img/ui/logo.webp', alt: '', draggable: 'false', width: '820', height: '522' }),
+      h('h2', { class: 'tagline', text: T('home.tagline') }));
+    const tile = (name, picture, text, onclick, extra) => h('button', { class: 'tile ' + name, type: 'button', onclick },
+      h('img', { src: picture, alt: '' }), text, extra);
+    const dock = h('div', { class: 'dock' },
+      h('button', { class: 'go' + (label.length > 8 ? ' long' : ''), type: 'button', onclick: (e) => {
+        if (!puppet) return startDaily();
+        e.currentTarget.disabled = true; // one leap: a second tap must not start the round twice
+        puppet.leap(startDaily);
+      } }, label, h('small', { text: fine })),
+      tile('practice', 'img/puppet/still.webp', T('home.practice'), startPractice),
+      ESTIMATHON.length ? tile('estimathon', 'img/puppet/fly-up.webp', T('home.estimathon'), startEstimathon,
+        h('span', { class: 'secs', text: T('home.estimathon.time') })) : null,
+      tile('climbers', 'img/badge/moon.webp', T('home.leaderboard'), showBoard),
+      supports() ? ghost(T('home.past'), showPast) : null);
+
+    const screen = h('div', { class: 'screen home' }, scenery, pad, spot,
+      // the player's frog, in the corner: the way to the profile
+      h('button', { class: 'me-chip', type: 'button', 'aria-label': T('home.profile'), title: T('home.profile'), onclick: () => showProfile() },
+        h('img', { src: face(profile.avatar), alt: '' })),
+      // a lily pad in the other corner: the pond, on the whole screen
+      h('button', { class: 'me-chip pond-chip', type: 'button', 'aria-label': T('home.pond'), title: T('home.pond'), onclick: showPond },
+        h('img', { src: 'img/pond/leaf-1.webp', alt: '' })),
+      soundChip(), head, dock);
+
+    function layout() {
+      if (!screen.clientWidth) return;
+      const wide = wideScreen();
+      const at = World.pondLayout({ width: screen.clientWidth, height: screen.clientHeight, wide,
+        head: head.offsetTop + head.offsetHeight, dock: screen.clientHeight - dock.offsetTop });
+      pad.hidden = World.buildPond(scenery, at, wide);
+      const size = at.frog * 1.29; // the picture has room around the frog
+      Object.assign(spot.style, { left: at.x + 'px', top: at.feet + 'px', width: size + 'px' });
+      Object.assign(pad.style, { left: at.x + 'px', top: at.feet + 'px', width: size * 1.15 + 'px' });
+    }
+    show(screen, layout);
+    // the title and the buttons change size when their font arrives: the frog must stay between them
+    if (window.ResizeObserver) { const watch = new ResizeObserver(layout); watch.observe(head); watch.observe(dock); }
   }
 
   /* ---------- screen: play ---------- */
@@ -768,7 +784,8 @@
       answerNow(false);
     }
 
-    // Lock the range and show the answer. `timedOut`: the minute ran out, so the fly escapes whatever the range.
+    // Lock the range and show the answer. `timedOut`: the minute ran out, so the range on the scale is locked as it is
+    // (the fly escapes only if the player never moved the scale).
     async function answerNow(timedOut) {
       if (phase !== 'ask') return;
       phase = 'busy';
@@ -776,7 +793,7 @@
       showCalc(false);
       go.disabled = true;
       const before = total();
-      game.ranges.push(timedOut ? C.ESCAPED.slice() : tape.range());
+      game.ranges.push(timedOut ? C.rangeAtTimeUp(tape.range(), tape.moved()) : tape.range());
       if (game.mode === 'daily') {
         store.days[today] = { ...store.days[today], ranges: game.ranges };
         save();
@@ -830,82 +847,91 @@
 
   /* ---------- the tree: the whole world, with every frog at its height ---------- */
 
-  // On a computer it is the whole screen above the deep water: the wide pictures, one zone as tall as the window,
-  // and the player's frog as big as in a round, on its perch. On a phone it is a narrow window above the panel.
+  // One painted tree, from the pond to the moon (world.js). On a computer it fills the screen above the deep water.
+  // On a phone it is a window above the panel, and the picture slides sideways as you scroll, to follow the trunk.
   function makeTree(myTotal) {
     const wide = wideScreen();
     const scenery = h('div', { class: 'world', 'aria-hidden': 'true' });
     const layer = h('div', { class: 'tree-layer' });
-    const perch = makePerch(); // what the player's frog stands on (on a computer)
-    const el = h('div', { class: 'stage tree' + (wide ? ' wide' : ''), tabindex: '0', 'aria-label': T('board.tree') },
-      h('div', { class: 'tree-inner' }, scenery, layer));
-    let world = null, board = null, myEntry = null, centred = false;
+    const inner = h('div', { class: 'tree-inner' }, scenery, layer);
+    const el = h('div', { class: 'stage tree' + (wide ? ' wide' : ''), tabindex: '0', 'aria-label': T('board.tree') }, inner);
+    const rowOf = World.treeRows(myTotal);
+    let size = null, board = null, myEntry = null, centred = false;
 
     // a name tag: the player's frog, then the name and the score
     const tag = (cls, avatar, text) => h('div', { class: cls }, h('img', { src: face(avatar), alt: '' }), h('span', { text }));
 
     function draw() {
-      if (!world) return;
-      const kids = [];
-      const put = (node, top) => { node.style.top = Math.round(top) + 'px'; kids.push(node); return node; };
-      for (const zone of C.ZONES) {
-        put(h('div', { class: 'zone-line' }, h('span', null, h('img', { src: badge(zone), alt: '' }), zoneWord(zone) + ' ' + zone.from)),
-          world.floorOf(zone.from));
-      }
+      if (!size) return;
+      const { tree } = size;
+      const taken = []; // the boxes nothing else may cover: [left, top, right, bottom]
+      const put = (node, x, y) => { node.style.left = Math.round(x) + 'px'; node.style.top = Math.round(y) + 'px'; layer.append(node); return node; };
+      const boxOf = (node, x, y) => [x - node.offsetWidth / 2, y - node.offsetHeight / 2, x + node.offsetWidth / 2, y + node.offsetHeight / 2];
+      layer.replaceChildren();
 
-      // the other players: two columns of name tags, moved down a little when two would overlap
-      const rows = board ? board.top.filter((e) => e.id !== myEntry).slice(0, 24) : [];
-      const used = [[], []];
-      for (const e of rows) {
-        let y = world.yOf(e.total), column = -1;
-        for (let tries = 0; tries < 8 && column < 0; tries++) {
-          column = used.findIndex((ys) => ys.every((other) => Math.abs(other - y) >= 24));
-          if (column < 0) y += 24;
-        }
-        if (column < 0) continue;
-        used[column].push(y);
-        put(tag('tag', e.avatar, e.name + ' ' + e.total), y).style.right = column === 0 ? '2%' : '37%';
-      }
+      // a wooden sign where each zone begins
+      C.ZONES.forEach((zone, i) => {
+        if (World.TREE.signs[i] == null) return;
+        const x = World.TREE.signs[i] * tree, y = World.TREE.floors[i] * tree;
+        taken.push(boxOf(put(h('div', { class: 'sign', text: zoneWord(zone) + ' ' + zone.from }), x, y), x, y));
+      });
 
-      let mine = null;
+      // the player's frog, on its zone's landing place, its name over its head
       if (myTotal != null) {
-        const y = world.yOf(myTotal);
         const first = !!board && !!board.me && board.me.id === myEntry && board.me.rank === 1;
         const pose = first ? 'champion' : finalPose(myTotal); // a crown for the top frog
-        mine = { y, pose, trunk: world.trunkX(myTotal),
-          frog: put(h('img', { class: 'tree-frog', src: sprite(pose), alt: '', 'data-pose': pose }), y),
-          tag: put(tag('tag me', profile.avatar, T('board.tag', { n: myTotal })), y + 14) };
-        if (wide) kids.push(...perch.els);
+        const place = World.TREE.places[C.ZONES.indexOf(C.zoneFor(myTotal))], x = place.x * tree, y = place.y * tree;
+        const mine = put(h('div', { class: 'tree-frog' }, tag('tag me', profile.avatar, T('board.tag', { n: myTotal })),
+          h('img', { src: sprite(pose), alt: '' })), x, y);
+        const w = Math.max(mine.offsetWidth, mine.firstChild.offsetWidth) / 2, tall = mine.offsetWidth * 1.45; // its picture may still be loading
+        taken.push([x - w, y - tall, x + w, y + 6]);
       }
-      layer.replaceChildren(...kids);
-      if (mine) placeMe(mine);
+
+      // the other players: a name tag on either side of the trunk, moved down a little when two would overlap
+      const rows = board ? board.top.filter((e) => e.id !== myEntry).slice(0, 24) : [];
+      const sides = wide ? [-0.1, 0.1, -0.24, 0.24] : [-0.12, 0.12];
+      rows.forEach((e, n) => {
+        const node = put(tag('tag', e.avatar, e.name + ' ' + e.total), 0, 0);
+        for (let tries = 0; tries < 10; tries++) {
+          const y = rowOf(e.total) * tree + tries * 14;
+          for (let i = 0; i < sides.length; i++) {
+            const half = node.offsetWidth / 2 + 6, view = { width: el.clientWidth, tree };
+            // on a phone the camera sways: stay where the tag is whole both a little before and a little after it is centred
+            const near = [-0.2, 0.2].map((d) => World.treeCamera(y / tree + d, view));
+            const x = Math.max(Math.max(...near) + half, Math.min(Math.min(...near) + el.clientWidth - half, (World.treePath(y / tree) + sides[(i + n) % sides.length]) * tree));
+            const box = boxOf(node, x, y);
+            if (taken.some((t) => box[0] < t[2] + 4 && box[2] > t[0] - 4 && box[1] < t[3] + 2 && box[3] > t[1] - 2)) continue;
+            taken.push(box);
+            node.style.left = Math.round(x) + 'px';
+            node.style.top = Math.round(y) + 'px';
+            return;
+          }
+        }
+        node.remove(); // no room: the list below the tree has everybody
+      });
     }
 
-    // The player's frog, once it is on the page and has a size. The climbing frog holds on to the trunk itself:
-    // its picture faces right, so it is turned round to reach the trunk on the left.
-    function placeMe({ y, pose, trunk, frog, tag }) {
-      const w = frog.offsetWidth;
-      const holds = pose === 'climb' && trunk != null;
-      frog.classList.toggle('holds', holds);
-      let x;
-      if (holds) x = trunk + w * 0.43;              // its hands, 7% in from the picture's edge, on the trunk's edge
-      else if (wide) x = el.clientWidth * 0.3;
-      if (x != null) frog.style.left = x + 'px';
-      if (wide) {
-        perch.place(holds ? null : World.perchFor(myTotal), { x, y, frog: w, trunk, bottom: y + world.band * 0.3, free: true });
-        tag.style.left = x + w * 0.55 + 'px';
-        tag.style.top = y - w * 0.25 + 'px';
-      } else tag.style.left = '4%';
+    // on a phone, slide the tree sideways so the trunk stays in the window
+    function follow() {
+      if (!size) return;
+      const x = World.treeCamera((el.scrollTop + el.clientHeight / 2) / size.tree, { width: el.clientWidth, tree: size.tree });
+      inner.style.transform = 'translateX(' + -Math.round(x) + 'px)';
     }
+    el.addEventListener('scroll', follow, { passive: true });
 
     return {
       el,
       layout() {
         if (!el.clientWidth) return;
-        world = World.buildTree(scenery, el.clientWidth, wide, el.clientHeight);
+        size = World.buildTree(scenery, el.clientWidth, wide);
+        Object.assign(inner.style, { width: size.tree + 'px', height: size.height + 'px' });
         draw();
         // the player's frog in view: on a computer low in the window, under the card with the verdict
-        if (!centred) { centred = true; el.scrollTop = world.yOf(myTotal == null ? 60 : myTotal) - el.clientHeight * (wide ? 0.8 : 0.62); }
+        if (!centred) {
+          centred = true;
+          el.scrollTop = (myTotal == null ? World.TREE.places[0].y : rowOf(myTotal)) * size.tree - el.clientHeight * (wide ? 0.8 : 0.66);
+        }
+        follow();
       },
       setBoard(next, entry) { board = next; myEntry = entry; draw(); },
     };

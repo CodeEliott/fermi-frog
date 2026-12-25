@@ -50,3 +50,61 @@ test('the reeds reach from under the frog down to the bottom of the scene', () =
   const deep = World.reedBox({ ...at, bottom: 900 });
   assert.ok(deep.top + deep.height >= 899.5 && deep.width > r.width);
 });
+
+/* ---- the painted tree (home, result, leaderboard) ---- */
+
+const { TREE } = World;
+
+test('the painted tree is there, in two pictures', () => {
+  for (const name of ['tree-top', 'tree-pond']) assert.ok(existsSync('img/world/' + name + '.webp'), name);
+  assert.ok(TREE.cut > 0 && TREE.cut < TREE.places[0].y && TREE.places[0].y < TREE.height);
+});
+
+test('every zone has its place to land, higher than the zone below', () => {
+  assert.equal(TREE.places.length, 6);
+  TREE.places.forEach((place, i) => {
+    assert.ok(place.x > 0 && place.x < 1);
+    if (i) assert.ok(place.y < TREE.places[i - 1].y);
+  });
+});
+
+test('on the tree, the player\'s frog stands on its zone\'s landing place', () => {
+  for (const mine of [0, 60, 100, 199, 200, 340, 455, 500]) {
+    assert.equal(World.treeRows(mine)(mine), TREE.places[Math.min(5, Math.floor(mine / 100))].y, String(mine));
+  }
+});
+
+test('more points is never lower on the tree, whoever is looking', () => {
+  for (const mine of [null, 0, 60, 100, 199, 340, 499, 500]) {
+    const row = World.treeRows(mine);
+    for (let s = 0; s < 500; s += 5) assert.ok(row(s + 5) <= row(s), mine + ': ' + s);
+  }
+});
+
+test('the camera follows the trunk but never shows past the picture', () => {
+  const view = { width: 390, tree: 780 };
+  for (let y = 0; y <= 4.3; y += 0.05) {
+    const x = World.treeCamera(y, view);
+    assert.ok(x >= 0 && x <= 390, String(y));
+  }
+  for (const place of TREE.places) { // each landing place is well inside the window when it is in the middle of it
+    const x = place.x * 780 - World.treeCamera(place.y, view);
+    assert.ok(x > 50 && x < 340, JSON.stringify(place));
+  }
+  assert.equal(World.treeCamera(2, { width: 1280, tree: 1280 }), 0); // on a computer the whole width shows
+});
+
+test('the pond of the home screen keeps the frog above the buttons and under the title', () => {
+  for (const [w, h, wide, head, dock] of [[390, 844, false, 260, 250], [375, 667, false, 240, 250], [320, 568, false, 210, 235], [390, 844, false, 260, 310], [1280, 900, true, 300, 260], [900, 544, true, 220, 250]]) {
+    const p = World.pondLayout({ width: w, height: h, wide, head, dock });
+    assert.ok(p.tree >= w, 'the picture covers the window');
+    assert.ok(p.feet - p.frog > 0 && p.frog >= 90);
+    if (!wide) {
+      assert.ok(p.feet < h - dock, 'the feet are above the buttons');
+      assert.ok(p.feet - p.frog >= head - 1 || p.frog === 90, 'the head is under the title');
+    }
+    assert.ok(Math.abs(p.left + TREE.places[0].x * p.tree - p.x) < 1, 'the painted pad is under the frog');
+    assert.ok(p.left <= 0 && p.left + p.tree >= w);
+    assert.ok(p.top + TREE.cut * p.tree <= 0, 'the pond picture reaches the top of the window');
+  }
+});

@@ -236,3 +236,13 @@ if SCREEN.exists():
             r, g, b, a = px[x, y]
             px[x, y] = (247, 243, 227, a) if x > 10 and b > 110 and b > g else (0, 0, 0, 0)  # cream: blue is lost on the water
     zs.crop(zs.getbbox()).save(HOME / 'zs.png', optimize=True)
+
+# 11. the layers the game used for its first living frog (img/puppet now holds the detailed frog of frog2/): small lossless webp
+GAME = ROOT / 'design' / 'rive' / 'puppet-v1'
+GAME.mkdir(exist_ok=True)
+for name in ('body', 'mouth', 'pupil-left', 'pupil-right', 'lids-half', 'lids-shut', 'lids-joy',
+             'tongue', 'tongue-tip', 'glasses', 'question'):
+    Image.open(OUT / (name + '.png')).save(GAME / (name + '.webp'), lossless=True, quality=100, method=6)
+zs = OUT.parents[1] / 'home' / 'art' / 'zs.png'
+if zs.exists():
+    Image.open(zs).save(GAME / 'zs.webp', lossless=True, quality=100, method=6)

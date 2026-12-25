@@ -1,0 +1,68 @@
+/* Home mockups. One painted world behind everything; the menu is part of it. */
+html, body { height: 100%; overflow: hidden; }
+body { display: block; background: #0E1428; }
+.scroller { position: fixed; inset: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.tower { position: relative; width: 100%; overflow: hidden; }
+.art { position: absolute; top: 0; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.pond-home { position: absolute; left: 0; right: 0; bottom: 0; container-type: size; }
+
+/* ---------- the pixel button: a stepped outline, a lit top edge, a thick dark lip it sinks into ---------- */
+.px { --c: var(--cream); --lit: #fff; --lip: #C9BE97; --ink: var(--navy);
+  position: relative; border: 0; background: var(--c); color: var(--ink); line-height: 1; cursor: pointer; margin: 4px;
+  padding: 12px 16px 20px; touch-action: manipulation;
+  box-shadow: inset 0 4px 0 var(--lit), inset 0 -8px 0 var(--lip), 0 -4px 0 var(--navy), 0 4px 0 var(--navy), -4px 0 0 var(--navy), 4px 0 0 var(--navy), 0 10px 0 rgb(8 20 40 / .38); }
+.px:active, .px.pressed { transform: translateY(6px); padding-bottom: 14px; margin-bottom: 10px;
+  box-shadow: inset 0 4px 0 var(--lit), inset 0 -2px 0 var(--lip), 0 -4px 0 var(--navy), 0 4px 0 var(--navy), -4px 0 0 var(--navy), 4px 0 0 var(--navy); }
+@media (hover: hover) { .px:hover { filter: brightness(1.05); } }
+.px.play { --c: #F0648C; --lit: #FF9DB9; --lip: #A83460; color: #fff; }
+.px.play { padding: 14px 20px 26px; box-shadow: inset 0 5px 0 var(--lit), inset 0 -12px 0 var(--lip), 0 -4px 0 var(--navy), 0 4px 0 var(--navy), -4px 0 0 var(--navy), 4px 0 0 var(--navy), 0 12px 0 rgb(8 20 40 / .38); }
+.px.play:active { padding-bottom: 20px; }
+.px.play b { font-size: 50px; font-weight: 400; text-shadow: 0 4px 0 #8C2650; }
+.px.play small { display: block; margin-top: 4px; font-size: 20px; color: #fff; }
+.px.green { --c: #57C46F; --lit: #9BEBA6; --lip: #23703A; }
+.px.yellow { --c: #FFD23F; --lit: #FFEE9E; --lip: #C28A16; }
+.px img { image-rendering: pixelated; }
+:focus-visible { outline-offset: 7px; }
+
+.logo2 { position: absolute; left: 50%; top: 14px; width: min(64cqw, 300px, 40cqh); translate: -50% 0; z-index: 3; }
+.chip { position: absolute; top: 14px; z-index: 5; width: 50px; height: 50px; padding: 3px; border: 4px solid var(--navy); background: var(--cream); color: var(--navy); font-size: 28px; line-height: 1; box-shadow: inset 0 -5px 0 #C9BE97, 0 4px 0 rgb(8 20 40 / .38); }
+.chip:active { transform: translateY(3px); }
+.chip img { width: 100%; height: 100%; object-fit: contain; }
+.chip.me { left: 14px; } .chip.sound { right: 14px; }
+
+
+.uptree { position: absolute; z-index: 5; display: flex; align-items: center; gap: 8px; border: 0; background: none; color: #fff; font-size: 24px; padding: 8px; text-shadow: 0 3px 0 var(--navy), 2px 0 0 var(--navy), -2px 0 0 var(--navy), 0 -2px 0 var(--navy); }
+.uptree i { width: 0; border: 10px solid transparent; border-top: 0; border-bottom: 13px solid var(--yellow); filter: drop-shadow(0 3px 0 var(--navy)); animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { translate: 0 -5px; } }
+.uptree { left: 50%; translate: -50% 0; top: calc(14px + min(64cqw, 300px, 40cqh) * .66); }
+.todown { position: fixed; z-index: 20; left: 50%; bottom: 22px; translate: -50% 0; font-size: 24px; white-space: nowrap; }
+.said { position: fixed; z-index: 60; left: 50%; bottom: 100px; translate: -50% 0; padding: 10px 18px; background: var(--navy); color: #fff; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+.said.on { opacity: 1; }
+
+/* ---------- a dock of big buttons over the water ---------- */
+.dock .menu { position: absolute; z-index: 5; left: 50%; bottom: 26px; translate: -50% 0; width: min(100% - 28px, 520px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+.dock .play { grid-column: 1 / -1; }
+.dock .tile { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 18px; font-size: 22px; }
+.dock .tile img { height: 44px; }
+
+/* ---------- up the tree: today's frogs, sitting on the tree itself ---------- */
+.players > * { position: absolute; }
+.who { translate: -50% -100%; display: grid; justify-items: center; }
+.who img { width: var(--f2); filter: drop-shadow(0 4px 0 rgb(8 20 40 / .35)); }
+.who span { order: -1; margin-bottom: 4px; padding: 4px 9px 5px; background: var(--cream); color: var(--navy); font-size: 21px; white-space: nowrap; box-shadow: 0 -3px 0 var(--navy), 0 3px 0 var(--navy), 3px 0 0 var(--navy), -3px 0 0 var(--navy); }
+.who.you span { background: var(--yellow); }
+.zone { translate: -50% -50%; padding: 5px 12px 8px; background: #C98A4B; color: #2A1510; font-size: 22px; line-height: 1; white-space: nowrap; box-shadow: inset 0 3px 0 #E9B679, inset 0 -4px 0 #7C4A28, 0 -3px 0 var(--navy), 0 3px 0 var(--navy), 3px 0 0 var(--navy), -3px 0 0 var(--navy); }
+.zone::before, .zone::after { content: ""; position: absolute; top: 45%; width: 4px; height: 4px; background: #57311B; } .zone::before { left: 4px; } .zone::after { right: 4px; }
+@media (prefers-reduced-motion: reduce) { .uptree i { animation: none; } }
+.wide .zone { font-size: 30px; } .wide .who span { font-size: 26px; }
+
+/* the frog (frog.js, design/rive/frog2). The canvas is much taller than the frog: it needs the room to leap */
+.spot { position: absolute; width: var(--f); height: calc(var(--f) * .965); translate: -50% -100%; z-index: 4; pointer-events: none; }
+.spot canvas { position: absolute; left: 50%; bottom: 0; width: calc(var(--f) * 1.766); aspect-ratio: 800 / 1500; translate: -50% 4%; pointer-events: none; opacity: 0; }
+.spot .still { position: absolute; left: 50%; bottom: 0; width: calc(var(--f) * 1.245); translate: -48.7% 10.6%; }
+.spot.alive canvas { opacity: 1; } .spot.alive .still { visibility: hidden; }
+.hit { position: absolute; border: 0; padding: 0; background: none; pointer-events: auto; cursor: pointer; border-radius: 50%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.frog-hit { inset: 0; } .pad-hit { left: -45%; top: 78%; width: 190%; height: 46%; }
+.fly-hit { left: 102%; top: -9%; width: 42%; height: 38%; }
+.chip:focus:not(:focus-visible), .hit:focus:not(:focus-visible) { outline: none; }

@@ -10,3 +10,5 @@ node_modules/
 .env*
 # A preview of the animations, made again by design/anim/make.py preview
 design/anim/preview.gif
+# A tree painting that was not chosen: 14 MB, kept on this computer only
+design/home-v2/tree-alternative.png

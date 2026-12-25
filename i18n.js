@@ -13,9 +13,6 @@
   const WORDS = {
     en: {
       'home.tagline': 'Five flies a day. Guess the number, catch the fly, climb the tree.',
-      'home.step1': 'Drag the scale',
-      'home.step2': 'Pick a width',
-      'home.step3': 'Catch the fly',
       'home.play': 'Play',
       'home.continue': 'Keep climbing',
       'home.result': 'See my climb',
@@ -171,9 +168,6 @@
 
     fr: {
       'home.tagline': 'Cinq mouches par jour. Estime le nombre, attrape la mouche, grimpe à l’arbre.',
-      'home.step1': 'Fais glisser l’échelle',
-      'home.step2': 'Choisis une largeur',
-      'home.step3': 'Attrape la mouche',
       'home.play': 'Jouer',
       'home.continue': 'Continuer à grimper',
       'home.result': 'Voir mon ascension',
@@ -329,9 +323,6 @@
 
     es: {
       'home.tagline': 'Cinco moscas al día. Estima el número, atrapa la mosca, trepa al árbol.',
-      'home.step1': 'Arrastra la escala',
-      'home.step2': 'Elige una anchura',
-      'home.step3': 'Atrapa la mosca',
       'home.play': 'Jugar',
       'home.continue': 'Seguir trepando',
       'home.result': 'Ver mi subida',

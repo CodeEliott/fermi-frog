@@ -1,0 +1,15 @@
+<Rive version="1" kind="fragment">
+    <ImageAsset file="art/body.png" name="body" id="0:900"/>
+    <ImageAsset file="art/pupil-left.png" name="pupil-left" id="0:902"/>
+    <ImageAsset file="art/pupil-right.png" name="pupil-right" id="0:903"/>
+    <ImageAsset file="art/lids-half.png" name="lids-half" id="0:904"/>
+    <ImageAsset file="art/lids-shut.png" name="lids-shut" id="0:905"/>
+    <ImageAsset file="art/lids-joy.png" name="lids-joy" id="0:906"/>
+    <ImageAsset file="art/mouth.png" name="mouth" id="0:907"/>
+    <ImageAsset file="art/tongue.png" name="tongue" id="0:909"/>
+    <ImageAsset file="art/tongue-tip.png" name="tongue-tip" id="0:910"/>
+    <ImageAsset file="art/fly-up.png" name="fly-up" id="0:913"/>
+    <ImageAsset file="art/fly-down.png" name="fly-down" id="0:914"/>
+    <ImageAsset file="art/question.png" name="question" id="0:908"/>
+    <ImageAsset file="art/zs.png" name="zs" id="0:936"/>
+</Rive>

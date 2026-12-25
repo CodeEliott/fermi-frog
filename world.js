@@ -6,7 +6,8 @@
    slowly: a higher score shows a higher part of it. When the frog climbs into the next zone,
    the next scene comes down from above.
 
-   On the leaderboard, the six scenes are stacked into one tall tree.
+   The home screen, the result and the leaderboard show the painted tree instead: one tall picture, from the pond to the
+   moon (design/home-v2), so the trunk is one trunk all the way up.
 
    (Earlier worlds are kept: one drawn in code in design/archive, one made of two pictures in design/world/v1-*.) */
 (function (root) {
@@ -19,19 +20,6 @@
   // Every scene also has a wide picture, for a computer's screen (from Higgsfield, see design/desktop): its height divided by width
   const WIDE = { pond: 1344 / 3168, reeds: 1344 / 3168, trunk: 1344 / 3168, canopy: 1344 / 3168, clouds: 1344 / 3168, moon: 1344 / 3168 };
   const MOON_FEET = 0.68;    // on the moon, the frog's feet are this far down the picture: on the flat ground
-  const BAND = 1.25;         // on the leaderboard, each scene is a band this many times taller than wide
-  // How each scene meets the scene below it on the leaderboard (style.css): how far it runs into that scene's band,
-  // and how it ends. Mist fades out, starting `from` this far down the picture: never above the band's own bottom,
-  // or the top edge of the scene below would show as a line. Bumps is a hard leafy edge, for leaves over open sky,
-  // which would show through as ghosts if they faded.
-  const JOINS = [null, { run: 0, from: 0.77 }, { run: 0.3, from: 0.77 }, { run: 0.2, edge: 'bumps' }, { run: 0.2, from: 0.84 }, { run: 0.2, from: 0.84 }];
-  // In the wide pictures the reeds end in a strip of water and the pond starts with its own sky: the reeds run
-  // further down over the pond and fade out sooner, or the two would meet in a hard line.
-  const WIDE_JOINS = { 1: { run: 0.35, from: 0.6 } };
-  const MOON_SPOT = 0.72;    // the moon's frogs stand this far down their band
-  // Which part of each picture its band shows, from its top (0) to its bottom (1): the pond shows its water,
-  // the reeds hide their low sun, so the tree never has two suns; the clouds show their darkest sky, for the moon to fade into.
-  const SHOWS = [1, 0, 0.45, 0.45, 0, 0.45];
 
   // The pond at the bottom of the world can be another season (a supporter choice, see profile.js): 'pond-autumn' and so on.
   // Every season has a tall and a wide picture of the same sizes as the pond's.
@@ -155,55 +143,83 @@
     };
   }
 
-  /* ---------- the tree of the leaderboard ---------- */
+  /* ---------- the painted tree: home, result and leaderboard ---------- */
 
-  // Stack the six scenes inside `el`: the moon on top, the pond at the bottom.
-  // On a phone each scene is a band 1.25 times taller than wide. On a computer (`wide`) the tree takes the wide pictures,
-  // and each band is `band` pixels tall: one band fills the window, so the player's frog is as big as in a round.
-  // Returns where things are: yOf(score) is the row of a frog with that score, floorOf(score) is the bottom of its zone,
-  // trunkX(score) is how far across the trunk's edge is in that zone (null without a trunk).
-  function buildTree(el, width, wide, wideBand) {
-    const band = wide ? Math.round(wideBand) : Math.round(width * BAND);
-    const kind = wide ? 'wide' : 'tall';
-    if (el.dataset.kind !== kind) {
-      el.dataset.kind = kind;
-      el.replaceChildren();
-      for (let zone = TOP; zone >= 0; zone--) el.append(picture(sceneName(zone) + (wide ? '-wide' : '')));
+  // Every place is in tree widths (1 = the picture's width), from the picture's top left corner. Measured on the painting.
+  const TREE = {
+    height: 6604 / 1536,
+    cut: 2.5, // the picture is in two files that meet here: the home screen loads the lower one only (design/rive/frog2/game.py)
+    // where a frog stands in each zone: the lily pad, the mossy ledge, the mushroom, the nest, the cloud, the branch by the moon
+    places: [{ x: 0.328, y: 3.81 }, { x: 0.81, y: 2.926 }, { x: 0.219, y: 2.312 }, { x: 0.787, y: 1.697 }, { x: 0.375, y: 0.973 }, { x: 0.726, y: 0.526 }],
+    // where each zone begins, and its wooden sign (none for the pond: every frog starts there)
+    floors: [3.95, 3.078, 2.467, 1.996, 1.347, 0.783],
+    signs: [null, 0.4, 0.488, 0.27, 0.497, 0.362],
+    // where a phone's camera looks, from the bottom up: [height, across]. It sways with the trunk and the landing places.
+    path: [[4.3, 0.328], [3.35, 0.33], [2.95, 0.7], [2.32, 0.27], [1.72, 0.74], [1, 0.36], [0.45, 0.66], [0, 0.66]],
+  };
+
+  // The row of a score on the tree. The player's own score (`mine`, or null) is exactly on its zone's landing place,
+  // and the others are spread above and below it, so more points is never lower.
+  function treeRows(mine) {
+    const stops = TREE.floors.slice(0, TOP).map((y, zone) => [zone * ZONE, y]);
+    stops.push([TOP * ZONE, TREE.places[TOP].y]);
+    if (mine != null) {
+      const at = stops.findIndex(([score]) => score >= mine), own = [mine, TREE.places[zoneOf(mine)].y];
+      stops.splice(at < 0 ? stops.length : at, at >= 0 && stops[at][0] === mine ? 1 : 0, own);
     }
-    const ratioOf = (zone) => (wide ? WIDE[SCENES[zone]] : RATIO);
-    el.style.width = width + 'px';
-    el.style.height = band * SCENES.length + 'px';
-    const looks = [];
-    [...el.children].forEach((img, i) => {
-      const zone = TOP - i, join = (wide && WIDE_JOINS[zone]) || JOINS[zone];
-      // The pond, at the bottom, shows its whole picture: its sky reaches up behind the reeds, which fade out over it.
-      const tall = zone ? Math.round(band * (1 + join.run)) : Math.max(band, Math.round(width * ratioOf(zone)));
-      // a scene with a trunk keeps it in view, on the left (on a computer, centring the wide picture would cut it off)
-      const edge = trunkEdge(zone, wide), shown = Math.max(width, tall / ratioOf(zone)); // the picture's width on screen
-      looks[zone] = edge == null ? null : edge * shown;
-      img.style.top = (zone ? i * band : (i + 1) * band - tall) + 'px';
-      img.style.height = tall + 'px';
-      img.style.zIndex = String(zone + 1);                                  // a higher scene lies over the one below
-      img.style.objectPosition = (edge == null ? '50% ' : '0 ') + Math.round(SHOWS[zone] * 100) + '%';
-      if (zone) {
-        img.className = join.edge || 'mist';
-        if (join.from) img.style.setProperty('--from', join.from * 100 + '%');
-      }
-    });
-    const topOf = (zone) => (TOP - zone) * band;
-    return {
-      band,
-      height: band * SCENES.length,
-      floorOf: (score) => topOf(zoneOf(score)) + band,
-      trunkX: (score) => looks[zoneOf(score)],
-      yOf(score) {
-        const zone = zoneOf(score);
-        if (zone === TOP) return topOf(zone) + band * MOON_SPOT;
-        const low = wide ? 0.84 : 0.92; // on a computer the frog stands on its perch: the pad must not hang off the tree's bottom
-        return topOf(zone) + band * (low - (low - 0.14) * ((score - zone * ZONE) / ZONE));
-      },
+    return (score) => {
+      const i = stops.findIndex(([top]) => top >= score);
+      if (i < 1) return stops[i < 0 ? stops.length - 1 : 0][1];
+      const [a, b] = [stops[i - 1], stops[i]];
+      return a[1] + (b[1] - a[1]) * ((score - a[0]) / (b[0] - a[0]));
     };
   }
 
-  root.FermiWorld = { createBackdrop, buildTree, perchFor, setPond, WIDE, trunkEdge, reedBox, branchBox };
+  // Where the camera's path is across the tree, at the height `y`. Smooth from one point to the next.
+  function treePath(y) {
+    const i = Math.max(1, TREE.path.findIndex(([top]) => top <= y)), [a, b] = [TREE.path[i - 1], TREE.path[i]];
+    const t = clamp((a[0] - y) / (a[0] - b[0]), 0, 1);
+    return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t);
+  }
+
+  // How far the tree slides to the left when `y` is in the middle of a window `width` pixels wide, the tree being `tree` wide.
+  const treeCamera = (y, { width, tree }) => clamp(treePath(y) * tree - width / 2, 0, tree - width);
+
+  // Lay the painted tree inside `el`, for a window `width` pixels wide. A computer shows it from edge to edge;
+  // on a phone it is twice as wide as the window, and the camera follows the trunk.
+  function buildTree(el, width, wide) {
+    const tree = wide ? width : width * 2, cut = Math.round(TREE.cut * tree), height = Math.round(TREE.height * tree);
+    if (!el.children.length) el.append(picture('tree-top'), picture('tree-pond'));
+    const [top, pond] = el.children;
+    Object.assign(top.style, { width: tree + 'px', height: cut + 'px' });
+    Object.assign(pond.style, { width: tree + 'px', height: height - cut + 'px', top: cut + 'px' });
+    Object.assign(el.style, { width: tree + 'px', height: height + 'px' });
+    return { tree, height };
+  }
+
+  // The home screen: where the painting goes so that the frog, on the painted lily pad, sits above the buttons
+  // (`dock` pixels, on a phone) and under the title (`head` pixels). On a computer both are on the right, and the frog on the left.
+  // Returns the tree's width and its corner (left, top), the frog's feet (x, feet) and its height.
+  function pondLayout({ width, height, wide, head, dock }) {
+    const pad = TREE.places[0];
+    const tree = wide ? Math.max(width, height * 1.15) : width * 2;
+    const feet = height - (wide ? 0.248 * tree : Math.max(0.438 * tree, dock + 0.085 * tree));
+    const x = wide ? pad.x * tree : width / 2;
+    const frog = wide ? Math.min(340, height * 0.3) : clamp(feet - head, 90, 176);
+    return { tree, left: x - pad.x * tree, top: feet - pad.y * tree, x, feet, frog };
+  }
+
+  // Paint the home screen's pond inside `el`. A supporter's season (setPond) has no painted tree: its own pond fills the window
+  // instead, and the frog needs a lily pad. Returns true when the pad is already in the picture.
+  function buildPond(el, at, wide) {
+    const painted = pondName === 'pond', name = painted ? 'tree-pond' : pondName + (wide ? '-wide' : '');
+    if (el.dataset.name !== name) { el.dataset.name = name; el.replaceChildren(picture(name)); }
+    const cut = TREE.cut * at.tree;
+    Object.assign(el.firstChild.style, painted
+      ? { width: at.tree + 'px', height: TREE.height * at.tree - cut + 'px', left: at.left + 'px', top: at.top + cut + 'px' }
+      : { width: '100%', height: '100%', left: '0', top: '0', objectFit: 'cover', objectPosition: '50% 100%' });
+    return painted;
+  }
+
+  root.FermiWorld = { createBackdrop, TREE, treeRows, treePath, treeCamera, buildTree, pondLayout, buildPond, perchFor, setPond, WIDE, trunkEdge, reedBox, branchBox };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

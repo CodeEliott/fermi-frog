@@ -110,7 +110,8 @@
       onChange();
     }
 
-    function touched() { hint.hidden = true; }
+    let moved = false; // did the player move the scale since the last reset?
+    function touched() { hint.hidden = true; moved = true; }
 
     /* ---- dragging, with a little glide after a flick ---- */
     let last = null, speed = 0;
@@ -164,8 +165,10 @@
       // the range as two numbers, low and high
       range() { return locked ? [Math.pow(10, locked.lo), Math.pow(10, locked.hi)] : C.rangeFor(centre, width); },
       width() { return width; },
+      moved() { return moved; },
       setWidth(i) {
         if (locked || i === width) return Promise.resolve();
+        moved = true;
         width = i;
         onChange();
         return tween(centre, zoomFor(i), 240);
@@ -197,6 +200,7 @@
         locked = null;
         el.classList.remove('locked');
         centre = START;
+        moved = false;
         width = 0;
         zoom = zoomFor(0);
         hint.hidden = false;

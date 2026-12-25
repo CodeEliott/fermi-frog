@@ -132,6 +132,12 @@
     return { hit: true, points: pointsForRatio(ratio), ratio };
   }
 
+  // The range locked when the stopwatch reaches zero: the one on the scale, if the player moved it this question.
+  // A scale never touched (or set back to the start by reloading the page) lets the fly escape.
+  function rangeAtTimeUp(range, moved) {
+    return moved ? range : ESCAPED.slice();
+  }
+
   // Seconds left on the stopwatch of a question asked at `startedAt` (both are clock times, in milliseconds).
   // `limit` is the seconds a question gets: a minute unless told (the Estimathon mode gives 90).
   function secondsLeft(startedAt, now, limit = TIME_LIMIT) {
@@ -341,7 +347,7 @@
     NAME, ROUND, WIDTHS, POINTS, MAX_SCORE, ZONES, AVATARS, SUPPORTER_AVATARS, cleanAvatar,
     TIME_LIMIT, ESTIMATHON_TIME, ESCAPED, NEW_DEAL_DAY, BANKS, NEAR_MISS_DAY, NEAR, NEAR_POINTS,
     formatAmount, compactAmount, roundSig, localeOf: (lang) => numbersOf(lang).locale,
-    pointsForRatio, rangeFor, scoreRange, secondsLeft, zoneFor,
+    pointsForRatio, rangeFor, rangeAtTimeUp, scoreRange, secondsLeft, zoneFor,
     hashString, mulberry32, shuffle, dayNumber, dateOfDay, pickDaily, practiceDeal, estimathonDeal, mixFor,
     cleanName, squares, sum, streak,
   };

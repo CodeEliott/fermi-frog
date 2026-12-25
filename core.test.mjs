@@ -400,3 +400,11 @@ test('every question in the bank is complete', () => {
     assert.ok(q.answer >= 1 && q.answer <= 1e15, `${q.id} fits on the scale`);
   }
 });
+
+test('when the time runs out, the range on the scale still counts if the player set one', () => {
+  const set = [100, 1000];
+  assert.deepEqual(C.rangeAtTimeUp(set, true), set, 'a range the player moved to is locked as it is');
+  assert.equal(C.scoreRange(...C.rangeAtTimeUp(set, true), 500).hit, true, 'and it can catch the fly');
+  assert.deepEqual(C.rangeAtTimeUp(set, false), C.ESCAPED, 'a scale never touched (or reset by a reload) lets the fly escape');
+  assert.notEqual(C.rangeAtTimeUp(set, false), C.ESCAPED, 'a copy, so saving it cannot change ESCAPED');
+});

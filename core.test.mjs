@@ -186,6 +186,12 @@ test('questions added to the bank never change a day that was already dealt', ()
   assert.deepEqual(ids(26), ['world-pop', 'sheep-nz', 'sec-year', 'mcdo', 'alveoli']);
   assert.deepEqual(ids(27), ['cheese-france', 'around-the-world', 'wikipedia', 'wc-2022-crowd', 'ocean-volume']);
   assert.deepEqual(ids(28), ['berlin-wall', 'isner-mahut', 'languages', 'tern-lifetime', 'golden-gate-wire']);
+  // the days dealt from the 217-question bank, recorded before the 53 questions of 27 Dec 2026 were added
+  assert.deepEqual(ids(29), ['paris-medals', 'olympians', 'antarctic-melt', 'honey-flowers', 'neurons']);
+  assert.deepEqual(ids(33), ['cattle-world', 'vending-japan', 'serve', 'whale-breath', 'proxima']);
+  assert.deepEqual(ids(37), ['oldest-person', 'bolero-drum', 'leaky-tap', 'saffron-flowers', 'venus-day']);
+  assert.deepEqual(ids(40), ['moon-walkers', 'model-t-line', 'ants-per-person', 'great-fire-london', 'bitcoin-max']);
+  assert.deepEqual(ids(41), ['friends-episodes', 'pubs-uk', 'home-water-france', 'brain-watts', 'rain-year']);
 });
 
 test('the hard deck lasts at least six weeks', () => {
@@ -293,7 +299,7 @@ test('practice deals the day\'s mix, never today\'s questions, and no repeat unt
 });
 
 test('practice starts a level over once every question of it has been played', () => {
-  const day = 30;
+  const day = C.BANKS[C.BANKS.length - 1].from; // a day when every question is in the deal
   const pool = (level) => QUESTIONS.filter((q) => q.level === level && !RETIRED.includes(q.id)).length;
   let seen = [];
   const hard = [];

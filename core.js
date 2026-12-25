@@ -223,6 +223,7 @@
         'moon-dist', 'mont-blanc'],
     },
     { from: 29, size: 217, drop: ['world-pop'] }, // 14 Dec 2026: "how many people live on Earth" is too well known
+    { from: 42, size: 270 }, // 27 Dec 2026: 53 more questions, most of them medium, the deck that ran out first
   ];
 
   // The bank in use on a day (the newest that has started), the mix of that day, and a bank's cards of one level.
@@ -241,7 +242,18 @@
     return questions.slice(0, BANKS[k].size).filter((q) => q.level === level && !dropped.has(q.id));
   }
 
+  // Each deal is worked out once and remembered: a bank's first shuffle looks back at the days before it, and those
+  // look back in turn, so without this every new bank would make the deal several times slower.
+  const dealt = new WeakMap(); // questions -> Map of 'level day' -> that day's cards
   function levelDeal(questions, level, day) {
+    if (!dealt.has(questions)) dealt.set(questions, new Map());
+    const known = dealt.get(questions);
+    const key = level + ' ' + day;
+    if (!known.has(key)) known.set(key, dealLevel(questions, level, day));
+    return known.get(key);
+  }
+
+  function dealLevel(questions, level, day) {
     const perDay = perDayFor(level, day);
     // the newest bank that has started and changed this level's deck (its cards, or how many a day): a bank of hard
     // questions leaves the other decks alone

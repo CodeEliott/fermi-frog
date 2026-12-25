@@ -24,7 +24,7 @@ You cannot know the answer, but you can reason your way to the right size.
 
 Each question has a one-minute stopwatch: at zero, the fly escapes. A small calculator helps with the sums, and its
 result can be put on the scale with one press. Every day deals one easy question, three medium ones and a hard one,
-from a bank of about 200, so no question comes back for at least two weeks. Practice deals the questions you have not
+from a bank of about 250, so no question comes back for at least two weeks. Practice deals the questions you have not
 practised yet first, and never today's.
 
 | Height | 0 | 100 | 200 | 300 | 400 | 500 |

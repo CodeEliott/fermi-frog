@@ -1,0 +1,49 @@
+[
+  {
+    "created_at": "2026-12-25T13:06:06.124411Z",
+    "display_name": "Nano Banana 3",
+    "id": "27353e26-63b7-4a9b-a57c-214e1d64aef6",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130606_27353e26-63b7-4a9b-a57c-214e1d64aef6_min.40aaf49f3708f7063f5131812665b9fe2789b63d69e17241a63658f7af297ff5.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1664,
+      "medias": [
+        {
+          "data": {
+            "id": "7db8603a-3773-43c7-9f4c-ec586e0ac1a5",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/7db8603a-3773-43c7-9f4c-ec586e0ac1a5.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "3c4ee7b1-e1f8-4739-99f2-3025971e3401",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/3c4ee7b1-e1f8-4739-99f2-3025971e3401.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "acb118d2-bd9e-4e1d-be46-051a21e3581d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/acb118d2-bd9e-4e1d-be46-051a21e3581d.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Redraw the six round badges of the first attached picture, same order, same places: 3 columns, 2 rows, far apart, nothing touching, fully transparent background. Each badge is a round wooden medallion seen straight from the front, exactly like the round wooden disc in the third attached picture: the same bevelled warm brown wooden rim. Inside each rim, a small deep carved and painted scene in the realistic 3D animated feature film look of the second picture, simple and bold so that it stays readable when tiny:\ntop row: (1) a green lily pad with a pink water lily on teal water; (2) two brown cattails and green reeds before a pale misty sky; (3) rough brown tree bark with a round dark knothole and one small green leaf.\nbottom row: (4) a nest with one egg among green leaves; (5) one thick white cloud in a pink and orange evening sky; (6) a big pale full moon in a dark navy night sky.\nAll six rims identical in size and colour. NOT pixel art, no white border, no outline, no text, no glow, no shadow on the ground.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2496
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130606_27353e26-63b7-4a9b-a57c-214e1d64aef6.0113ee8c653451b1d7a68f7e1ae60166b0ac48a8406f6371f9babe2d6620765d.png",
+    "status": "completed"
+  }
+]

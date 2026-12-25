@@ -44,15 +44,13 @@ const PAGES = {
   '/tape.js': ['tape.js', 'text/javascript; charset=utf-8'],
   '/calc.js': ['calc.js', 'text/javascript; charset=utf-8'],
   '/pond.js': ['pond.js', 'text/javascript; charset=utf-8'],
-  '/sprites.js': ['sprites.js', 'text/javascript; charset=utf-8'],
-  '/sheets.js': ['sheets.js', 'text/javascript; charset=utf-8'],
   '/sound.js': ['sound.js', 'text/javascript; charset=utf-8'],
   '/water.js': ['water.js', 'text/javascript; charset=utf-8'],
   '/puppet.js': ['puppet.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
 };
 // The game's pictures, in ten known folders under img/. The strict pattern keeps every other file out.
-const PICTURE = /^\/img\/(frog|frog-plain|anim|pond|bugs|world|perch|badge|ui|puppet)\/([a-z0-9-]+)\.(webp|png|jpg)$/;
+const PICTURE = /^\/img\/(frog|pond|bugs|world|perch|badge|ui|puppet)\/([a-z0-9-]+)\.(webp|png|jpg)$/;
 const PICTURE_TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' };
 
 // The page may run only its own code. Fonts come from Google Fonts.

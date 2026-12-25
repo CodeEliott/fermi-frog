@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:04.864565Z",
+    "display_name": "Nano Banana 3",
+    "id": "60189cde-0659-4e0e-bf54-010f8172f266",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130904_60189cde-0659-4e0e-bf54-010f8172f266_min.1c078f2e16110d5e2546b24b0858fa505e4c03767635d11da9d9f1a9a41892df.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "aecdbe20-9ca3-4493-9e78-5ed79771ef0f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/aecdbe20-9ca3-4493-9e78-5ed79771ef0f.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "23e39852-ca92-43d4-ad01-62fcf90b14c8",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/23e39852-ca92-43d4-ad01-62fcf90b14c8.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "The kind professor of the first attached picture as a stylised character of a modern 3D animated feature film, on a fully transparent background, in the same look, light and materials as the second attached picture. Same pose and clothes: waist-up, dark hair combed back, friendly smile, grey wool suit, white shirt, dark tie, one hand raising a piece of chalk, the other hand letting a few small pieces of torn paper fall. On his shoulder sits a small version of the green frog of the second attached picture, with its large round glasses. Rounded, warm, clearly an animated character and not a photograph. No outline, no white border, no text, no glow, no shadow.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130904_60189cde-0659-4e0e-bf54-010f8172f266.9a3206572b2d6c5aa0d389d6b77c7e0502fa95d687bc3c3aae5357e98f448c99.png",
+    "status": "completed"
+  }
+]

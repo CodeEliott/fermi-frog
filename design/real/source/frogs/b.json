@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:08:59.700492Z",
+    "display_name": "Nano Banana 3",
+    "id": "00c3ce92-2178-4b08-9161-cbc6379355ce",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130859_00c3ce92-2178-4b08-9161-cbc6379355ce_min.13cfcd1c4df03e1963fb29ddecc1f4de5f755464ae8a26c8315faac0a2d0b13b.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "831d74d2-62e9-4002-838a-46900b337667",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/831d74d2-62e9-4002-838a-46900b337667.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "A character sheet of ONE frog in four poses, on a fully transparent background: 2 columns, 2 rows, four separate figures, each centred in its own quarter with a wide empty margin all around, nothing crossing from one quarter to another.\nEvery figure is exactly the frog of the attached picture, as the same 3D model rendered again: same chubby body, big head, moss green moist skin with very fine bumps and natural soft highlights, pale cream-yellow belly, webbed feet with round toes. It wears exactly ONE pair of glasses: the same large thin round brown wire glasses, each lens around one eye. Same big white eyes with warm brown iris, black pupil and one small natural glint. Same modern 3D animated feature film render, warm soft sunlight from the upper right, cool teal bounce light from the lower left, real materials.\nTop left: standing proudly, both hands on its hips, chest out, eyes closed by calm green eyelids, big satisfied closed smile. Top right: standing and shrugging, both arms bent with open palms turned up at the sides, head tilted, awkward crooked smile, eyes looking to the side. Bottom left: sitting asleep, eyes closed by green eyelids, head tilted a little, hugging its notepad against its belly, peaceful. Bottom right: fallen on its bottom into shallow water, legs up, arms thrown out, surprised open mouth and wide eyes, with a small realistic splash of clear water around its bottom.\nNo outline around the figures, no white border, no drawing style, no cartoon lines, no confetti, no stars, no drops, no symbols, no motion lines, no glow, no ground, no shadow on the ground, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130859_00c3ce92-2178-4b08-9161-cbc6379355ce.f1114dac25ce7a63fb668999e612bf71b60b4e722748a36a51feeb83e90c2c4d.png",
+    "status": "completed"
+  }
+]

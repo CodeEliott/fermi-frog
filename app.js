@@ -17,8 +17,6 @@
   const Tape = window.FermiTape;
   const K = window.FermiCalc;
   const Pond = window.FermiPond;
-  const Sprites = window.FermiSprites;
-  const SHEETS = window.FERMI_SHEETS;
   const Sound = window.FermiSound;
   const Puppet = window.FermiPuppet;
   const Water = window.FermiWater;
@@ -29,55 +27,14 @@
   // a computer's window: the same test as style.css. Some screens are built differently there (the result: see showEnd).
   const wideScreen = () => matchMedia('(min-width: 56rem) and (min-height: 34rem)').matches;
 
-  // The frog has two looks. In a scene it is part of the world: drawn with its outline only.
-  // As a player's picture (profile, leaderboard) it is a sticker with a white border.
-  const sprite = (pose) => 'img/frog-plain/' + pose + '.webp';
+  const sprite = (pose) => 'img/frog/' + pose + '.webp';
   const bug = (name) => 'img/bugs/' + name + '.webp';
   // Load the pictures of a round before they are needed, so no pose appears late.
-  ['think', 'ponder', 'catch', 'jump', 'cheer', 'panic'].forEach((pose) => { new Image().src = sprite(pose); });
+  ['cheer', 'panic', 'astronaut'].forEach((pose) => { new Image().src = sprite(pose); });
   ['fly-up', 'fly-down', 'gold-up', 'gold-down'].forEach((name) => { new Image().src = bug(name); });
-  // The animations too. An animation is shown only once its picture has arrived: until then the still stands in,
-  // and whoever was waiting for that picture is told when it lands.
-  const ready = new Set();
-  const waiting = new Map(); // a picture's address -> what to do once it has arrived
-  if (!still) {
-    for (const sheet of Object.values(SHEETS)) {
-      const picture = new Image();
-      picture.onload = () => {
-        ready.add(sheet.src);
-        (waiting.get(sheet.src) || []).forEach((start) => start());
-        waiting.delete(sheet.src);
-      };
-      picture.src = sheet.src;
-    }
-  }
-  // Do `start` once a sheet's picture has arrived: at once if it already has.
-  function whenReady(sheet, start) {
-    if (ready.has(sheet.src)) return start();
-    waiting.set(sheet.src, [...(waiting.get(sheet.src) || []), start]);
-  }
-
-  // Flip through a sheet's pictures in a `film` layer (see sprites.js). A loop turns until it is stopped
-  // or its screen is left; a one-time animation stops on its last picture, then calls `onEnd`. Returns the way to stop it.
-  function roll(film, sheet, onEnd) {
-    Object.assign(film.style, Sprites.place(sheet));
-    film.style.backgroundImage = 'url("' + sheet.src + '")';
-    film.style.backgroundSize = sheet.cols * 100 + '% ' + sheet.rows * 100 + '%';
-    film.hidden = false;
-    const start = performance.now();
-    let turning = 0, shown = false, unseen = 0;
-    (function turn(now) {
-      if (!film.isConnected && (shown || ++unseen > 120)) return; // its screen is gone, or it never appeared
-      shown = shown || film.isConnected;
-      film.style.backgroundPosition = Sprites.positionOf(sheet, Sprites.frameAt(sheet, now - start));
-      if (!Sprites.ended(sheet, now - start)) turning = requestAnimationFrame(turn);
-      else if (onEnd) onEnd();
-    })(start);
-    return () => cancelAnimationFrame(turning);
-  }
 
   const badge = (zone) => 'img/badge/' + zone.id + '.webp';
-  const face = (avatar) => 'img/frog/' + C.cleanAvatar(avatar) + '.webp'; // a player's frog; anything unknown becomes the first frog
+  const face = (avatar) => sprite(C.cleanAvatar(avatar)); // a player's frog; anything unknown becomes the first frog
 
   // The pose that sums up a final score, one per zone, from a splash in the pond to an astronaut on the moon.
   const FINAL_POSES = ['splash', 'shrug', 'cheer', 'proud', 'wink', 'astronaut'];
@@ -212,8 +169,8 @@
     if (profile.night) root.dataset.night = 'on'; else delete root.dataset.night;
     World.setPond(profile.scene);
     const bar = document.querySelector('meta[name="theme-color"]'); // the phone's status bar follows the app's colour
-    const navy = getComputedStyle(root).getPropertyValue('--navy').trim();
-    if (bar && navy) bar.content = navy;
+    const wood = getComputedStyle(root).getPropertyValue('--wood').trim();
+    if (bar && wood) bar.content = wood;
   }
 
   /* ---------- the account: optional, it carries the player's data from one device to another ---------- */
@@ -400,14 +357,18 @@
     const feet = () => (el.clientHeight && frog.offsetTop ? frog.offsetTop / el.clientHeight : FEET);
     const backdrop = World.createBackdrop(scenery, feet);
     const perch = makePerch();
+    // The frog is the living one of the start screen (puppet.js) while it thinks, catches and jumps;
+    // for every other pose, a still picture that breathes.
     const img = h('img', { class: 'frog-img', alt: '', draggable: 'false' });
-    const film = h('div', { class: 'frog-film', hidden: true }); // the animated frog, laid exactly over the still one
-    const frog = h('div', { class: 'frog' }, img, film);
+    const spot = h('div', { class: 'living' }, h('img', { src: 'img/puppet/still.webp', alt: '', draggable: 'false' }));
+    const puppet = still ? null : Puppet.mount(spot, { sound: (name) => Sound.play(name), guest: true });
+    const frog = h('div', { class: 'frog' }, img, spot);
     const el = h('div', { class: 'stage' }, scenery, ...perch.els, frog);
-    let height = 0, pose = '', stop = () => {};
+    let height = 0, pose = '';
 
     function stand() {
       if (!el.clientWidth) return;
+      el.dataset.perch = World.perchFor(height) || 'ground';
       perch.place(World.perchFor(height), { x: frog.offsetLeft, y: frog.offsetTop, frog: frog.offsetWidth,
         bottom: el.clientHeight, trunk: backdrop.trunkX() });
     }
@@ -416,31 +377,32 @@
     // The window changes size when a font loads or a panel opens below it: the scene must follow.
     if (window.ResizeObserver) new ResizeObserver(layout).observe(el);
 
+    const LIVE = ['think', 'ponder', 'catch', 'jump'];
+    const SCALE = 440; // the poses are all drawn at one scale: this many of their pixels make the frog's box (style.css: .frog)
     function setPose(name) {
       if (name === pose) return;
       pose = name;
-      stop();
-      film.hidden = true;
-      img.classList.remove('under');
-      const listed = SHEETS[name];
-      const sheet = listed && ready.has(listed.src) ? listed : null;
-      const standsOn = (sheet && sheet.still) || name; // an animation may be drawn over another pose's still (the jump starts seated)
-      img.src = sprite(standsOn);
-      frog.dataset.pose = standsOn;
-      stand(); // a bigger pose needs a bigger perch
-      if (sheet) {
-        stop = roll(film, sheet);
-        img.classList.add('under'); // the still keeps the frog's place and size, unseen
-      } else if (listed && !still) {
-        // its picture is still on the way: stand still for now, and start moving when it lands (if the pose has not changed)
-        whenReady(listed, () => { if (pose === name) { pose = ''; setPose(name); } });
+      if (LIVE.includes(name)) {
+        frog.classList.add('lives');
+        if (puppet && (name === 'catch' || name === 'jump')) puppet.act(name);
+        return;
       }
+      const next = new Image(); // the old pose stays until the new one has loaded
+      next.onload = () => {
+        if (pose !== name) return;
+        img.src = next.src;
+        img.style.width = next.naturalWidth / SCALE * 100 + '%';
+        frog.classList.remove('lives');
+      };
+      next.src = sprite(name);
     }
 
     return {
       el, frog, layout,
       setHeight(points, animate) { height = points; backdrop.show(points, !!animate && !still); stand(); },
       pose: setPose,
+      // where the tongue catches a fly, on the page
+      reach() { const box = spot.getBoundingClientRect(); return { x: box.left + box.width * 0.98, y: box.top + box.height * 0.14 }; },
     };
   }
 
@@ -553,7 +515,7 @@
     const places = C.ZONES.slice().reverse().map((zone) => h('img', { src: badge(zone), alt: '', 'data-from': zone.from }));
     stage.el.append(
       h('div', { class: 'hud' },
-        h('div', { class: 'hud-left' }, h('img', { class: 'hud-logo', src: 'img/ui/logo.webp', alt: '' }), pips),
+        h('div', { class: 'hud-left' }, h('img', { class: 'hud-logo', src: 'img/ui/logo-wood.webp', alt: '' }), pips),
         clock,
         h('div', { class: 'alt' }, zoneBadge, zoneLabel, heightNum)),
       h('div', { class: 'bubble' }, flyNumber, question),
@@ -770,11 +732,9 @@
     async function climb(from, to) {
       stage.pose('jump');
       Sound.play('hop');
-      stage.frog.classList.add('hop');
       stage.setHeight(to, true);
       countUp(from, to, 850);
       await sleep(950);
-      stage.frog.classList.remove('hop');
       stage.pose(to >= C.MAX_SCORE ? 'astronaut' : 'cheer');
       drawHud(to);
       if (C.zoneFor(to) !== C.zoneFor(from)) { Sound.play('zone'); showPop(T('play.zone', { zone: zoneWord(C.zoneFor(to)) })); await sleep(650); }
@@ -813,9 +773,7 @@
       await sleep(380);
 
       if (o.score.hit) {
-        // In the "catch" picture the tongue points to the upper right. The fly goes there to be caught.
-        const box = stage.frog.getBoundingClientRect();
-        await flyMove(landing, local({ x: box.left + box.width * 1.02, y: box.top + box.height * 0.1 }), 320, 'ease-in');
+        await flyMove(landing, local(stage.reach()), 320, 'ease-in');
         fly.hidden = true;
         stage.pose('catch');
         Sound.play('catch');
@@ -1098,25 +1056,15 @@
 
   /* ---------- the pond ---------- */
 
-  // The frog on its lily pad, for the pond: its still picture, with an animation laid over it once that has arrived.
-  // It rests ("float"). When its pad knocks against the bank it gets a fright ("bump"), then goes back to resting.
+  // The frog on its lily pad, seen from above, for the pond. When its pad knocks against the bank it gets a fright
+  // (a second picture of the same pad, laid over the first), then goes back to resting.
   function floatingFrog() {
-    const img = h('img', { src: sprite('float'), alt: '', draggable: 'false' });
-    const film = h('div', { class: 'frog-film', hidden: true });
-    let playing = '', stop = () => {};
-    function act(name, then) {
-      const sheet = SHEETS[name];
-      if (name === playing || !sheet || still) return;
-      playing = name;
-      whenReady(sheet, () => {
-        if (playing !== name) return; // it changed its mind while the picture was on its way
-        stop();
-        stop = roll(film, sheet, then);
-        img.classList.add('under');
-      });
-    }
-    act('float');
-    return { el: h('div', { class: 'pond-frog' }, img, film), startle: () => act('bump', () => act('float')) };
+    const fright = h('img', { class: 'fright', src: sprite('bump'), alt: '', draggable: 'false' });
+    let calm = 0;
+    return {
+      el: h('div', { class: 'pond-frog' }, h('img', { src: sprite('float'), alt: '', draggable: 'false' }), fright),
+      startle() { clearTimeout(calm); fright.classList.add('on'); calm = setTimeout(() => fright.classList.remove('on'), 1300); },
+    };
   }
 
   // Nothing to win here: the frog rests on a lily pad that floats where you point, or where you tilt the phone (pond.js).

@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:04.268415Z",
+    "display_name": "Nano Banana 3",
+    "id": "a685b23e-9c29-45c2-ac21-e6edd2049e96",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130904_a685b23e-9c29-45c2-ac21-e6edd2049e96_min.eaea561390960508a2ce1817120a73ee7daf668733387fc8509977c18dc7d709.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "40af3a07-5d2a-4b26-b967-77709ec6d6ec",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/40af3a07-5d2a-4b26-b967-77709ec6d6ec.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "6c832592-e913-47a8-8a48-9006fa20542b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/6c832592-e913-47a8-8a48-9006fa20542b.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Repaint the first attached picture, a pixel art game background, as a realistic picture. Keep the COMPOSITION exactly: every shape at the same place and the same size, the same calm open space in the middle where a character will be placed. Just above the pond, among tall green reeds and brown cattails at both sides, with a soft misty dawn sky of pale teal, cream and peach behind, a low sun and a strip of still water at the bottom.\nSTYLE of the second picture, exactly: a frame of a modern 3D animated feature film. Believable materials with real depth: rough wet bark, soft thick moss, thin leaves lit from behind, soft volumetric clouds, true light and shadow, gentle depth of field. Natural, restrained colours: moss green, warm brown, deep teal, soft gold. NOT pixel art, no visible pixels, no outlines, no flat cartoon shading, not oversaturated, no sparkles, no lens flare, no vignette, no frame. No animals, no people, no text, no letters, no buttons. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130904_a685b23e-9c29-45c2-ac21-e6edd2049e96.3d8d2c8033b139da939915bd51429d7af486e8af8a1a176dbe2fe019e30ad923.png",
+    "status": "completed"
+  }
+]

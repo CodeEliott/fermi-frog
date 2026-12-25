@@ -1,30 +1,35 @@
 /* Fermi Frog: the look.
    A handheld game: the world on top (the scene), the controls below (the deck).
-   Everything borrows from the frog stickers: dark navy outlines, flat bright colours, chunky pixels. */
+   Everything is made of the pond's own things: stained wood, painted boards, paper (pictures from design/real). */
 
 :root, [data-colour="pond"] {
-  --navy: #1B2340;      /* the frog's outline colour: borders and text on light */
-  --night: #0E1428;     /* under the buttons, behind the game */
-  --cream: #F7F3E3;     /* paper: panels and text on dark */
-  --yellow: #FFD23F;    /* points, the chosen width, "you" */
-  --pink: #F0648C;      /* the main button */
-  --pink-dark: #9B2C52;
-  --on-go: #fff;        /* the words on the main button */
-  --green: #49B863;     /* the frog, the range */
-  --green-dark: #23703A;
-  --red: #E5484D;
-  --pixel: "Jersey 20", ui-monospace, "Courier New", monospace;
-  --round: "Baloo 2", ui-rounded, system-ui, sans-serif; /* the wooden signs of the start screen */
+  --wood: #4A2F1D;      /* the stained boards of the panels, and the ink on paper */
+  --night: #22140B;     /* the dark under the boards, behind the game */
+  --cream: #F7EFDC;     /* paper, and the words on wood */
+  --yellow: #F8CB55;    /* points, the chosen width, "you" */
+  --paint: #BA415C;     /* the main button */
+  --paint-dark: #7E2438;
+  --on-go: #FFF7E6;     /* the words on the main button */
+  --go-shade: 0 2px 0 rgb(80 20 30 / 0.55);
+  --go: url("img/ui/board-pond.webp");
+  --go-long: url("img/ui/board-pond-long.webp");
+  --green: #6FA544;     /* the frog, the range */
+  --green-dark: #3F6B22;
+  --red: #C9423B;
+  --side: #54331C;      /* the thick side of a board */
+  --grain: url("img/ui/wood.webp"); /* grey boards, stained by the colour under them */
+  --round: "Baloo 2", ui-rounded, system-ui, sans-serif;
   --plain: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* The app's colours. The player picks one in the profile; boot.js writes it on <html data-colour="...">.
-   A colour changes four things: the panels, the dark under them, the main button, the words on that button.
-   The names (navy, pink) say what they are in the first colour, "pond". The list of colours is in profile.js. */
-[data-colour="reeds"] { --navy: #17382A; --night: #0B2318; --pink: #F5B13D; --pink-dark: #9C6410; --on-go: #17382A; }
-[data-colour="lotus"] { --navy: #47203F; --night: #2A1126; --pink: #FF8FB5; --pink-dark: #A63A66; --on-go: #2A1126; }
-[data-colour="dusk"]  { --navy: #2D2250; --night: #181130; --pink: #FF8A5B; --pink-dark: #A84A22; --on-go: #181130; }
-[data-colour="moon"]  { --navy: #2C313D; --night: #171A22; --pink: #A9C4F5; --pink-dark: #4D6AA3; --on-go: #171A22; }
+   A colour changes the stain of the wood, the dark under it, the main button and the words on that button.
+   The list of colours is in profile.js. */
+[data-colour="reeds"] { --wood: #33452A; --night: #161F11; --paint: #E2A33A; --paint-dark: #875812; --go: url("img/ui/board-reeds.webp"); --go-long: url("img/ui/board-reeds-long.webp"); }
+[data-colour="lotus"] { --wood: #58303F; --night: #29141D; --paint: #EDA0B4; --paint-dark: #96405C; --go: url("img/ui/board-lotus.webp"); --go-long: url("img/ui/board-lotus-long.webp"); }
+[data-colour="dusk"]  { --wood: #43335A; --night: #1E162B; --paint: #DE7C4C; --paint-dark: #95451D; --go: url("img/ui/board-dusk.webp"); --go-long: url("img/ui/board-dusk-long.webp"); }
+[data-colour="moon"]  { --wood: #3B4552; --night: #191E25; --paint: #9DB4D8; --paint-dark: #45608F; --go: url("img/ui/board-moon.webp"); --go-long: url("img/ui/board-moon-long.webp"); }
+[data-colour]:not([data-colour="pond"]) { --on-go: #3A2116; --go-shade: 0 1px 0 rgb(255 255 255 / 0.4); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -32,12 +37,10 @@ body {
   margin: 0;
   background: var(--night);
   color: var(--cream);
-  font-family: var(--pixel);
-  font-size: 1.25rem;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  font-synthesis: none; /* the pixel font has one weight: never fake a bold */
-  font-variant-ligatures: none;
+  font-family: var(--round);
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 600;
   -webkit-text-size-adjust: 100%;
 }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
@@ -54,7 +57,7 @@ h2:focus { outline: none; }
   max-width: 30rem;
   height: 100dvh;
   margin: 0 auto;
-  background: var(--navy);
+  background: var(--wood);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -72,39 +75,32 @@ h2:focus { outline: none; }
 .stage { background: var(--night); }
 /* the scene behind the frog: one picture per zone, slid up and down by world.js */
 .world { position: absolute; inset: 0; overflow: hidden; }
-.world img { position: absolute; top: 0; max-width: none; image-rendering: pixelated; -webkit-user-drag: none; user-select: none;
+.world img { position: absolute; top: 0; max-width: none; -webkit-user-drag: none; user-select: none;
   transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.3, 1), opacity 0.7s ease; will-change: transform, opacity; }
 .world img.instant { transition: none; }
 /* what the frog stands on: its top edge sits just under the frog's feet */
 .perch { position: absolute; left: 50%; top: 74%; z-index: 1; width: min(46cqw, 11rem); height: auto; transform: translate(-50%, -38%); -webkit-user-drag: none; user-select: none; }
-/* the lily pad, a little smaller than the frog's other perches: next to the frog it looked oversized (shrunk around
-   the point under the frog's feet, so the frog stays on it) */
-.perch[data-kind="pad"] { transform: translate(-50%, -38%) scale(0.8); transform-origin: 50% 38%; }
+.perch[data-kind="pad"] { width: min(56cqw, 13.5rem); filter: drop-shadow(0 7px 5px rgb(6 26 32 / 0.55)); }
 .perch[data-kind="cloud"] { width: min(52cqw, 12.5rem); transform: translate(-50%, -30%); }
 /* the reeds rise from the bottom of the scene to under the frog's feet (app.js places them: makePerch) */
 .perch[data-kind="reed"] { z-index: 1; }
 /* the branch grows out of the trunk's edge and passes under the frog (app.js places it). Its cut end is hidden
    against the trunk, its plain middle is stretched to the length needed, and its leafy end keeps its shape. */
-.branch { position: absolute; z-index: 1; border: 0 solid transparent; border-image: url("img/perch/branch.webp") 0 443 0 14 fill / 0 / 0 stretch; image-rendering: pixelated; pointer-events: none; }
-.frog { position: absolute; left: 50%; top: 74%; width: min(40cqw, 9.5rem, 36cqh); transform: translate(-50%, -94%); z-index: 2; }
-.frog[data-pose="write"] { width: min(52cqw, 12.5rem, 60cqh); }
-.frog[data-pose="cheer"], .frog[data-pose="jump"] { width: min(44cqw, 10.5rem, 36cqh); }
-.frog[data-pose="catch"] { width: min(50cqw, 12rem, 42cqh); }
-.frog-img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
-/* an animated pose: its pictures play in a layer over the still, which stays to hold the frog's place (app.js sets the layer's size) */
-.frog-img.under { visibility: hidden; }
-.frog-film { position: absolute; background-repeat: no-repeat; pointer-events: none; }
-/* the frog's shadow on its perch: it is what makes the frog sit in the scene instead of floating over it */
-.frog::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 0.5%; width: 80%; height: 9%; translate: -50% 0; border-radius: 50%; background: rgb(10 16 34 / 0.34); }
-.frog[data-pose="cheer"]::before, .frog[data-pose="astronaut"]::before { width: 48%; }
-.frog[data-pose="jump"]::before { width: 40%; }
-.frog[data-pose="catch"]::before { left: 36%; width: 62%; } /* the frog sits on the left of this picture, the tongue fills the right */
-.frog[data-pose="splash"]::before { display: none; } /* this one brings its own puddle */
-.frog.hop .frog-img, .frog.hop .frog-film { animation: hop 0.9s cubic-bezier(0.3, 0, 0.4, 1); }
-.frog.hop::before { animation: hop-shadow 0.9s cubic-bezier(0.3, 0, 0.4, 1); } /* the higher the frog, the smaller its shadow */
-/* a short wait on the ground first (the frog crouches), up, down, then a beat for the landing */
-@keyframes hop { 0%, 28% { transform: translateY(0); } 55% { transform: translateY(-34%); } 82%, 100% { transform: translateY(0); } }
-@keyframes hop-shadow { 0%, 28%, 82%, 100% { scale: 1; opacity: 1; } 55% { scale: 0.55; opacity: 0.5; } }
+.branch { position: absolute; z-index: 1; border: 0 solid transparent; border-image: url("img/perch/branch.webp") 0 300 0 30 fill / 0 / 0 stretch; mask-image: linear-gradient(90deg, transparent, #000 1.4rem); pointer-events: none; }
+/* the frog's box: its feet are at the bottom, in the middle. A sitting frog fills it, a standing or cheering one is taller. */
+.frog { position: absolute; left: 50%; top: 74%; width: min(40cqw, 9.5rem, 34cqh); aspect-ratio: 1; transform: translate(-50%, -96%); z-index: 2; }
+.frog-img { position: absolute; left: 50%; bottom: 0; height: auto; translate: -50% 0; transform-origin: 50% 100%; animation: p-breath 1.83s ease-in-out infinite alternate; -webkit-user-drag: none; user-select: none; }
+.frog .living { left: 50%; top: 97%; width: 128%; visibility: hidden; }
+.frog.lives .living { visibility: visible; }
+.frog.lives .frog-img { visibility: hidden; }
+/* the frog's soft shadow on its perch: it is what makes the frog sit in the scene instead of floating over it */
+.frog::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -3%; width: 92%; height: 16%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 28 16 / 0.6) 30%, rgb(16 28 16 / 0.28) 65%, transparent); }
+.stage[data-perch="reed"] .frog::before, .stage[data-perch="branch"] .frog::before { width: 62%; height: 9%; bottom: 0; }
+.stage[data-perch="cloud"] .frog::before { opacity: 0.5; }
+.frog:has(.hop)::before { animation: p-shadow 1.43s ease-in-out; }
+/* the living frog in a round: no fly of its own (it only borrows the one it has just caught), and no pad of its own */
+.frog .living::before, .guest .p-pad { display: none; }
+.guest .p-fly { opacity: 0; pointer-events: none; }
 
 /* The living frog of the start screen (puppet.js): layers of one picture, each moved on its own.
    The movements follow the storyboard made in Rive (design/rive/frog2). Distances are shares of the picture, a square.
@@ -217,31 +213,34 @@ h2:focus { outline: none; }
   52% { transform: translateY(-30%) scale(0.92, 1.14); } 100% { transform: translateY(-266%) scale(0.94, 1.1); } }
 
 .hud { position: absolute; left: 0.6rem; right: 0.6rem; top: 0.55rem; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+/* small signs: a chip of the same stained wood as the panel */
+.alt, .clock, .home-link, .pond-hint, .tape-hint { background: var(--wood) var(--grain) center / 16rem; background-blend-mode: soft-light; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -2px 3px rgb(0 0 0 / 0.35), 0 2px 5px rgb(10 20 20 / 0.5); }
 .pips { display: flex; gap: 0.3rem; }
-.pips i { display: block; width: 1.15rem; height: 1.15rem; border: 3px solid var(--navy); border-radius: 4px; background: var(--cream); }
+.pips i { display: block; width: 1.15rem; height: 1.15rem; border: 2px solid var(--side); border-radius: 50%; background: var(--cream); box-shadow: inset 0 -2px 3px rgb(60 35 15 / 0.35), 0 2px 3px rgb(10 20 20 / 0.45); }
 .pips i.caught { background: var(--yellow); }
 .pips i.missed { background: var(--red); }
-.pips i.now { background: #fff; box-shadow: 0 0 0 2px var(--yellow); }
-.alt { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.05rem 0.55rem 0.1rem; border-radius: 5px; background: var(--navy); color: var(--cream); font-weight: 600; }
+.pips i.now { background: #fff; outline: 2px solid var(--yellow); }
+.alt { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.05rem 0.55rem 0.1rem; border-radius: 9px; color: var(--cream); font-weight: 600; }
 .alt img { width: 1.5rem; height: 1.5rem; align-self: center; margin-left: -0.2rem; }
-.alt b { font-size: 1.45rem; color: var(--yellow); font-weight: 700; }
+.alt b { font-size: 1.16rem; color: var(--yellow); font-weight: 700; }
 /* the logo, the fly's number, the places of the tree and the keys: only on a computer (the wide screen, at the end of this file) */
 .hud-left { display: flex; align-items: center; gap: 0.8rem; }
 .hud-logo, .fly-number, .meter, .keys { display: none; }
-.home-link { padding: 0.05rem 0.5rem 0.1rem; border: 0; border-radius: 5px; background: var(--navy); color: var(--cream); font-weight: 600; }
+.home-link { min-height: 2.2rem; padding: 0.2rem 0.8rem; border: 0; border-radius: 9px; color: var(--cream); font-weight: 600; }
 
 .bubble {
   position: absolute; left: 0.6rem; right: 0.6rem; top: 2.55rem; z-index: 3;
-  padding: 0.55rem 0.7rem 0.6rem;
-  background: var(--cream); color: var(--navy);
-  border: 3px solid var(--navy); border-radius: 8px; box-shadow: 0 4px 0 var(--navy);
+  padding: 0.7rem 0.95rem 0.75rem;
+  color: #3B2416; filter: drop-shadow(0 3px 5px rgb(10 25 25 / 0.45));
 }
-.question { font-size: 1.6rem; font-weight: 400; line-height: 1; text-wrap: balance; }
+/* a sheet of paper */
+.bubble, .verdict-card { background: url("img/ui/paper.webp") 0 0 / 100% 100%; }
+.question { font-size: 1.28rem; font-weight: 700; line-height: 1.12; text-wrap: balance; }
 
 .pop {
   position: absolute; left: 50%; top: 27%; z-index: 5; transform: translateX(-50%); /* above the frog, never on its face */
-  font-size: 2.9rem; color: var(--yellow); white-space: nowrap; pointer-events: none;
-  text-shadow: 3px 0 var(--navy), -3px 0 var(--navy), 0 3px var(--navy), 0 -3px var(--navy), 3px 3px var(--navy), -3px 3px var(--navy), 3px -3px var(--navy), -3px -3px var(--navy);
+  font-size: 2.32rem; color: var(--yellow); white-space: nowrap; pointer-events: none;
+  font-weight: 800; text-shadow: 0 2px 0 #7A4A16, 0 4px 8px rgb(20 20 10 / 0.7), 0 0 3px rgb(50 25 5 / 0.9);
 }
 .pop.run { animation: rise 1.1s ease-out both; }
 @keyframes rise { 0% { opacity: 0; translate: 0 1rem; scale: 0.6; } 18% { opacity: 1; translate: 0 0; scale: 1.15; } 30% { scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 -2.2rem; } }
@@ -258,30 +257,31 @@ h2:focus { outline: none; }
   position: relative; flex: none;
   display: flex; flex-direction: column; gap: 0.6rem;
   padding: 0.65rem 0.75rem calc(0.85rem + env(safe-area-inset-bottom));
-  background: var(--navy); border-top: 4px solid var(--night);
+  background: var(--wood) var(--grain) top center / 26rem; background-blend-mode: soft-light;
+  border-top: 5px solid var(--night); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.14), inset 0 12px 18px -8px rgb(0 0 0 / 0.5);
 }
-.range { min-height: 1.8rem; text-align: center; font-size: 1.6rem; font-weight: 600; }
+.range { min-height: 1.8rem; text-align: center; font-size: 1.28rem; font-weight: 600; }
 .range b { color: var(--yellow); font-weight: 700; }
 .hit .range { color: var(--yellow); font-weight: 700; }
-.miss .range { color: #FF9AA0; font-weight: 700; }
+.miss .range { color: #FFAFA0; font-weight: 700; }
 
 .tape {
   position: relative; height: 5.6rem; margin: 0 -0.75rem; overflow: hidden;
-  background: var(--cream); color: var(--navy);
-  border-top: 3px solid var(--night); border-bottom: 3px solid var(--night);
+  background: #EFDDB6 var(--grain) center / 30rem; background-blend-mode: soft-light; color: #3B2416; /* a pale wooden ruler */
+  border-top: 3px solid var(--night); border-bottom: 3px solid var(--night); box-shadow: inset 0 5px 8px -3px rgb(60 35 10 / 0.5), inset 0 -4px 6px -3px rgb(60 35 10 / 0.35);
   touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
 }
 .tape:active { cursor: grabbing; }
 .tape.locked { cursor: default; }
-.tape:focus-visible { outline-offset: -4px; outline-color: var(--pink); }
-.tape-ticks i { position: absolute; bottom: 0; width: 0; height: 0.8rem; border-left: 2px solid var(--navy); opacity: 0.5; }
+.tape:focus-visible { outline-offset: -4px; outline-color: var(--paint); }
+.tape-ticks i { position: absolute; bottom: 0; width: 0; height: 0.8rem; border-left: 2px solid var(--wood); opacity: 0.5; }
 .tape-ticks i.big { height: 1.55rem; border-left-width: 3px; opacity: 1; }
-.tape-ticks b { position: absolute; left: 0; bottom: 3.55rem; transform: translateX(-50%); font-size: 1.2rem; font-weight: 600; font-style: normal; white-space: nowrap; }
-.tape-ticks i:not(.big) b { font-size: 1.02rem; }
-.tape-band { position: absolute; top: 1.75rem; bottom: 0; background: rgb(73 184 99 / 0.38); border-left: 4px solid var(--green-dark); border-right: 4px solid var(--green-dark); }
-.tape-mark { position: absolute; top: 1.75rem; bottom: 0; width: 0; margin-left: -2px; border-left: 4px dotted var(--pink); display: none; }
+.tape-ticks b { position: absolute; left: 0; bottom: 3.55rem; transform: translateX(-50%); font-size: 0.96rem; font-weight: 600; font-style: normal; white-space: nowrap; }
+.tape-ticks i:not(.big) b { font-size: 0.82rem; }
+.tape-band { position: absolute; top: 1.75rem; bottom: 0; background: rgb(111 165 68 / 0.42); border-left: 4px solid var(--green-dark); border-right: 4px solid var(--green-dark); }
+.tape-mark { position: absolute; top: 1.75rem; bottom: 0; width: 0; margin-left: -2px; border-left: 4px dotted var(--paint); display: none; }
 .revealed .tape-mark { display: block; }
-.tape-hint { position: absolute; left: 50%; bottom: 0.35rem; transform: translateX(-50%); padding: 0 0.5rem 0.1rem; border-radius: 5px; background: var(--navy); color: var(--cream); font-size: 1.05rem; pointer-events: none; }
+.tape-hint { position: absolute; left: 50%; bottom: 0.35rem; transform: translateX(-50%); padding: 0 0.5rem 0.1rem; border-radius: 7px; color: var(--cream); font-size: 0.84rem; pointer-events: none; }
 .tape-hint::before { content: "\25C0\00A0"; }
 .tape-hint::after { content: "\00A0\25B6"; }
 
@@ -289,15 +289,15 @@ h2:focus { outline: none; }
 .widths { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
 /* the key that opens the calculator: a little calculator */
 .calc-open {
-  display: flex; align-items: center; padding: 0.2rem 0.6rem;
-  border: 0; border-radius: 7px; background: var(--cream); box-shadow: 0 4px 0 var(--night);
+  display: flex; align-items: center; padding: 0.35rem 0.75rem;
+  border: 0; background: url("img/ui/key-cream.webp") center / 100% 100% no-repeat; color: #3B2416; filter: drop-shadow(0 3px 0 var(--night));
 }
-.calc-open img { height: 2.6rem; width: auto; image-rendering: pixelated; }
-.calc-open:active, .calc-open[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 2px 0 var(--night); }
+.calc-open img { height: 2.6rem; width: auto; }
+.calc-open:active, .calc-open[aria-expanded="true"] { transform: translateY(2px); filter: drop-shadow(0 1px 0 var(--night)); }
 
 /* the stopwatch, between the flies and the height */
-.clock { min-width: 2.4rem; padding: 0.05rem 0.45rem 0.1rem; border-radius: 5px; background: var(--navy); color: var(--cream); font-size: 1.45rem; font-weight: 700; text-align: center; }
-.clock.low { background: var(--red); color: #fff; animation: hurry 1s steps(2) infinite; }
+.clock { min-width: 2.4rem; padding: 0.05rem 0.45rem 0.1rem; border-radius: 9px; color: var(--cream); font-size: 1.16rem; font-weight: 700; text-align: center; }
+.clock.low { background-color: var(--red); color: #fff; animation: hurry 1s ease-in-out infinite; }
 @keyframes hurry { 50% { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) { .clock.low { animation: none; } }
 
@@ -305,68 +305,63 @@ h2:focus { outline: none; }
 .calc {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 7;
   display: flex; flex-direction: column; gap: 0.55rem;
-  padding: 1.5rem 1.6rem calc(1.7rem + env(safe-area-inset-bottom));
-  background: var(--navy) url(img/ui/calc-board.webp) center / 100% 100% no-repeat; image-rendering: pixelated; outline: 0;
+  padding: 1rem 1rem calc(1.2rem + env(safe-area-inset-bottom));
+  background: var(--wood) var(--grain) center / 26rem; background-blend-mode: soft-light; border-top: 5px solid var(--night); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.16), 0 -8px 20px rgb(0 0 0 / 0.4); outline: 0;
 }
 .calc-top { display: flex; align-items: stretch; gap: 0.5rem; }
 .calc-screen {
   flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
   min-height: 3.6rem; padding: 0.15rem 0.6rem 0.2rem; overflow: hidden;
-  border: 3px solid var(--night); border-radius: 8px; background: var(--cream); color: var(--navy);
+  border: 3px solid var(--night); border-radius: 9px; background: #C3CFAE; color: #26301C; box-shadow: inset 0 3px 7px rgb(20 30 10 / 0.5);
 }
-.calc-screen small { min-height: 1.1rem; font-size: 1.05rem; line-height: 1; opacity: 0.7; }
-.calc-screen b { font-size: 2rem; line-height: 1; font-weight: 700; white-space: nowrap; }
+.calc-screen small { min-height: 1.1rem; font-size: 0.84rem; line-height: 1; opacity: 0.7; }
+.calc-screen b { font-size: 1.6rem; line-height: 1; font-weight: 700; white-space: nowrap; }
 .calc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
-/* each key is a picture of a blank pebble; its lower edge is the pebble's side, so the sign sits a little high */
+/* each key is a picture of a blank wooden key, painted in one of four colours */
 .calc-keys button {
-  padding: 0.3rem 0 0.7rem; border: 0; background: url(img/ui/key-cream.webp) center / 100% 100% no-repeat; color: var(--navy);
-  font-size: 1.65rem; font-weight: 700; line-height: 1;
+  padding: 0.55rem 0 0.65rem; border: 0; background: url("img/ui/key-cream.webp") center / 100% 100% no-repeat; color: #3B2416; filter: drop-shadow(0 3px 0 var(--night));
+  font-size: 1.32rem; font-weight: 700; line-height: 1;
 }
-.calc-keys button:active { transform: translateY(2px); filter: brightness(0.92); }
+.calc-keys button:active { transform: translateY(2px); filter: drop-shadow(0 1px 0 var(--night)) brightness(0.95); }
 .calc-keys .op { background-image: url(img/ui/key-yellow.webp); }
 .calc-keys .undo { background-image: url(img/ui/key-orange.webp); }
-.calc-keys .equals { grid-row: span 2; background-image: url(img/ui/key-green.webp); color: #fff; font-size: 2.2rem; text-shadow: 2px 2px 0 var(--navy), -2px 2px 0 var(--navy), 2px -2px 0 var(--navy), -2px -2px 0 var(--navy); }
-.calc-top .link { background: var(--navy); border-color: var(--night); }
+.calc-keys .equals { grid-row: span 2; background-image: url(img/ui/key-green.webp); font-size: 1.76rem; }
 .widths button {
-  display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0 0.35rem;
-  border: 0; border-radius: 7px; background: var(--cream); color: var(--navy); box-shadow: 0 4px 0 var(--night);
+  display: flex; flex-direction: column; align-items: center; padding: 0.5rem 0 0.55rem;
+  border: 0; background: url("img/ui/key-cream.webp") center / 100% 100% no-repeat; color: #3B2416; filter: drop-shadow(0 3px 0 var(--night));
 }
-.widths small { font-size: 1.05rem; font-weight: 600; opacity: 0.75; }
-.widths b { font-size: 1.65rem; line-height: 0.9; font-weight: 700; }
-.widths button.on { background: var(--yellow); transform: translateY(2px); box-shadow: 0 2px 0 var(--night); }
+.widths small { font-size: 0.84rem; font-weight: 600; opacity: 0.75; }
+.widths b { font-size: 1.32rem; line-height: 0.9; font-weight: 700; }
+.widths button.on { background-image: url("img/ui/key-yellow.webp"); transform: translateY(2px); filter: drop-shadow(0 1px 0 var(--night)); }
 .widths button.on small { opacity: 1; }
 
-/* The pixel button: a stepped outline, a lit top edge, and a thick lip it sinks into when pressed.
-   Each kind of button only picks its colours. */
-.go, .ghost {
-  --face: var(--cream); --lit: #fff; --lip: #C9BE97; --deep: 7px;
-  position: relative; padding: 0.5rem 0.75rem calc(0.5rem + var(--deep)); border: 0; border-radius: 0;
-  background: var(--face); color: var(--navy); line-height: 1.05; touch-action: manipulation;
-  box-shadow: inset 0 3px 0 var(--lit), inset 0 calc(-1 * var(--deep)) 0 var(--lip),
-    0 -3px 0 var(--night), 0 3px 0 var(--night), -3px 0 0 var(--night), 3px 0 0 var(--night), 0 8px 0 rgb(8 20 40 / 0.35);
-}
-.go:active, .ghost:active { translate: 0 4px; box-shadow: inset 0 3px 0 var(--lit), inset 0 -3px 0 var(--lip),
-  0 -3px 0 var(--night), 0 3px 0 var(--night), -3px 0 0 var(--night), 3px 0 0 var(--night), 0 4px 0 rgb(8 20 40 / 0.35); }
-.go { --face: var(--pink); --lit: color-mix(in srgb, var(--pink) 55%, #fff); --lip: var(--pink-dark); --deep: 9px;
-  width: 100%; color: var(--on-go); font-size: 1.75rem; }
-.go:disabled { opacity: 0.55; cursor: default; }
+/* The buttons: pictures of painted boards (design/real/cut.py), the words painted on them.
+   `--deep` is the board's thick wooden side, which it sinks into when pressed. */
+.go, .ghost, .tile, .home .me-chip { --deep: 5px; border: 0; background: none; color: #43291A; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 var(--deep) 0 var(--side)) drop-shadow(0 5px 4px rgb(6 18 20 / 0.5)); transition: translate 0.09s ease-out, filter 0.09s ease-out; }
+.go:not(:disabled):active, .ghost:active, .tile:active, .home .me-chip:active, .dock .go:disabled { translate: 0 calc(var(--deep) - 1px); filter: drop-shadow(0 1px 0 var(--side)) drop-shadow(0 1px 2px rgb(6 18 20 / 0.6)) brightness(0.96); }
+.go, .ghost { min-height: 3.1rem; padding: 0.5rem 1.1rem 0.6rem; line-height: 1.05; font-weight: 700; margin-bottom: 0.3rem; }
+.ghost { font-size: 1.1rem; background: url("img/ui/board-cream-long.webp") 0 0 / 100% 100%; text-shadow: 0 1px 0 rgb(255 255 255 / 0.45); }
+.pair .ghost { background-image: url("img/ui/board-cream.webp"); }
+.go { width: 100%; min-height: 3.7rem; background: var(--go-long) 0 0 / 100% 100%; color: var(--on-go); font-size: 1.5rem; font-weight: 800; text-shadow: var(--go-shade); }
+.go:disabled { opacity: 0.6; cursor: default; }
 .go.away { visibility: hidden; } /* while the answer shows: an empty place, which a tap cannot press */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-.link { padding: 0.1rem 0.5rem 0.15rem; border: 2px solid var(--cream); border-radius: 6px; background: transparent; color: var(--cream); font-weight: 600; }
+.link { padding: 0.1rem 0.5rem 0.15rem; border: 0; border-radius: 9px; background: rgb(0 0 0 / 0.28); box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.14); color: var(--cream); font-weight: 600; }
 
 .after { display: flex; flex-direction: column; gap: 0.5rem; min-height: 3.3rem; justify-content: center; }
 .answer-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.answer { font-size: 1.5rem; line-height: 1; }
-.how { padding: 0.6rem 0.7rem; border-radius: 8px; background: var(--cream); color: var(--navy); font-family: var(--plain); font-size: 0.95rem; line-height: 1.4; }
-.how .source { margin-top: 0.4rem; font-size: 0.82rem; opacity: 0.75; }
+.answer { font-size: 1.2rem; line-height: 1; }
+.how { padding: 0.6rem 0.7rem; border-radius: 8px; background: var(--cream); color: #3B2416; font-family: var(--plain); font-size: 0.95rem; line-height: 1.4; }
+.how .source { margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.75; }
 
 /* ---------- start ---------- */
 
 /* The pond fills the screen (a picture, and water.js moves its water); app.js (showHome) puts the frog on its lily pad,
    between the title and the wooden signs. */
-.home { overflow: hidden; background: #1F4A57; font-family: var(--round); letter-spacing: 0; }
+.home { overflow: hidden; background: #1F4A57; }
 .home .world { isolation: isolate; }
-.home .world img, .tree .world img { image-rendering: auto; transition: none; will-change: auto; }
+.home .world img, .tree .world img { transition: none; will-change: auto; }
 .home .water { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 .home .water.on { opacity: 1; }
 .home .world::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgb(8 34 42 / 0.5)); pointer-events: none; } /* deeper water behind the signs */
@@ -376,26 +371,17 @@ h2:focus { outline: none; }
 .tagline { font-size: 1.12rem; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; color: #FFFBEE;
   text-shadow: 0 1px 2px rgb(24 34 10 / 0.95), 0 0 6px rgb(24 34 10 / 0.75), 0 0 16px rgb(24 34 10 / 0.7); }
 
-/* The wooden signs: pictures of painted boards (design/real/cut.py), the words painted on them.
-   `--tall` is the height of a sign, `--deep` its thick wooden side, which it sinks into when pressed. */
+/* `--tall` is the height of a sign */
 .dock { position: absolute; z-index: 3; left: 50%; bottom: calc(1.3rem + env(safe-area-inset-bottom)); translate: -50% 0; width: min(100% - 1.6rem, 32rem);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.95rem 0.6rem; }
 .dock:not(:has(.estimathon)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dock .go, .dock .ghost { grid-column: 1 / -1; }
-.dock .go, .tile, .home .me-chip { border: 0; background: none; box-shadow: none; color: #43291A; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 var(--deep) 0 #54331C) drop-shadow(0 6px 5px rgb(6 24 30 / 0.55)); transition: translate 0.09s ease-out, filter 0.09s ease-out; --deep: 7px; }
-.dock .go:active, .tile:active, .home .me-chip:active, .dock .go:disabled { translate: 0 calc(var(--deep) - 1px); filter: drop-shadow(0 1px 0 #54331C) drop-shadow(0 1px 2px rgb(6 24 30 / 0.6)) brightness(0.96); }
-.dock .go { --tall: 5.6rem; background: url("img/ui/board-pond.webp") 0 0 / 100% 100%; height: var(--tall); padding: 0 0 0.3rem; font-size: 2.5rem; font-weight: 800; line-height: 0.95;
-  color: #FFF7E6; text-shadow: 0 2px 0 rgb(80 20 30 / 0.55), 0 0 10px rgb(80 20 30 / 0.25); }
-[data-colour="reeds"] .dock .go { background-image: url("img/ui/board-reeds.webp"); }
-[data-colour="lotus"] .dock .go { background-image: url("img/ui/board-lotus.webp"); }
-[data-colour="dusk"] .dock .go { background-image: url("img/ui/board-dusk.webp"); }
-[data-colour="moon"] .dock .go { background-image: url("img/ui/board-moon.webp"); }
-[data-colour]:not([data-colour="pond"]) .dock .go { color: #3A2116; text-shadow: 0 1px 0 rgb(255 255 255 / 0.4); }
+.dock .go, .tile { --deep: 7px; margin: 0; }
+.dock .go { --tall: 5.6rem; background-image: var(--go); height: var(--tall); padding: 0 0 0.3rem; font-size: 2.5rem; font-weight: 800; line-height: 0.95; }
 .dock .go:disabled { opacity: 1; } /* pressed, while the frog leaps */
 .dock .go.long { font-size: 1.9rem; } /* "See my climb", and longer still in French */
 .dock .go small { display: block; margin-top: 0.1rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
-.dock .ghost { padding: 0.2rem; border: 0; background: none; box-shadow: none; color: #FFF7E6; font-size: 1.05rem; font-weight: 700; text-shadow: 0 1px 3px rgb(6 24 30 / 0.9); }
+.dock .ghost { min-height: 0; margin: 0; padding: 0.2rem; background: none; filter: none; color: #FFF7E6; font-size: 1.05rem; font-weight: 700; text-shadow: 0 1px 3px rgb(6 24 30 / 0.9); }
 .tile { --tall: 5.7rem; display: grid; justify-items: center; align-content: center; gap: 0.1rem; height: var(--tall); padding: 0 0.3rem 0.35rem; white-space: nowrap;
   background: url("img/ui/tile-cream.webp") 0 0 / 100% 100%; font-size: 0.82rem; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 0 rgb(255 255 255 / 0.45); }
 .tile.estimathon { background-image: url("img/ui/tile-green.webp"); }
@@ -414,55 +400,54 @@ h2:focus { outline: none; }
   .mark img { height: 1.8rem; }
 }
 @media (max-width: 22rem) { .tile { font-size: 0.78rem; } }
-.fine { font-size: 1.05rem; text-align: center; opacity: 0.8; }
+.fine { font-size: 0.84rem; text-align: center; opacity: 0.8; }
 
 /* ---------- the climb: result and leaderboard ---------- */
 
 .end { overflow-y: auto; }
 .tree { flex: none; height: 44%; min-height: 15rem; overflow-y: auto; overscroll-behavior: contain; }
 .tree-inner { position: relative; overflow: hidden; }
-.tree { overflow-x: hidden; }
+.tree { overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgb(20 14 8 / 0.4) transparent; }
 .tree-layer { position: absolute; inset: 0; }
 /* a wooden sign on the trunk, where a zone begins */
-.sign { position: absolute; translate: -50% -50%; padding: 0.15rem 0.75rem 0.35rem; background: #C98A4B; color: #2A1510; font-size: 1.2rem; line-height: 1; white-space: nowrap;
-  box-shadow: inset 0 3px 0 #E9B679, inset 0 -4px 0 #7C4A28, 0 -3px 0 var(--navy), 0 3px 0 var(--navy), 3px 0 0 var(--navy), -3px 0 0 var(--navy); }
+.sign { position: absolute; translate: -50% -50%; padding: 0.4rem 1.1rem 0.45rem; background: url("img/ui/plaque.webp") 0 0 / 100% 100%; color: #FBEFD3; text-shadow: 0 1px 2px rgb(20 8 0 / 0.8); filter: drop-shadow(0 3px 3px rgb(20 20 10 / 0.5)); font-size: 0.96rem; line-height: 1; white-space: nowrap; }
 .tag {
   position: absolute; max-width: 11rem; display: flex; align-items: center; gap: 0.25rem; white-space: nowrap;
-  translate: -50% -50%; padding: 0 0.4rem 0.05rem 0.25rem; background: var(--cream); color: var(--navy);
-  box-shadow: 0 -2px 0 var(--navy), 0 2px 0 var(--navy), 2px 0 0 var(--navy), -2px 0 0 var(--navy);
-  font-size: 1.05rem; line-height: 1.2;
+  translate: -50% -50%; padding: 0.05rem 0.5rem 0.05rem 0.25rem; border-radius: 6px; background: var(--cream); color: #3B2416;
+  box-shadow: inset 0 -2px 3px rgb(120 80 30 / 0.3), 0 2px 5px rgb(10 20 20 / 0.5);
+  font-size: 0.84rem; line-height: 1.2;
 }
-.tag img { flex: none; width: 1.1rem; height: 1.1rem; object-fit: contain; }
+.tag img { flex: none; width: 1.4rem; height: 1.4rem; object-fit: contain; }
 .tag span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.tag.me { position: static; translate: none; max-width: none; background: var(--yellow); font-size: 1.2rem; }
+.tag.me { position: static; translate: none; max-width: none; background: var(--yellow); font-size: 0.96rem; }
 .tree-frog { position: absolute; z-index: 2; width: 5.4rem; translate: -50% -95%; display: grid; justify-items: center; gap: 0.35rem; }
 .tree-frog > img { width: 100%; height: auto; }
 
-.end .deck { flex: none; gap: 0.8rem; }
+.end .deck { flex: 1 0 auto; gap: 0.8rem; }
 .medal { display: block; width: 5.5rem; height: 5.5rem; margin: -3.4rem auto -0.3rem; position: relative; z-index: 2; }
-.verdict { font-size: 1.9rem; line-height: 1; text-align: center; text-wrap: balance; }
+.verdict { font-size: 1.52rem; line-height: 1; text-align: center; text-wrap: balance; }
 .total { text-align: center; font-weight: 600; }
-.total b { font-size: 3.2rem; line-height: 0.9; color: var(--yellow); font-weight: 700; }
+.total b { font-size: 2.56rem; line-height: 0.9; color: var(--yellow); font-weight: 700; }
 .catches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
-.catches li { padding: 0.3rem 0 0.4rem; border-radius: 7px; text-align: center; font-size: 1.45rem; }
-.catches .caught { background: var(--yellow); color: var(--navy); }
-.catches .missed { background: rgb(229 72 77 / 0.25); color: #FF9AA0; font-size: 1.15rem; padding-top: 0.45rem; }
+.catches li { padding: 0.3rem 0 0.4rem; border-radius: 9px; text-align: center; font-size: 1.16rem; font-weight: 700; box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 255 255 / 0.12); }
+.catches .caught { background: var(--yellow); color: #3B2416; }
+.catches .missed { background: rgb(0 0 0 / 0.28); color: #FFAFA0; font-size: 0.92rem; padding-top: 0.45rem; }
 
-.board-box h3 { font-size: 1.5rem; font-weight: 400; }
+.board-box h3 { font-size: 1.2rem; font-weight: 400; }
 .board-box > * + * { margin-top: 0.5rem; }
-.post label, .field label { display: block; font-size: 1.15rem; }
+.post label, .field label { display: block; font-size: 0.92rem; }
 .post input, .field input {
   width: 100%; margin-top: 0.25rem; padding: 0.5rem 0.6rem;
-  font: inherit; font-size: 1.4rem; color: var(--navy);
-  background: var(--cream); border: 3px solid var(--night); border-radius: 8px;
+  font: inherit; font-size: 1.12rem; color: #3B2416;
+  background: var(--cream); border: 3px solid var(--night); box-shadow: inset 0 3px 5px rgb(80 50 20 / 0.35); border-radius: 8px;
 }
-.post .go { margin-top: 0.6rem; font-size: 1.5rem; }
+.post .go { margin-top: 0.6rem; font-size: 1.2rem; }
 .post .note { margin-top: 0.9rem; }
-.problem { margin-top: 0.4rem; color: #FF9AA0; font-weight: 600; }
+.problem { margin-top: 0.4rem; color: #FFAFA0; font-weight: 600; }
 .problem:empty { display: none; }
-.note { font-size: 1.05rem; opacity: 0.8; line-height: 1.1; }
+.note { font-size: 0.84rem; opacity: 0.8; line-height: 1.1; }
 a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign in with Google" */
-.board li { display: grid; grid-template-columns: 2.2rem 1.9rem 1fr auto; gap: 0.4rem; align-items: center; padding: 0.3rem 0; border-top: 2px dashed rgb(247 243 227 / 0.2); }
+.board li { display: grid; grid-template-columns: 2.2rem 1.9rem 1fr auto; gap: 0.4rem; align-items: center; padding: 0.3rem 0; border-top: 1px solid rgb(0 0 0 / 0.3); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09); }
 .board .face { width: 1.9rem; height: 1.9rem; object-fit: contain; }
 .board .rank { opacity: 0.7; }
 .board .name { overflow-wrap: anywhere; }
@@ -471,7 +456,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 .board .gold { width: 1.3rem; height: 1.3rem; margin-left: 0.3rem; vertical-align: -0.2rem; object-fit: contain; } /* a supporter's golden fly */
 .board .skip { display: block; text-align: center; opacity: 0.6; }
 .share .ghost { width: 100%; }
-.share textarea { width: 100%; margin-top: 0.5rem; padding: 0.5rem; font: inherit; font-size: 0.9rem; color: var(--navy); background: var(--cream); border: 3px solid var(--night); border-radius: 8px; resize: vertical; }
+.share textarea { width: 100%; margin-top: 0.5rem; padding: 0.5rem; font: inherit; font-size: 0.8rem; color: #3B2416; background: var(--cream); border: 3px solid var(--night); border-radius: 8px; resize: vertical; }
 
 /* ---------- the pond: the frog on a lily pad, seen from above ---------- */
 
@@ -484,16 +469,18 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 /* the pond and what is written over it (the hint, the tilt button, the corner buttons on the start screen) */
 .pond-box { position: relative; flex: 1 1 0; min-height: 15rem; display: flex; }
 .pond { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
-  background: #3F9BA6 url("img/pond/water.webp") center / cover; }
+  background: #1D5F60 url("img/pond/water.webp") center / cover; }
 /* pond.js gives each of these its size and its place */
 .pond-raft, .pond-leaf, .pond-lap { position: absolute; left: 0; top: 0; aspect-ratio: 1; will-change: transform; }
 .pond-leaf img, .pond-frog img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
 .pond-frog { position: relative; width: 100%; height: 100%; }
-.pond-leaf { filter: drop-shadow(0 5px 0 rgb(14 40 60 / 0.28)); }
-.pond-raft { z-index: 2; filter: drop-shadow(0 7px 0 rgb(14 40 60 / 0.32)); }
+.pond-frog .fright { position: absolute; inset: 0; opacity: 0; transition: opacity 0.18s; }
+.pond-frog .fright.on { opacity: 1; }
+.pond-leaf { filter: drop-shadow(0 5px 5px rgb(2 24 26 / 0.55)); }
+.pond-raft { z-index: 2; filter: drop-shadow(0 8px 8px rgb(2 24 26 / 0.6)); }
 /* the water lapping at the pad: short arcs just outside its edge, that widen a little and fade. They travel with the pad. */
 .pond-lap { z-index: 1; pointer-events: none; transition: opacity 0.6s; }
-.pond-lap i { position: absolute; inset: 0; border: 3px solid transparent; border-top-color: rgb(255 255 255 / 0.8); border-bottom-color: rgb(255 255 255 / 0.8);
+.pond-lap i { position: absolute; inset: 0; border: 2px solid transparent; border-top-color: rgb(210 240 230 / 0.5); border-bottom-color: rgb(210 240 230 / 0.5); filter: blur(1px);
   border-radius: 50%; opacity: 0; animation: pond-lap 3.3s linear infinite; }
 .pond-lap i:nth-child(2) { rotate: 60deg; animation-delay: -1.1s; }
 .pond-lap i:nth-child(3) { rotate: 120deg; animation-delay: -2.2s; }
@@ -501,7 +488,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 .pond { cursor: pointer; }
 .pond-foot { position: absolute; left: 0.75rem; right: 0.75rem; bottom: calc(0.85rem + env(safe-area-inset-bottom)); z-index: 3;
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem; pointer-events: none; }
-.pond-hint { padding: 0.15rem 0.7rem 0.25rem; border-radius: 6px; background: var(--navy); color: var(--cream); font-size: 1.15rem; text-align: center; }
+.pond-hint { padding: 0.15rem 0.7rem 0.25rem; border-radius: 9px; color: var(--cream); font-size: 0.92rem; text-align: center; }
 .pond-tilt { pointer-events: auto; }
 
 /* ---------- profile ---------- */
@@ -513,7 +500,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 
 .profile .stage { flex: none; height: 32%; min-height: 12rem; }
 .profile .deck { gap: 0.95rem; }
-.profile h3, .field label { margin-bottom: 0.3rem; font-size: 1.15rem; font-weight: 400; opacity: 0.8; }
+.profile h3, .field label { margin-bottom: 0.3rem; font-size: 0.92rem; font-weight: 400; opacity: 0.8; }
 .profile section .note { margin-top: 0.45rem; }
 /* what the game is and who Fermi was: his portrait floats beside the words */
 .part-about .portrait { float: right; width: 6.5rem; margin: 0 0 0.4rem 0.7rem; }
@@ -522,12 +509,12 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 .profile section .note + .pair, .profile section .gold + .pair { margin-top: 0.55rem; }
 .field input { margin-top: 0; }
 .frogs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.35rem; } /* sixteen frogs: two rows */
-.frogs button { aspect-ratio: 1; padding: 0.25rem; border: 3px solid transparent; border-radius: 9px; background: rgb(247 243 227 / 0.1); }
+.frogs button { aspect-ratio: 1; padding: 0.25rem; border: 0; border-radius: 10px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); }
 .frogs img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.frogs button[aria-pressed="true"] { background: var(--cream); border-color: var(--yellow); }
+.frogs button[aria-pressed="true"] { background: var(--cream); outline: 3px solid var(--yellow); }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.choices button { padding: 0.5rem 0.2rem; border: 3px solid var(--cream); border-radius: 9px; background: transparent; color: var(--cream); font-weight: 600; }
-.choices button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.choices button { padding: 0.5rem 0.2rem; min-height: 2.75rem; border: 0; border-radius: 10px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); color: var(--cream); font-weight: 600; }
+.choices button[aria-pressed="true"] { background: url("img/ui/board-reeds.webp") 0 0 / 100% 100%; box-shadow: none; color: #3A2116; }
 /* the "Sign in with Google" button: Google's own look (white, its sign, plain letters), so players recognise it */
 .google { display: flex; align-items: center; justify-content: center; gap: 0.65rem; padding: 0.65rem 0.9rem; border: 1px solid #747775; border-radius: 8px;
   background: #fff; color: #1F1F1F; font-family: var(--plain); font-size: 1rem; font-weight: 500; letter-spacing: 0; text-decoration: none; }
@@ -537,46 +524,47 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 .ghost.gold img { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; }
 .plan .fly { left: 71%; top: 36%; animation: hover 2.6s ease-in-out infinite; }
 @keyframes hover { 0%, 100% { translate: 0 0; } 50% { translate: -0.45rem -0.65rem; } }
-.pitch { font-size: 1.2rem; line-height: 1.05; text-align: center; text-wrap: balance; }
+.pitch { font-size: 0.96rem; line-height: 1.05; text-align: center; text-wrap: balance; }
 .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-.perks li { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.4rem 0.5rem; border-radius: 7px; background: rgb(247 243 227 / 0.1); text-align: center; font-size: 1.1rem; line-height: 1; text-wrap: balance; }
+.perks li { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.4rem 0.5rem; border-radius: 7px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); text-align: center; font-size: 0.88rem; line-height: 1; text-wrap: balance; }
 .perks img { width: 3.2rem; height: 3.2rem; object-fit: contain; }
-.thanks { font-size: 1.5rem; line-height: 1; text-align: center; color: var(--yellow); text-wrap: balance; }
+.thanks { font-size: 1.2rem; line-height: 1; text-align: center; color: var(--yellow); text-wrap: balance; }
 .swatches { display: flex; gap: 0.7rem; }
 /* each button wears its own colour: the panel on one half, the main button on the other */
-.swatch { width: 2.7rem; height: 2.7rem; border: 3px solid var(--cream); border-radius: 50%; background: linear-gradient(135deg, var(--navy) 50%, var(--pink) 50%); }
+.swatch { width: 2.7rem; height: 2.7rem; border: 3px solid var(--cream); border-radius: 50%; background: linear-gradient(135deg, var(--wood) 50%, var(--paint) 50%); box-shadow: inset 0 -3px 5px rgb(0 0 0 / 0.35), 0 2px 4px rgb(0 0 0 / 0.45); }
 .swatch[aria-pressed="true"] { outline: 3px solid var(--yellow); outline-offset: 3px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
-.stats li { padding: 0.35rem 0.3rem 0.45rem; border-radius: 7px; background: rgb(247 243 227 / 0.1); text-align: center; font-size: 1.05rem; line-height: 1; }
-.stats b { display: block; font-size: 1.9rem; color: var(--yellow); }
+.stats li { padding: 0.35rem 0.3rem 0.45rem; border-radius: 7px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); text-align: center; font-size: 0.84rem; line-height: 1; }
+.stats b { display: block; font-size: 1.52rem; color: var(--yellow); }
 .places { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
 .places img { display: block; width: 100%; height: auto; }
 .places .dim { opacity: 0.22; filter: grayscale(1); }
 
 /* Supporter extras. Not bought yet: shown with a lock, and a press opens the plan. */
 .locked { position: relative; opacity: 0.55; }
-.locked::after { content: "🔒"; position: absolute; right: 0.15rem; bottom: 0.1rem; font-size: 0.85rem; line-height: 1; filter: grayscale(1); }
+.locked::after { content: "🔒"; position: absolute; right: 0.15rem; bottom: 0.1rem; font-size: 0.8rem; line-height: 1; filter: grayscale(1); }
 .seasons { grid-template-columns: repeat(4, 1fr); }
 .night-switch { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; margin-top: 0.5rem; padding: 0.4rem;
-  border: 3px solid var(--cream); border-radius: 9px; background: transparent; color: var(--cream); font-weight: 600; }
+  min-height: 2.75rem; border: 0; border-radius: 10px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); color: var(--cream); font-weight: 600; }
 .night-switch img { width: 1.6rem; height: 1.6rem; object-fit: contain; }
-.night-switch[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.night-switch[aria-pressed="true"] { background: url("img/ui/board-reeds.webp") 0 0 / 100% 100%; box-shadow: none; color: #3A2116; }
 .stats.four { grid-template-columns: repeat(4, 1fr); }
-.stats.four b { font-size: 1.55rem; }
+.stats.four b { font-size: 1.24rem; }
 .past-days { display: grid; gap: 0.4rem; }
 .past-days button { display: flex; justify-content: space-between; gap: 0.5rem; width: 100%; padding: 0.5rem 0.7rem;
-  border: 3px solid var(--cream); border-radius: 9px; background: transparent; color: var(--cream); font-weight: 600; text-align: left; }
+  min-height: 2.75rem; border: 0; border-radius: 10px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); color: var(--cream); font-weight: 600; text-align: left; align-items: center; }
 .past-days b { color: var(--yellow); }
 .past .deck { overflow-y: auto; }
 
-/* The night (a supporter extra): the scenes darken and turn blue, and a few pixel stars come out. Made in code, no new pictures. */
+/* The night (a supporter extra): the scenes darken and turn blue, and a few stars come out. Made in code, no new pictures. */
 [data-night] .world img, [data-night] .water, [data-night] .home-pad, [data-night] .pond { filter: brightness(0.6) saturate(0.7); }
+[data-night] .world { isolation: isolate; } /* the dark stays in the scene, never over the question */
 [data-night] .world::before, [data-night] .world::after { content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 [data-night] .world::before { background: #22307a; mix-blend-mode: multiply; opacity: 0.5; }
 [data-night] .world::after {
   background-repeat: no-repeat;
-  background-image: linear-gradient(#fff6d0, #fff6d0), linear-gradient(#fff6d0, #fff6d0), linear-gradient(#fff, #fff),
-    linear-gradient(#fff6d0, #fff6d0), linear-gradient(#fff, #fff), linear-gradient(#fff6d0, #fff6d0), linear-gradient(#fff, #fff);
+  background-image: radial-gradient(closest-side, #fff6d0, transparent), radial-gradient(closest-side, #fff6d0, transparent), radial-gradient(closest-side, #fff, transparent), radial-gradient(closest-side, #fff6d0, transparent),
+    radial-gradient(closest-side, #fff, transparent), radial-gradient(closest-side, #fff6d0, transparent), radial-gradient(closest-side, #fff, transparent);
   background-size: 4px 4px, 3px 3px, 4px 4px, 3px 3px, 3px 3px, 4px 4px, 3px 3px;
   background-position: 12% 8%, 27% 17%, 46% 5%, 63% 13%, 78% 6%, 90% 19%, 35% 27%;
   opacity: 0.85;
@@ -586,8 +574,8 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 
 .toast {
   position: fixed; left: 50%; bottom: 1.25rem; z-index: 20; transform: translate(-50%, 1rem);
-  padding: 0.45rem 0.9rem 0.5rem; border: 3px solid var(--navy); border-radius: 8px;
-  background: var(--yellow); color: var(--navy); font-weight: 700;
+  padding: 0.45rem 0.9rem 0.5rem; border-radius: 9px; box-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
+  background: var(--yellow); color: #3B2416; font-weight: 700;
   white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
 }
@@ -600,8 +588,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 @media (min-width: 56rem) and (min-height: 34rem) {
   body {
     background:
-      radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--navy) 70%, transparent), transparent 75%),
-      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 6px),
+      radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--wood) 70%, transparent), transparent 75%),
       var(--night);
   }
   #app {
@@ -626,38 +613,37 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
     scrollbar-width: thin; scrollbar-color: rgb(247 243 227 / 0.25) transparent;
   }
   .end { overflow: hidden; }
-  .end .deck { gap: 1rem; }
+  .end .deck { flex: none; gap: 1rem; }
   .tape { margin: 0 -1.6rem; }
 
   /* a bigger scene, a bigger frog: sizes follow the scene's height, not the phone's width */
-  .frog { width: min(28cqh, 34cqw); }
-  .frog[data-pose="write"] { width: min(40cqh, 46cqw); }
-  .frog[data-pose="cheer"], .frog[data-pose="jump"] { width: min(31cqh, 38cqw); }
-  .frog[data-pose="catch"] { width: min(36cqh, 44cqw); }
+  .frog { width: min(30cqh, 34cqw); }
   .perch { width: min(33cqh, 40cqw); }
   .perch[data-kind="cloud"] { width: min(37cqh, 45cqw); }
+  .perch[data-kind="pad"] { width: min(42cqh, 48cqw); }
 
   /* over the scene: the question card stays a card, not a banner across the whole width */
   .hud { left: 1rem; right: 1rem; top: 0.9rem; }
   .bubble { left: 50%; right: auto; top: 3.4rem; width: min(36rem, 100% - 2rem); translate: -50% 0; padding: 0.8rem 1rem 0.85rem; }
-  .question { font-size: 2rem; }
-  .pop { font-size: 3.6rem; }
+  .question { font-size: 1.6rem; }
+  .pop { font-size: 2.88rem; }
   .pond-foot { bottom: 1.4rem; }
 
   /* the panel's words, a size up */
-  .verdict { font-size: 2.2rem; }
+  .verdict { font-size: 1.76rem; }
+  .note, .fine, .board { font-size: 1rem; }
+  .profile h3, .field label { font-size: 1.05rem; }
+  .home-link { font-size: 1.1rem; }
   .medal { margin: 0 auto -0.4rem; }
-  .range { font-size: 1.75rem; }
+  .range { font-size: 1.4rem; }
 
   /* a mouse can point: say what will answer */
   @media (hover: hover) {
-    .go:not(:disabled):hover, .ghost:hover { filter: brightness(1.06); }
-    .dock .go:not(:disabled):not(:active):hover, .tile:not(:active):hover, .home .me-chip:not(:active):hover { translate: 0 -2px; filter: drop-shadow(0 calc(var(--deep) + 2px) 0 #54331C) drop-shadow(0 8px 7px rgb(6 24 30 / 0.5)) brightness(1.07); }
-    .link:hover, .choices button:hover { background: rgb(247 243 227 / 0.12); }
-    .choices button[aria-pressed="true"]:hover { background: var(--yellow); }
-    .widths button:not(.on):hover { background: #fff; }
-    .frogs button:hover { background: rgb(247 243 227 / 0.2); }
-    .home-link:hover { background: var(--night); }
+    .go:not(:disabled):not(:active):hover, .ghost:not(:active):hover, .tile:not(:active):hover, .home .me-chip:not(:active):hover { translate: 0 -2px; filter: drop-shadow(0 calc(var(--deep) + 2px) 0 var(--side)) drop-shadow(0 7px 6px rgb(6 18 20 / 0.5)) brightness(1.07); }
+    .dock .ghost:not(:active):hover { translate: none; filter: none; text-decoration: underline; }
+    .link:hover, .choices button:not([aria-pressed="true"]):hover { background: rgb(0 0 0 / 0.36); }
+    .frogs button:not([aria-pressed="true"]):hover { background: rgb(0 0 0 / 0.36); }
+    .home-link:hover { background-color: var(--night); }
   }
 }
 
@@ -665,7 +651,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
    The pond on top with the question card and the frog, the deep water below holds the controls.
    The design: design/desktop/play.html?v=d. Same test as the wide screen above, so a phone never gets it. */
 @media (min-width: 56rem) and (min-height: 34rem) {
-  #app:has(> .play), #app:has(> .home), #app:has(> .climb), #app:has(> .profile), #app:has(> .plan) { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  #app:has(> .play), #app:has(> .home), #app:has(> .pond-screen), #app:has(> .past), #app:has(> .climb), #app:has(> .profile), #app:has(> .plan) { width: 100vw; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
   .play { flex-direction: column; }
   .play .stage { flex: 1 1 0; min-height: 18rem; }
 
@@ -674,36 +660,33 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   .play .hud-logo { display: block; width: 8.5rem; height: auto; }
   .play .pips { gap: 0.4rem; }
   .play .pips i { width: 1.4rem; height: 1.4rem; }
-  .play .alt { padding: 0.15rem 0.85rem 0.25rem 0.5rem; border: 3px solid var(--night); border-radius: 999px; font-size: 1.5rem; }
+  .play .alt { padding: 0.15rem 0.85rem 0.25rem 0.5rem; border-radius: 12px; font-size: 1.2rem; }
   .play .alt img { width: 2rem; height: 2rem; }
-  .play .alt b { font-size: 1.8rem; }
-  .play .bubble { top: 5.8rem; width: min(52rem, 100% - 22rem); padding: 0.8rem 1.5rem 0.95rem; text-align: center; border-width: 4px; border-radius: 12px; box-shadow: 0 6px 0 var(--navy); }
-  .play .fly-number { display: block; margin-bottom: 0.3rem; font-size: 1.15rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--pink-dark); }
-  .play .question { font-size: clamp(2rem, 4.2cqh, 2.8rem); }
+  .play .alt b { font-size: 1.44rem; }
+  .play .bubble { top: 5.8rem; width: min(52rem, 100% - 22rem); padding: 0.8rem 1.5rem 0.95rem; text-align: center; }
+  .play .fly-number { display: block; margin-bottom: 0.3rem; font-size: 0.92rem; letter-spacing: 0.08em; color: var(--paint-dark); }
+  .play .question { font-size: clamp(1.6rem, 4.2cqh, 2.24rem); }
   .play .meter { position: absolute; z-index: 3; right: 1.8rem; top: 6.2rem; bottom: 1.4rem; width: 3.2rem;
     display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 0.4rem 0;
-    border-radius: 999px; background: rgb(14 20 40 / 0.6); }
+    border-radius: 999px; background: rgb(20 14 8 / 0.5); }
   .play .meter img { width: 2.3rem; height: 2.3rem; transition: opacity 0.6s, filter 0.6s; }
-  .play .meter img.dim { opacity: 0.35; filter: grayscale(1); }
+  .play .meter img.dim { opacity: 0.55; filter: grayscale(0.8); }
   .play .meter img.here { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 50%; }
   .play .fly { width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; }
-  .play .pop { font-size: 4rem; }
+  .play .pop { font-size: 3.2rem; }
 
   /* the frog and its perch, sized by the scene's height */
   .play .frog { width: min(33cqh, 26cqw); }
-  .play .frog[data-pose="catch"] { width: min(40cqh, 32cqw); }
-  .play .frog[data-pose="cheer"], .play .frog[data-pose="jump"] { width: min(36cqh, 28cqw); }
   .play .perch { width: min(39cqh, 30cqw); }
   .play .perch[data-kind="cloud"] { width: min(43cqh, 34cqw); }
+  .play .perch[data-kind="pad"] { width: min(46cqh, 36cqw); }
   /* the frog sits lower than on a phone: the question card above it is wider than tall */
   .play .frog, .play .perch { top: 79%; }
   @media (max-height: 50rem) {
     .play .frog { width: min(28cqh, 24cqw); }
-    .play .frog[data-pose="catch"] { width: min(34cqh, 28cqw); }
-    .play .frog[data-pose="cheer"], .play .frog[data-pose="jump"] { width: min(31cqh, 26cqw); }
     .play .perch { width: min(34cqh, 28cqw); }
     .play .bubble { top: 5.2rem; padding: 0.6rem 1.3rem 0.7rem; }
-    .play .question { font-size: 1.9rem; }
+    .play .question { font-size: 1.52rem; }
     .play .deck { row-gap: 0.6rem; padding-top: 0.6rem; }
     .play .tape { height: 5.6rem; }
     .play .tape-ticks b { bottom: 3.4rem; }
@@ -716,36 +699,34 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
     display: grid; grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 44rem) minmax(0, 26rem) minmax(1.5rem, 1fr);
     column-gap: 1.4rem; row-gap: 0.85rem; align-items: center;
     padding: 0.9rem 0 calc(1.1rem + env(safe-area-inset-bottom));
-    border-left: 0; border-top: 5px solid #000;
-    background: linear-gradient(#1d4a66, var(--navy) 30%, var(--night));
+    border-left: 0; background-size: 44rem;
   }
   .play .deck > *, .climb .deck > * { grid-column: 2 / 4; }
   .play .tape { grid-column: 1 / -1; height: 6.2rem; margin: 0; border-top: 0; }
-  .play .tape-ticks b { bottom: 3.9rem; font-size: 1.4rem; }
-  .play .tape-ticks i:not(.big) b { font-size: 1.15rem; }
+  .play .tape-ticks b { bottom: 3.9rem; font-size: 1.12rem; }
+  .play .tape-ticks i:not(.big) b { font-size: 0.92rem; }
   .play .tape-ticks i.big { height: 1.8rem; }
   .play .tape-band, .play .tape-mark { top: 2.1rem; }
-  .play .tape-hint { font-size: 1.2rem; bottom: 0.45rem; }
-  .play .range { font-size: 2.1rem; min-height: 2.2rem; }
+  .play .tape-hint { font-size: 0.96rem; bottom: 0.45rem; }
+  .play .range { font-size: 1.68rem; min-height: 2.2rem; }
   .play .tools, .play .after { grid-column: 2; }
   .play .tools { gap: 0.6rem; }
-  .play .calc-open { padding: 0.2rem 0.9rem; border-radius: 9px; box-shadow: 0 5px 0 var(--night); }
+  .play .calc-open { padding: 0.2rem 0.9rem; }
   .play .calc-open img { height: 3.4rem; }
-  .play .clock { font-size: 1.8rem; min-width: 3rem; }
+  .play .clock { font-size: 1.44rem; min-width: 3rem; }
   /* the calculator floats in the corner, clear of the scale */
-  .calc { left: auto; right: 1.8rem; bottom: 1.2rem; width: 25rem; padding: 1.6rem 1.7rem 1.8rem; background-color: transparent; }
+  .calc { left: auto; right: 1.8rem; bottom: 1.2rem; width: 25rem; padding: 1.2rem; border: 5px solid var(--night); border-radius: 16px; }
   .play .widths { gap: 0.6rem; counter-reset: key; }
-  .play .widths button { position: relative; padding: 0.45rem 0 0.5rem; border-radius: 9px; box-shadow: 0 5px 0 var(--night); }
-  .play .widths button.on { box-shadow: 0 2px 0 var(--night); }
+  .play .widths button { position: relative; padding: 0.45rem 0 0.5rem; }
   /* the key that picks each width */
-  .play .widths button::before { counter-increment: key; content: counter(key); position: absolute; top: 0.3rem; left: 0.45rem;
-    padding: 0 0.3rem; border: 2px solid currentColor; border-radius: 4px; font-size: 0.95rem; line-height: 1.1; opacity: 0.5; }
-  .play .widths small { font-size: 1.2rem; }
-  .play .widths b { font-size: 2.1rem; }
+  .play .widths button::before { counter-increment: key; content: counter(key); position: absolute; top: 0.75rem; left: 0.9rem;
+    padding: 0 0.3rem; border: 2px solid currentColor; border-radius: 4px; font-size: 0.8rem; line-height: 1.1; opacity: 0.5; }
+  .play .widths small { font-size: 0.96rem; }
+  .play .widths b { font-size: 1.68rem; }
   .play .after { min-height: 4.2rem; }
-  .play .answer { font-size: 1.8rem; }
-  .play .go { grid-column: 3; padding: 0.85rem; font-size: 2.2rem; }
-  .play .keys { display: block; text-align: center; font-size: 1.2rem; letter-spacing: 0.08em; opacity: 0.55; }
+  .play .answer { font-size: 1.44rem; }
+  .play .go { grid-column: 3; padding: 0.85rem; font-size: 1.76rem; }
+  .play .keys { display: block; text-align: center; font-size: 0.96rem; letter-spacing: 0.08em; opacity: 0.55; }
 }
 
 /* ---------- Home on a computer: the frog on the left, the title and the dock on the right ---------- */
@@ -771,33 +752,32 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 @media (min-width: 56rem) and (min-height: 34rem) {
   .climb { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
   .climb > .tree-box { grid-column: 1; grid-row: 1; position: relative; min-height: 0; display: flex; container-type: size; }
-  .climb > .tree-box > .tree { flex: 1 1 0; height: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: rgb(14 20 40 / 0.35) transparent; }
+  .climb > .tree-box > .tree { flex: 1 1 0; height: auto; min-height: 0; }
   .climb > .deck { grid-column: 1; grid-row: 2; max-height: 46vh; }
 
   .tree.wide .tree-frog { width: min(9.5rem, 30cqh); }
-  .tree.wide .tag { font-size: 1.25rem; }
-  .tree.wide .sign { font-size: 1.6rem; }
+  .tree.wide .tag { font-size: 1rem; }
+  .tree.wide .sign { font-size: 1.28rem; }
 
   /* the verdict: a card over the scene, like the question in a round */
   .verdict-card {
     position: absolute; z-index: 3; left: 50%; top: 1.4rem; translate: -50% 0; width: min(40rem, 100% - 3rem);
     display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1.1rem;
-    padding: 0.8rem 1.4rem 0.9rem 0.9rem; background: var(--cream); color: var(--navy);
-    border: 4px solid var(--navy); border-radius: 12px; box-shadow: 0 6px 0 var(--navy);
+    padding: 0.8rem 1.4rem 0.9rem 0.9rem; color: #3B2416; filter: drop-shadow(0 3px 6px rgb(10 25 25 / 0.45));
   }
   .verdict-card .medal { grid-row: 1 / 3; width: 5.2rem; height: 5.2rem; margin: 0; }
-  .verdict-card .verdict { text-align: left; font-size: clamp(1.8rem, 4.6cqh, 2.6rem); }
-  .verdict-card .total { text-align: left; font-size: 1.4rem; }
-  .verdict-card .total b { color: var(--navy); font-size: 2.6rem; }
+  .verdict-card .verdict { text-align: left; font-size: clamp(1.44rem, 4.6cqh, 2.08rem); }
+  .verdict-card .total { text-align: left; font-size: 1.12rem; }
+  .verdict-card .total b { color: var(--paint-dark); font-size: 2.08rem; }
 
   /* the deep water: the five flies and the ways out on the left, today's board on the right (it scrolls in its own box) */
   .climb .deck { row-gap: 0.8rem; align-content: start; padding-top: 1.1rem; }
   .climb .catches, .climb .share, .climb .pair, .climb .fine { grid-column: 2; }
-  .climb .catches li { font-size: 1.7rem; padding: 0.45rem 0 0.5rem; }
-  .climb .catches .missed { font-size: 1.35rem; padding-top: 0.6rem; }
+  .climb .catches li { font-size: 1.36rem; padding: 0.45rem 0 0.5rem; }
+  .climb .catches .missed { font-size: 1.08rem; padding-top: 0.6rem; }
   .climb .fine { text-align: left; }
   .climb .board-box { grid-column: 3; grid-row: 1 / span 4; align-self: stretch; contain: size; min-height: 12rem; overflow-y: auto; overscroll-behavior: contain;
-    padding: 0.7rem 0.9rem; border-radius: 10px; background: rgb(14 20 40 / 0.45); scrollbar-width: thin; scrollbar-color: rgb(247 243 227 / 0.25) transparent; }
+    padding: 0.7rem 0.9rem; border-radius: 10px; background: rgb(0 0 0 / 0.24); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.13); scrollbar-width: thin; scrollbar-color: rgb(247 243 227 / 0.25) transparent; }
 
   /* the leaderboard: the same, but the board is the point, so it takes the wide column and the doors go on the right */
   .board-screen .verdict-card { grid-template-columns: auto auto; justify-content: center; width: auto; max-width: min(40rem, 100% - 3rem); }
@@ -812,7 +792,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   .profile { flex-direction: column; }
   .profile .stage { flex: 1 1 0; height: auto; min-height: 14rem; }
   .profile .hud { left: 1.8rem; right: 1.8rem; top: 1.2rem; }
-  .profile .home-link { padding: 0.15rem 0.8rem 0.25rem; border: 3px solid var(--night); border-radius: 999px; font-size: 1.4rem; }
+  .profile .home-link { padding: 0.15rem 0.8rem 0.25rem; border-radius: 12px; font-size: 1.12rem; }
   .profile .frog, .profile .perch { top: 82%; }
   .profile .frog { width: min(42cqh, 30cqw); }
   .profile .perch { width: min(42cqh, 32cqw); }
@@ -828,10 +808,9 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
       ". frog   stats  about   ."
       ". guesses places home   .";
     padding: 1.1rem 0 calc(1.4rem + env(safe-area-inset-bottom));
-    border-left: 0; border-top: 5px solid #000;
-    background: linear-gradient(#1d4a66, var(--navy) 30%, var(--night));
+    border-left: 0; background-size: 44rem;
   }
-  .profile .deck > .verdict { grid-area: title; text-align: left; font-size: 2.2rem; }
+  .profile .deck > .verdict { grid-area: title; text-align: left; font-size: 1.76rem; }
   .profile .part-name { grid-area: name; }
   .profile .part-frog { grid-area: frog; }
   .profile .part-language { grid-area: lang; }
@@ -852,7 +831,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
   .plan { flex-direction: column; }
   .plan .stage { flex: 1 1 0; height: auto; min-height: 14rem; }
   .plan .hud { left: 1.8rem; right: 1.8rem; top: 1.2rem; }
-  .plan .home-link { padding: 0.15rem 0.8rem 0.25rem; border: 3px solid var(--night); border-radius: 999px; font-size: 1.4rem; }
+  .plan .home-link { padding: 0.15rem 0.8rem 0.25rem; border-radius: 12px; font-size: 1.12rem; }
   .plan .frog, .plan .perch { top: 82%; }
   .plan .frog { width: min(42cqh, 30cqw); }
   .plan .perch { width: min(42cqh, 32cqw); }
@@ -862,33 +841,32 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
     display: grid; grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 44rem) minmax(0, 26rem) minmax(1.5rem, 1fr);
     column-gap: 2rem; row-gap: 0.9rem; align-items: start;
     padding: 1.1rem 0 calc(1.4rem + env(safe-area-inset-bottom));
-    border-left: 0; border-top: 5px solid #000;
-    background: linear-gradient(#1d4a66, var(--navy) 30%, var(--night));
+    border-left: 0; background-size: 44rem;
   }
   .plan .deck > * { grid-column: 2; }
-  .plan .verdict { grid-column: 2 / 4; grid-row: 1; text-align: left; font-size: 2.2rem; }
-  .plan .pitch { grid-row: 2; text-align: left; font-size: 1.45rem; }
+  .plan .verdict { grid-column: 2 / 4; grid-row: 1; text-align: left; font-size: 1.76rem; }
+  .plan .pitch { grid-row: 2; text-align: left; font-size: 1.16rem; }
   .plan .perks { grid-row: 3 / span 2; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
   .plan .deck:not(:has(.pitch)) .perks { grid-row: 2 / span 3; }
-  .plan .perks li { padding: 0.7rem 0.5rem 0.8rem; font-size: 1.2rem; border-radius: 9px; }
+  .plan .perks li { padding: 0.7rem 0.5rem 0.8rem; font-size: 0.96rem; border-radius: 9px; }
   .plan .perks img { width: 4rem; height: 4rem; }
   .plan .deck > .go, .plan .deck > .google, .plan .deck > .thanks { grid-column: 3; grid-row: 2; }
-  .plan .deck > .go { font-size: 1.9rem; }
-  .plan .deck > .thanks { text-align: left; font-size: 1.8rem; }
+  .plan .deck > .go { font-size: 1.52rem; }
+  .plan .deck > .thanks { text-align: left; font-size: 1.44rem; }
   .plan .deck > .fine { grid-column: 3; grid-row: 3; text-align: left; }
   .plan .deck > .ghost:last-child { grid-column: 3; grid-row: 4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .world { transition: none; }
-  .frog.hop .frog-img, .frog.hop .frog-film, .frog.hop::before, .pop.run, .fly .up, .fly .down, .plan .fly, .pond-lap i { animation: none; }
+  .frog-img, .pop.run, .fly .up, .fly .down, .plan .fly, .pond-lap i { animation: none; }
   .fly .down { opacity: 0; }
 }
 
 /* The privacy page (privacy.html): plain reading text on the game's colours. */
 .privacy { height: auto; font-family: var(--plain); font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
 .privacy main { max-width: 38rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-.privacy h1, .privacy h2 { font-family: var(--pixel); font-weight: normal; color: var(--yellow); }
+.privacy h1, .privacy h2 { font-family: var(--round); font-weight: normal; color: var(--yellow); }
 .privacy h1 { font-size: 2.5rem; }
 .privacy h2 { font-size: 1.6rem; margin-top: 1.75rem; }
 .privacy p, .privacy ul { margin-top: 0.75rem; }

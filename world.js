@@ -1,5 +1,5 @@
 /* Fermi Frog: the world.
-   Six scenes painted with Gemini, one per zone of height: pond, reeds, trunk, canopy, clouds, moon.
+   Six realistic scenes (design/real), one per zone of height: pond, reeds, trunk, canopy, clouds, moon.
    On a computer, every scene shows its wide version instead.
 
    In a round, the scene behind the frog is the scene of its zone. Inside a zone the picture slides
@@ -7,7 +7,7 @@
    the next scene comes down from above.
 
    The result and the leaderboard show the painted tree instead: one tall picture, from the pond to the
-   moon (design/home-v2), so the trunk is one trunk all the way up. The home screen has its own realistic pond
+   moon, so the trunk is one trunk all the way up. The home screen has its own realistic pond
    (design/real), whose water moves (water.js).
 
    (Earlier worlds are kept: one drawn in code in design/archive, one made of two pictures in design/world/v1-*.) */
@@ -17,9 +17,9 @@
   const SCENES = ['pond', 'reeds', 'trunk', 'canopy', 'clouds', 'moon']; // from the bottom of the world to the top
   const ZONE = 100;          // points in one zone
   const TOP = SCENES.length - 1;
-  const RATIO = 1376 / 768;  // every scene: height divided by width
-  // Every scene also has a wide picture, for a computer's screen (from Higgsfield, see design/desktop): its height divided by width
-  const WIDE = { pond: 1344 / 3168, reeds: 1344 / 3168, trunk: 1344 / 3168, canopy: 1344 / 3168, clouds: 1344 / 3168, moon: 1344 / 3168 };
+  const RATIO = 1920 / 1080; // every scene: height divided by width
+  // Every scene also has a wide picture, for a computer's screen (its height divided by width)
+  const WIDE = { pond: 1200 / 2800, reeds: 1200 / 2800, trunk: 1200 / 2800, canopy: 1200 / 2800, clouds: 1200 / 2800, moon: 1200 / 2800 };
   const MOON_FEET = 0.68;    // on the moon, the frog's feet are this far down the picture: on the flat ground
 
   // The pond at the bottom of the world can be another season (a supporter choice, see profile.js): 'pond-autumn' and so on.
@@ -44,14 +44,14 @@
   const perchFor = (score) => PERCHES[zoneOf(score)];
 
   // How far across its picture the trunk's right edge is (a share of the picture's width), tall and wide, in the zones
-  // that have one (measured on the pictures). A branch grows out of it there, and the climbing frog holds on to it.
-  const TRUNK_EDGE = { trunk: { tall: 0.27, wide: 0.072 }, canopy: { tall: 0.2, wide: 0.06 } };
+  // that have one (measured on the pictures, a little inside the bark: the branch's end fades into it). A branch grows out of it there, and the climbing frog holds on to it.
+  const TRUNK_EDGE = { trunk: { tall: 0.25, wide: 0.066 }, canopy: { tall: 0.14, wide: 0.055 } };
   const trunkEdge = (zone, wide) => { const e = TRUNK_EDGE[SCENES[zone]]; return e ? (wide ? e.wide : e.tall) : null; };
 
   // Where the two perches that belong to the scene go. `at` is the frog: its feet (x, y) and its width, in pixels,
   // and either where the trunk's edge is or how far down the scene goes. Everything is in pixels of img/perch.
   // The reeds: a clump that rises from the bottom of the scene, the frog on the blade that bends over (at x, y).
-  const REED = { w: 515, h: 730, x: 340, y: 318 };
+  const REED = { w: 720, h: 1039, x: 425, y: 440 };
   function reedBox(at) {
     const ratio = REED.h / REED.w;
     const width = Math.max(at.frog * 1.25, (at.bottom - at.y) / (ratio * (1 - REED.y / REED.h)));
@@ -59,7 +59,7 @@
   }
   // The branch: its left end, cut straight, is laid against the trunk's edge; its middle is plain bark, stretched to
   // reach the frog; its right end (the last `tip` pixels) thins into leaves, with the frog `seat` pixels into it.
-  const BRANCH = { h: 285, top: 109, tip: 443, seat: 80 };
+  const BRANCH = { h: 290, top: 112, tip: 300, seat: 40 };
   function branchBox(at) {
     const height = at.frog * 0.7, s = height / BRANCH.h;
     const left = Math.min(at.trunk, at.x - BRANCH.seat * s);
@@ -149,7 +149,7 @@
   // Every place is in tree widths (1 = the picture's width), from the picture's top left corner. Measured on the painting.
   const TREE = {
     height: 6604 / 1536,
-    cut: 2.5, // the picture is in two files that meet here (design/rive/frog2/game.py)
+    cut: 2.5, // the picture is in two files that meet here (design/real/cut.py)
     // where a frog stands in each zone: the lily pad, the mossy ledge, the mushroom, the nest, the cloud, the branch by the moon
     places: [{ x: 0.328, y: 3.81 }, { x: 0.81, y: 2.926 }, { x: 0.219, y: 2.312 }, { x: 0.787, y: 1.697 }, { x: 0.375, y: 0.973 }, { x: 0.726, y: 0.526 }],
     // where each zone begins, and its wooden sign (none for the pond: every frog starts there)

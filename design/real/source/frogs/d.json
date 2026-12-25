@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:00.654501Z",
+    "display_name": "Nano Banana 3",
+    "id": "f2ba5989-a2ae-44a8-a884-4d6a9c24d894",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130900_f2ba5989-a2ae-44a8-a884-4d6a9c24d894_min.cf0981dab7b7470526ca5b822e39fa33576eb699cf184e3b9fa6c627c53950ea.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "429c7de7-55b4-4c4a-8dd8-94ed22dd25a7",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/429c7de7-55b4-4c4a-8dd8-94ed22dd25a7.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "A character sheet of ONE frog in four poses, on a fully transparent background: 2 columns, 2 rows, four separate figures, each centred in its own quarter with a wide empty margin all around, nothing crossing from one quarter to another.\nEvery figure is exactly the frog of the attached picture, as the same 3D model rendered again: same chubby body, big head, moss green moist skin with very fine bumps and natural soft highlights, pale cream-yellow belly, webbed feet with round toes. It wears exactly ONE pair of glasses: the same large thin round brown wire glasses, each lens around one eye. Same big white eyes with warm brown iris, black pupil and one small natural glint. Same modern 3D animated feature film render, warm soft sunlight from the upper right, cool teal bounce light from the lower left, real materials.\nTop left: detective: standing, brown tweed deerstalker hat and short brown tweed cape, holding a magnifying glass up. Top right: astronomer: standing, long dark blue velvet cloak with small embroidered gold stars, holding a brass telescope in both hands. Bottom left: chef: standing, tall white cloth chef hat and white apron, holding up a wooden spoon. Bottom right: knight: standing, polished steel plate armour on its body, head free, round-bottomed steel shield with an embossed lily pad in one hand, a small sword pointing down in the other.\nNo outline around the figures, no white border, no drawing style, no cartoon lines, no confetti, no stars, no drops, no symbols, no motion lines, no glow, no ground, no shadow on the ground, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130900_f2ba5989-a2ae-44a8-a884-4d6a9c24d894.c7e3f7b96c2c8194af51218ee3befa56d8564055146a609a9132db118f68f8e4.png",
+    "status": "completed"
+  }
+]

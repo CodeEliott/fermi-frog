@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:56:18.551756Z",
+    "display_name": "Nano Banana 3",
+    "id": "31e851bb-3eee-425c-9629-26be53a1f545",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135618_31e851bb-3eee-425c-9629-26be53a1f545_min.261b511fa4d7e53256205a6d8f00d7d8d6830c5e72854646cab2e2ca960c07d7.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "c4b40f12-7b2f-4299-8099-af15514de5f7",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/c4b40f12-7b2f-4299-8099-af15514de5f7.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Change ONLY the season of the attached picture. Keep the composition, the camera, every trunk, root, reed, lily pad, the shoreline and the open water at exactly the same place and size. It is winter: soft snow lies on the roots, the banks, the trees and the lily pads, frost on the pale dry reeds, a thin rim of ice near the shore, pale cold morning light, the open water calm slate blue. Same modern 3D animated feature film look, same believable materials, soft natural light, restrained colours. NOT pixel art, no outlines, no sparkles, no animals, no people, no text, no frame. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135618_31e851bb-3eee-425c-9629-26be53a1f545.3d43873f1d5f3d885259fe0439a580a675674107d487cb28416111bfe626b5e5.png",
+    "status": "completed"
+  }
+]

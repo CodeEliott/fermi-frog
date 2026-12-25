@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:03.31241Z",
+    "display_name": "Nano Banana 3",
+    "id": "7c908d77-dfff-4dbd-b12d-2eb3118c5882",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130903_7c908d77-dfff-4dbd-b12d-2eb3118c5882_min.b8bacb4e10d5c2074b6d64d1e61be8c9271d31efde61f16189f1df1f625a763d.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "0bc9d4bf-0f75-4cea-8bfe-b0e952711460",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/0bc9d4bf-0f75-4cea-8bfe-b0e952711460.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "7678a3e5-ba5e-42ec-b48d-f4917f620a6d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/7678a3e5-ba5e-42ec-b48d-f4917f620a6d.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Repaint the first attached picture, a pixel art game background, as a realistic picture. Keep the COMPOSITION exactly: every shape at the same place and the same size, the same calm open space in the middle where a character will be placed. The quiet pond at the foot of the giant old mossy tree in soft misty morning light: roots at the left, cattail reeds, lily pads and pink water lilies near the edges, calm clear teal water with gentle ripples and true reflections, open empty water in the middle.\nSTYLE of the second picture, exactly: a frame of a modern 3D animated feature film. Believable materials with real depth: rough wet bark, soft thick moss, thin leaves lit from behind, soft volumetric clouds, true light and shadow, gentle depth of field. Natural, restrained colours: moss green, warm brown, deep teal, soft gold. NOT pixel art, no visible pixels, no outlines, no flat cartoon shading, not oversaturated, no sparkles, no lens flare, no vignette, no frame. No animals, no people, no text, no letters, no buttons. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130903_7c908d77-dfff-4dbd-b12d-2eb3118c5882.da0d3dfc4c591432d5945809f8a60df702550282dec52d4cd2d2f8358b1469cd.png",
+    "status": "completed"
+  }
+]

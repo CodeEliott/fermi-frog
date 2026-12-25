@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T15:32:09.464632Z",
+    "display_name": "Nano Banana 3",
+    "id": "e5210a0d-d3a3-469a-9cbd-f0075f409b32",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_153209_e5210a0d-d3a3-469a-9cbd-f0075f409b32_min.7a33d75c54a44c37b96f4af8bf6ec157d469746b95c464382690e023a18a90b6.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "47f416d7-1217-4c93-830f-93e6eb38ec6d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/47f416d7-1217-4c93-830f-93e6eb38ec6d.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "8e433ca7-7517-4dc0-b4ff-7d36216b5dc6",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/8e433ca7-7517-4dc0-b4ff-7d36216b5dc6.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "The first attached picture is an out-of-focus photograph of a scene. Produce the same scene perfectly SHARP, as a frame of a modern 3D animated feature film. Keep the composition exactly: every big shape, edge and colour at the same place and the same size. High in the crown of a giant old tree in warm late afternoon light: the trunk at the left, leafy branches all around like a round window, a calm open golden sky in the middle, thick bushy foliage below, soft sunbeams from the upper right, a round nest of twigs with three pale eggs at the lower right. The foliage is made of thousands of separate thin real leaves with smooth natural curved edges, different sizes and fine veins, some lit from behind, layered with depth and soft shadows. The bark is rough and deeply grooved with soft moss. The clouds are soft and volumetric. The second picture shows the quality of light, materials and colours to match. No square shapes, no stair-step edges, no outlines, no sparkles, no animals, no people, no text, no frame, nothing blurry in the foreground. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_153209_e5210a0d-d3a3-469a-9cbd-f0075f409b32.3fc3c7bf3af94908cf2a95c02692371cdddc7f70517ba5480606b73d8101c781.png",
+    "status": "completed"
+  }
+]

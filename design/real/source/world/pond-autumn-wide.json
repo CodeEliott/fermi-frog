@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:56:15.931597Z",
+    "display_name": "Nano Banana 3",
+    "id": "ed0b4272-1933-4c60-b42e-2eebed651fa8",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135615_ed0b4272-1933-4c60-b42e-2eebed651fa8_min.21ecea4e3ea583392ac07a22ef7f7e51de04a2ee6bbbef8b69ec29c69b8f2e0c.webp",
+    "params": {
+      "aspect_ratio": "21:9",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 1312,
+      "medias": [
+        {
+          "data": {
+            "id": "4f49d24f-3f51-41ee-b983-0e05c84e8621",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/4f49d24f-3f51-41ee-b983-0e05c84e8621.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Change ONLY the season of the attached picture. Keep the composition, the camera, every trunk, root, reed, lily pad, the shoreline and the open water at exactly the same place and size. It is autumn: the distant trees and leaves are russet, amber and gold, the reeds are dry and tawny, a few fallen leaves float on the water, low warm hazy sun, the water darker with amber reflections. Same modern 3D animated feature film look, same believable materials, soft natural light, restrained colours. NOT pixel art, no outlines, no sparkles, no animals, no people, no text, no frame. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 3061
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135615_ed0b4272-1933-4c60-b42e-2eebed651fa8.d0f54f80821007081522a3e0a87370992e77f50f22cab877521e3e6971e2add3.png",
+    "status": "completed"
+  }
+]

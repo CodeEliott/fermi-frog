@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T15:29:08.167726Z",
+    "display_name": "Nano Banana 3",
+    "id": "db2c8bba-7c6c-4199-bee1-0535b1861abb",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_152908_db2c8bba-7c6c-4199-bee1-0535b1861abb_min.efad6bebd2d874f0e678029dac96a50b7f41d93fde5f1a3acd6d1a9d3b32ad92.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "e426444a-9dc8-47c3-9276-98fc4ba2596d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/e426444a-9dc8-47c3-9276-98fc4ba2596d.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "This picture is a remake of an old pixel art scene and its leaves still show it: blocky square clusters with stair-step edges and flat tones. Repaint ALL the foliage as real leaves of a modern 3D animated feature film: many separate, thin, softly curved oak leaves of different sizes with smooth natural edges and fine veins, some lit from behind, layered with real depth, soft shadow between them, the far ones gently out of focus. No square shapes and no stair-step edges anywhere. Keep everything else, the composition, the camera, the trunk with exactly the same right edge, the branches, the sky and the light at exactly the same place. No outlines, no sparkles, no animals, no text, no frame. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_152908_db2c8bba-7c6c-4199-bee1-0535b1861abb.d61d745e3c495d33735804cf89aa00e50597d0c4b2d56faef32d304e4b2e7a25.png",
+    "status": "completed"
+  }
+]

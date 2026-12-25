@@ -1,20 +1,21 @@
-"""Cut the realistic home screen's pictures. Run: /usr/local/bin/python3 design/real/cut.py [frog|parts|scene] (needs Pillow and numpy).
+"""Cut the game's realistic pictures. Run: /usr/local/bin/python3 design/real/cut.py [frog|parts|scene|poses|things|world|cards] (needs Pillow and numpy).
 source/: Higgsfield, Nano Banana 3, one prompt per picture beside it (gen.sh). frog-shut and frog-joy are edits of frog-base, aligned to the
-pixel, so only the eyes and the mouth differ. Writes into img/puppet, img/ui and img/world."""
+pixel, so only the eyes and the mouth differ. Writes into img/."""
 from pathlib import Path
 import sys
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 SRC, IMG = HERE / 'source', HERE.parents[1] / 'img'
-load = lambda n: Image.open(SRC / f'{n}.png').convert('RGBA')
+def load(n):                                              # the big paintings are saved in git as .webp; a fresh .png wins
+    f = SRC / f'{n}.png'; return Image.open(f if f.exists() else f.with_suffix('.webp')).convert('RGBA')
 blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r))
 grow = lambda im, n: im.filter(ImageFilter.MaxFilter(n * 2 + 1))
 OUT = 1024                                                # every frog layer is the same square
 
 def save(im, path, size=None, q=88):
     if size: im = im.resize(size, Image.LANCZOS)
-    im.save(IMG / path, quality=q, method=6); print(path, im.size, (IMG / path).stat().st_size // 1024, 'KB')
+    im.save(IMG / path, quality=q, method=4 if im.mode == 'RGBA' else 6); print(path, im.size, (IMG / path).stat().st_size // 1024, 'KB')
 
 def frog():
     base, shut, joy = load('frog-base'), load('frog-shut'), load('frog-joy')
@@ -139,4 +140,78 @@ def scene():
         sway = Image.fromarray((side * up * 255).astype('uint8'))
         save(Image.merge('RGB', (water, sway, Image.new('L', (W, H)))), f'world/home-{n}-map.webp', None, 90)
 
-for step in (sys.argv[1:] or ['frog', 'parts', 'scene']): globals()[step]()
+solid = lambda im, t=40: im.getchannel('A').point(lambda v: 255 * (v > t)).getbbox()
+tight = lambda im: im.crop(solid(im))
+def cells(name, cols, rows, mid=.5):                      # a sheet with one object in each cell: each one cut tight. `mid`: where two rows part
+    im = load(name); w = im.width / cols; lines = [0, im.height * mid, im.height] if rows == 2 else [0, im.height]
+    for k in range(cols * rows):
+        c = im.crop((round(k % cols * w), round(lines[k // cols]), round((k % cols + 1) * w), round(lines[k // cols + 1])))
+        a = c.getchannel('A').point(lambda v: 0 if v < 24 else v); c.putalpha(a)   # the faint haze of the cut-out
+        yield tight(c)
+
+POSES = {'a': ('astronaut', 'cheer', 'panic', 'champion'), 'b': ('proud', 'shrug', 'sleep', 'splash'), 'c': ('wink', 'scientist', 'wizard', 'pirate'),
+         'd': ('detective', 'astronomer', 'chef', 'knight'), 'e': ('explorer', None, 'float', 'bump')}
+def poses():                                              # every frog at the same scale: app.js sizes them by their own width
+    for sheet, names in POSES.items():
+        for n, im in zip(names, cells('frogs/' + sheet, 2, 2, .56 if sheet == 'a' else .5)):
+            if n in ('float', 'bump'): save(im, f'frog/{n}.webp', (560, 560))   # the same round pad: it must not move between the two
+            elif n: save(im, f'frog/{n}.webp', (round(im.width * .56), round(im.height * .56)))
+    still = tight(Image.open(IMG / 'puppet/still.webp').convert('RGBA')); save(still, 'frog/think.webp', (round(400 * still.width / still.height), 400)); print('still', still.size)
+
+def things():
+    for n, im in zip(('pond', 'reeds', 'trunk', 'canopy', 'clouds', 'moon'), cells('things/badges', 3, 2)): save(im, f'badge/{n}.webp', (300, 300), 90)
+    for n, im in zip(('pad', 'cloud', 'reed', 'branch'), cells('things/perches', 2, 2)): save(im, f'perch/{n}.webp', (720, round(720 * im.height / im.width)))
+    for n, im in zip(('leaf-1', 'leaf-2', 'leaf-3', 'flower-1', 'flower-2', 'flower-3'), cells('things/leaves', 3, 2)): save(im, f'pond/{n}.webp', (300, 300))
+    save(load('things/water').convert('RGB'), 'pond/water.webp', (1080, 1920), 80)
+    im = tight(load('things/fermi')); save(im, 'ui/fermi.webp', (520, round(520 * im.height / im.width)))
+    for n in ('up', 'down'):                              # the golden fly: the same fly, its dark body turned to gold; the wings and red eyes stay
+        fly = Image.open(IMG / f'puppet/fly-{n}.webp').convert('RGBA'); save(fly, f'bugs/fly-{n}.webp', q=90)
+        a = np.asarray(fly).astype(float); rgb = a[..., :3]; red = (rgb[..., 0] - rgb[..., 1]) > 45; lum = rgb.mean(2)
+        k = np.asarray(blur(Image.fromarray(((~red) * np.clip((150 - lum) / 50, 0, 1) * np.clip((a[..., 3] - 170) / 60, 0, 1) * 255).astype('uint8')), 1)).astype(float)[..., None] / 255
+        t = np.clip(lum / 105, 0, 1)[..., None]; gold = (np.array([104, 60, 12]) * (1 - t) + np.array([255, 214, 96]) * t)
+        a[..., :3] = rgb * (1 - k) + gold * k; save(Image.fromarray(a.clip(0, 255).astype('uint8')), f'bugs/gold-{n}.webp', q=90)
+    desk = load('things/desk'); w, h = desk.size
+    calc, paper, key, plaque = (tight(desk.crop(b)) for b in ((0, 0, w // 3, h * 4 // 7), (w // 3, 0, w, h * 4 // 7), (0, h * 4 // 7, w // 3, h), (w // 3, h * 4 // 7, w, h)))
+    save(calc, 'ui/calc-icon.webp', (170, round(170 * calc.height / calc.width))); save(paper, 'ui/paper.webp', (900, round(900 * paper.height / paper.width)), 85)
+    save(plaque, 'ui/plaque.webp', (480, round(480 * plaque.height / plaque.width)))
+    def paint(im, c):                                     # colour the white face, keep the bare wood
+        a = np.asarray(im).astype(float); rgb = a[..., :3]; sat = (rgb.max(2) - rgb.min(2)) / (rgb.max(2) + 1)
+        k = (np.clip((.24 - sat) / .1, 0, 1) * np.clip((rgb.max(2) - 110) / 50, 0, 1))[..., None]
+        a[..., :3] = rgb * (1 - k) + np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) * (rgb.mean(2, keepdims=True) / 232).clip(0, 1.05) * k
+        return Image.fromarray(a.clip(0, 255).astype('uint8'))
+    for n, c in {'cream': '#F1E8D0', 'yellow': '#EDB944', 'orange': '#DE7C4C', 'green': '#8DB255'}.items(): save(paint(key, c), f'ui/key-{n}.webp', (240, round(240 * key.height / key.width)))
+    def longer(im, times=1.75):                           # the long buttons: only the plain middle of the board is stretched
+        w, h = im.size; W = round(w * times); e = round(w * .2); a = np.asarray(im).astype(float); a[..., :3] *= a[..., 3:] / 255
+        x = np.arange(W); t = np.clip((x - e) / (W - 2 * e), 0, 1); mid = e + t * (w - 1 - 2 * e); at = np.where(x < e, x, np.where(x >= W - e, x - W + w, mid)).clip(0, w - 1)
+        lo = np.floor(at).astype(int); f = (at - lo)[None, :, None]; b = a[:, lo] * (1 - f) + a[:, (lo + 1).clip(0, w - 1)] * f
+        b[..., :3] /= np.maximum(b[..., 3:] / 255, .004); return Image.fromarray(b.clip(0, 255).astype('uint8'))
+    base = Image.open(IMG / 'ui/board-moon.webp').convert('RGBA')
+    white = tight(load('boards').crop((0, 0, load('boards').width, load('boards').height // 2))).resize(base.size, Image.LANCZOS)
+    save(paint(white, '#F1E8D0'), 'ui/board-cream.webp'); save(longer(paint(white, '#F1E8D0')), 'ui/board-cream-long.webp', (1200, 191))
+    for n in ('pond', 'reeds', 'lotus', 'dusk', 'moon'): save(longer(Image.open(IMG / f'ui/board-{n}.webp').convert('RGBA')), f'ui/board-{n}-long.webp', (1200, 191))
+    wood = load('things/wood').convert('RGB'); g = np.asarray(wood.convert('L')).astype(float); print('wood', g.mean())
+    save(Image.fromarray((g / g.mean() * 128).clip(0, 255).astype('uint8')), 'ui/wood.webp', (900, 900), 80)   # grey: style.css stains it in the player's colour
+
+def world():
+    for n in ('pond', 'reeds', 'trunk', 'canopy', 'clouds', 'moon', 'pond-autumn', 'pond-blossom', 'pond-winter'):
+        save(load('world/' + n).convert('RGB'), f'world/{n}.webp', (1080, 1920), 82); save(load(f'world/{n}-wide').convert('RGB'), f'world/{n}-wide.webp', (2800, 1200), 80)
+    tree = load('world/tree').convert('RGB').resize((1536, 6144), Image.LANCZOS)
+    deep = 460; full = Image.new('RGB', (1536, 6144 + deep)); full.paste(tree, (0, 0))   # deeper water under it: the last rows mirrored, blurred and darkened
+    low = blur(tree.crop((0, 6144 - deep, 1536, 6144)).transpose(Image.FLIP_TOP_BOTTOM), 110); a = np.asarray(low).astype(float)
+    t = np.linspace(0, 1, deep)[:, None, None]; dark = np.array([12, 44, 54]); a = a * (1 - t) ** 1.6 + dark * (1 - (1 - t) ** 1.6)
+    full.paste(Image.fromarray(a.astype('uint8')), (0, 6144))
+    ramp = Image.fromarray((np.clip(np.linspace(0, 2, 240), 0, 1)[:, None] * 255).repeat(1536, 1).astype('uint8')); zone = (0, 6144 - 240, 1536, 6144)
+    full.paste(Image.blend(tree.crop(zone), blur(full, 26).crop(zone), .0), zone[:2]); full.paste(blur(full.crop((0, 5800, 1536, 6604)), 26).crop((0, 104, 1536, 344)), zone[:2], ramp)
+    cut = 3840; save(full.crop((0, 0, 1536, cut)), 'world/tree-top.webp', q=84); save(full.crop((0, cut, 1536, full.height)), 'world/tree-pond.webp', q=84)
+
+def cards():                                              # the picture shown when the link is shared, and the app's icon
+    from PIL import ImageFont
+    bg = load('pond-wide').convert('RGB').resize((1200, 675), Image.LANCZOS).crop((0, 5, 1200, 675)).convert('RGBA')
+    frog = Image.open(IMG / 'puppet/still.webp').convert('RGBA').resize((520, 520), Image.LANCZOS); x, y = round(.325 * 1200 - .483 * 520), round(.64 * 675 - 5 - .86 * 520)
+    shade = Image.new('L', bg.size, 0); ImageDraw.Draw(shade).ellipse((x + 45, y + 400, x + 470, y + 485), fill=130); bg.paste((18, 38, 14, 255), (0, 0), blur(shade, 12)); bg.alpha_composite(frog, (x, y))
+    logo = Image.open(IMG / 'ui/logo-wood.webp').convert('RGBA').resize((520, 343), Image.LANCZOS); bg.alpha_composite(logo, (640, 150))
+    bg.convert('RGB').save(IMG / 'ui/share.jpg', quality=88)
+    icon = load('pond-wide').convert('RGB').crop((1500, 760, 2300, 1530)).resize((180, 180), Image.LANCZOS); icon = blur(icon, 2).convert('RGBA')
+    f = Image.open(IMG / 'puppet/face.webp').convert('RGBA').resize((168, 168), Image.LANCZOS); icon.alpha_composite(f, (6, 12)); icon.convert('RGB').save(IMG / 'ui/icon-180.png')
+
+for step in (sys.argv[1:] or ['frog', 'parts', 'scene', 'poses', 'things', 'world', 'cards']): globals()[step]()

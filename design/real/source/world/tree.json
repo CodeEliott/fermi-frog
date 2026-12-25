@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T15:32:08.690974Z",
+    "display_name": "Nano Banana 3",
+    "id": "356424ed-cec9-4062-b516-df9ca26f8623",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_153208_356424ed-cec9-4062-b516-df9ca26f8623_min.419dc4d2db7ae8e5d02a0d7b6b620e8b9e1ad75aea5c8d93491bd188a75e73bd.webp",
+    "params": {
+      "aspect_ratio": "1:4",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 8192,
+      "medias": [
+        {
+          "data": {
+            "id": "2fe6add3-2e0d-48da-8a8f-051b340c9b8b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/2fe6add3-2e0d-48da-8a8f-051b340c9b8b.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "6a0961a1-f8c5-47d1-9f23-5030930d7d26",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/6a0961a1-f8c5-47d1-9f23-5030930d7d26.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "The first attached picture is an out-of-focus photograph of a scene. Produce the same scene perfectly SHARP, as a frame of a modern 3D animated feature film. Keep the composition exactly: every big shape, edge and colour at the same place and the same size. A very tall view of one giant old tree with an S-curved trunk. From the bottom to the top: calm deep teal pond with one big round lily pad with a raised rim at the left, pink water lilies and reeds with cattails; thick roots; a fern; a mossy ledge reaching the right edge, flat and empty; a few reeds behind it; a small sprig; one big striped shelf mushroom at the left, flat and empty on top; leafy branches; a round nest of twigs with three pale eggs at the right; more leafy branches; one thick pink cloud at the left, soft and rounded on top; bare thin branches, the longest one reaching to the right in front of the lower edge of the huge detailed full moon; a starry navy sky. The sky changes gradually from misty morning to blue, golden, pink evening, purple, then night. One continuous picture. The foliage is made of thousands of separate thin real leaves with smooth natural curved edges, different sizes and fine veins, some lit from behind, layered with depth and soft shadows. The bark is rough and deeply grooved with soft moss. The clouds are soft and volumetric. The second picture shows the quality of light, materials and colours to match. No square shapes, no stair-step edges, no outlines, no sparkles, no animals, no people, no text, no frame, nothing blurry in the foreground. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "4k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_153208_356424ed-cec9-4062-b516-df9ca26f8623.8ae0761538cc93c707f854d3b2619b78ea8a574f0a63059ac729e1be2b94e0d2.png",
+    "status": "completed"
+  }
+]

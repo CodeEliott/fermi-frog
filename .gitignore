@@ -12,3 +12,7 @@ node_modules/
 design/anim/preview.gif
 # A tree painting that was not chosen: 14 MB, kept on this computer only
 design/home-v2/tree-alternative.png
+# The full-size paintings of the realistic screens: about 210 MB, kept on this computer only (git has them as .webp)
+design/real/source/world/*.png
+design/real/source/frogs/*.png
+design/real/source/things/*.png

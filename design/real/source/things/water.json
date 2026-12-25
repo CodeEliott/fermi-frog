@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-12-25T13:56:09.97252Z",
+    "display_name": "Nano Banana 3",
+    "id": "84800ed4-ff39-42c5-941e-cf10f7c44fd2",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135609_84800ed4-ff39-42c5-941e-cf10f7c44fd2_min.ea9407c9454845bd8349a9744276e1215c63aa2f85e34ea8a0d27bc869b37de2.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [],
+      "output_format": "png",
+      "prompt": "A flat top-down texture of calm pond water, camera pointing exactly straight down like a drone photo, no perspective and no horizon: the ripples have the same size at the top, the middle and the bottom of the picture. Deep teal green water, even and quiet, slightly lighter in the middle, darker towards all four edges, very small soft ripples and faint soft light patterns, low contrast. Modern 3D animated feature film look, natural colours. No rocks, no plants, no lily pads, no fish, no shore, no sky, no text, no frame.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135609_84800ed4-ff39-42c5-941e-cf10f7c44fd2.1e70a8bb591299683419c433a51866e76ab6cb63981afd6d656085c6a677efd6.png",
+    "status": "completed"
+  }
+]

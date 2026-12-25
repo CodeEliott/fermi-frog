@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-12-25T13:05:55.41773Z",
+    "display_name": "Nano Banana 3",
+    "id": "eeea744b-d2d2-4908-8965-ce66ad321727",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130555_eeea744b-d2d2-4908-8965-ce66ad321727_min.b179c758b9d059aca5365998b004cd07f9d79fe9df5ec6deded8f3f2877126ec.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "c3ad9afb-046a-4795-ae1a-d4a64c4788fe",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/c3ad9afb-046a-4795-ae1a-d4a64c4788fe.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "ba8f5bc8-846d-4f76-bdb1-080eb3a906b3",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/ba8f5bc8-846d-4f76-bdb1-080eb3a906b3.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Redraw the four objects of the first attached picture in the realistic 3D animated feature film look, light and materials of the second picture. Same order, same places, same shapes and proportions: 2 columns, 2 rows, each centred in its own quarter with wide empty margins, nothing touching, fully transparent background.\nTop left: one flat round green lily pad seen from the side and slightly above, a wide flat ellipse with a small notch on the right, a thin rim, fine veins, two water drops, nothing on it. Top right: one thick soft white cloud, flat enough on top to sit on, volumetric, softly lit. Bottom left: a tall clump of green reeds with two brown cattails at the left, one broad long blade bending over to the right at one third of the height, sturdy enough to sit on; the stems are cut straight at the bottom. Bottom right: one long thick horizontal mossy tree branch, cut straight at the left end, plain even bark along the middle, ending at the right in thin twigs with small green leaves.\nWarm sunlight from the upper right. NOT pixel art, no outline, no water, no ground, no shadow on the ground, no glow, no animals, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130555_eeea744b-d2d2-4908-8965-ce66ad321727.433c2378127470640203cdd53fd46921286957e327ae44640e831fd66af62024.png",
+    "status": "completed"
+  }
+]

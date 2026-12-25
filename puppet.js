@@ -55,7 +55,8 @@
   const pic = (name) => 'img/puppet/' + name + '.webp';
 
   // Builds the frog inside `spot`, a square box with the still frog in it (the home screen places it: app.js).
-  // `sound(name)` plays a sound; `hello` makes it hop in; `splash()` is called when it lands on its pad, or pushes off it. Returns { leap(then) } for the Play button.
+  // `sound(name)` plays a sound; `hello` makes it hop in; `splash()` is called when it lands on its pad, or pushes off it.
+  // `guest`: it plays a part in a round: no fly of its own, no nap. Returns { leap(then) } for the Play button, { act(name) } for a round.
   function mount(spot, options) {
     const doc = spot.ownerDocument;
     const make = (tag, cls, attrs) => {
@@ -87,6 +88,7 @@
     const pad = make('div', 'p-pad'), tummy = make('div', 'p-tummy'); // the two places to tap: the lily pad and the frog
     const el = make('div', 'puppet');
     el.setAttribute('aria-hidden', 'true');
+    if (options.guest) el.classList.add('guest');
     el.append(pad, act, tummy, fly);
     spot.appendChild(el);
     // The still frog stays until the body has arrived, then the living one takes its place (and hops hello)
@@ -135,6 +137,7 @@
 
     // the nap: sixteen quiet seconds, and none of the frog's own movements running
     function waitForNap() {
+      if (options.guest) return;
       clearTimeout(napTimer);
       napTimer = setTimeout(function check() {
         if (!alive()) return;
@@ -164,7 +167,7 @@
     }
 
     // a hop: the pad dips when the frog lands (58% of the way: p-hop in style.css), and the water rings around it
-    function hop(sound) { if (perform('hop', 1430, sound)) setTimeout(options.splash, 830); }
+    function hop(sound) { if (perform('hop', 1430, sound) && options.splash) setTimeout(options.splash, 830); }
 
     // Somebody is here: look at them. The listeners sit on the window, and go when the frog's screen is gone.
     const gone = new AbortController();
@@ -185,6 +188,12 @@
     waitForNap();
 
     return {
+      // In a round: catch the fly that has just come near, or jump. It drops whatever it was doing.
+      act(name) {
+        el.classList.remove('poke', 'catching', 'hop');
+        busy = '';
+        if (name === 'catch') perform('catching', 2170); else hop();
+      },
       // Play: it crouches and leaps out of the picture; `then` opens the round while it is in the air
       leap(then) {
         clearTimeout(blinkTimer);

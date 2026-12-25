@@ -44,7 +44,7 @@ The second version is this one: no typing, very little text, one mascot, and a w
 - **Sign-in with Google, asking for almost nothing.** The game learns an account number: no email, no name. Rounds and profile then follow the player from one device to another, and a button deletes it all.
 - **Three languages**: English, French and Spanish, the questions included. Each language writes numbers its own way: 2.5 billion, 2,5 milliards, 2500 millones.
 - **A pond to float about in.** Once the day's round is played, the start screen becomes a pond seen from above. Hold the mouse button or a finger and the frog's lily pad drifts over, slowly; on a phone you can tilt to steer.
-- **A frog that moves.** Ten short animations, made from the still poses with a video model and cut into sprite sheets by a script. Players who ask their device for less motion keep the stills.
+- **A frog that moves.** It is cut into layers, like a paper puppet, and the code moves them: it breathes, blinks, follows the fly with its eyes, hops and shoots its tongue. Players who ask their device for less motion get still pictures.
 - **A leaderboard that cannot be flattered.** The page sends the five ranges, never a score. The server works the score out itself.
 - **Tests first.** The rules, the translations, the profile and the server are checked by `node --test`.
 
@@ -189,9 +189,9 @@ Without the key, the door to the plan is not shown at all.
 
 ## The pictures
 
-All the art is pixel art generated with Gemini from my prompts, then cut and prepared by two small scripts.
-The originals, the scripts and the way to ask for more are in [`design/`](design/PROMPTS.md).
-The plan for animations is in [`design/ANIMATIONS.md`](design/ANIMATIONS.md).
+All the art looks like a 3D animated film. It was generated with Nano Banana 3 from my prompts, then cut and prepared by one script.
+The originals, the script and the prompts are in [`design/real/`](design/real/README.md).
+The first version was pixel art: how it was made is in [`design/PROMPTS.md`](design/PROMPTS.md) and [`design/ANIMATIONS.md`](design/ANIMATIONS.md).
 The code was written with Claude Code.
 
 ## Not done yet

@@ -111,8 +111,8 @@
   const FLOATING = [
     { x: 0.14, v: 0.09, radius: 0.11, turn: 0.4, art: 'leaf-1' }, { x: 0.40, v: 0.05, radius: 0.055, turn: 0, art: 'flower-1' },
     { x: 0.85, v: 0.13, radius: 0.10, turn: 2.2, art: 'leaf-2' }, { x: 0.11, v: 0.37, radius: 0.08, turn: 4.0, art: 'leaf-3' },
-    { x: 0.89, v: 0.60, radius: 0.07, turn: 1.1, art: 'leaf-4' }, { x: 0.85, v: 0.80, radius: 0.10, turn: 5.2, art: 'leaf-5' },
-    { x: 0.70, v: 0.72, radius: 0.05, turn: 0, art: 'flower-2' }, { x: 0.57, v: 0.94, radius: 0.08, turn: 3.0, art: 'leaf-6' },
+    { x: 0.89, v: 0.60, radius: 0.07, turn: 1.1, art: 'leaf-1' }, { x: 0.85, v: 0.80, radius: 0.10, turn: 5.2, art: 'leaf-2' },
+    { x: 0.70, v: 0.72, radius: 0.05, turn: 0, art: 'flower-2' }, { x: 0.57, v: 0.94, radius: 0.08, turn: 3.0, art: 'leaf-3' },
     { x: 0.21, v: 0.90, radius: 0.09, turn: 0.9, art: 'leaf-2' }, { x: 0.30, v: 0.20, radius: 0.045, turn: 0, art: 'flower-3' },
   ];
   const RAFT = 0.17; // the frog's pad is this wide, from its middle to its edge, in pond widths

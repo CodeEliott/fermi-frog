@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:56:18.070456Z",
+    "display_name": "Nano Banana 3",
+    "id": "abbc37ca-8752-4498-be63-b2053476a674",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135618_abbc37ca-8752-4498-be63-b2053476a674_min.8372f2f347b9404c6894615688919cdb95a29dfb113ad96598df8a29564b85d2.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 2720,
+      "medias": [
+        {
+          "data": {
+            "id": "754f0fba-317e-4ce8-b664-ba38c97c63c0",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/754f0fba-317e-4ce8-b664-ba38c97c63c0.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Change ONLY the season of the attached picture. Keep the composition, the camera, every trunk, root, reed, lily pad, the shoreline and the open water at exactly the same place and size. It is spring: the leaves of the trees are pale pink cherry blossom, fresh light green grass, a few pink petals float on the water, clear soft morning light, the water a light teal. Same modern 3D animated feature film look, same believable materials, soft natural light, restrained colours. NOT pixel art, no outlines, no sparkles, no animals, no people, no text, no frame. Edge to edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 1530
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_135618_abbc37ca-8752-4498-be63-b2053476a674.49193a101bc67cdf129b6fac1f72ede6dd8b512f312c1bc62b81c166578ccc09.png",
+    "status": "completed"
+  }
+]

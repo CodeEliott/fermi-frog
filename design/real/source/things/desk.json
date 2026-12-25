@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:15.325131Z",
+    "display_name": "Nano Banana 3",
+    "id": "283a27e7-0322-4960-a67e-755878423212",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130915_283a27e7-0322-4960-a67e-755878423212_min.117d39cc67d637a50c880187154b12afa149fd49aab9e7f99912fe946df53b02.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1664,
+      "medias": [
+        {
+          "data": {
+            "id": "6dd17052-5a02-46b6-8e0d-c9044d6a701f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/6dd17052-5a02-46b6-8e0d-c9044d6a701f.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Game interface parts seen straight from the front, on a fully transparent background, in the same modern 3D animated feature film look, light and materials as the attached picture. Wide empty gaps, nothing touching. No outline, no cartoon lines, no text, no letters, no glow, no shadow on the ground. Arranged far apart in two rows. Top row, left to right: (1) a pocket calculator in a carved warm brown wooden case with a pale green blank screen and a grid of small cream and honey wooden keys, nothing written on the keys or the screen; (2) one BLANK sheet of thick natural cream paper with slightly uneven soft edges, wide, about 2 times wider than tall, plain and even in the middle, held at the top centre by nothing. Bottom row, left to right: (3) one BLANK small square wooden key with softly rounded corners, front face painted with old matt white paint with faint wood grain, bare brown wood bevel and a thick bare wood side visible along the bottom; (4) one BLANK dark walnut wood plaque, about 3 times wider than tall, rounded ends, smooth dark face with faint grain, thin lighter bevelled edge.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2496
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130915_283a27e7-0322-4960-a67e-755878423212.f561c76d131b2829d862064a1207debacbfa9507f7161bffb0a5117dcd72b048.png",
+    "status": "completed"
+  }
+]

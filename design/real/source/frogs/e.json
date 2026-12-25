@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:09:06.296725Z",
+    "display_name": "Nano Banana 3",
+    "id": "67b19b34-b2dc-4e1c-8fd4-4dcbc61ab6f4",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130906_67b19b34-b2dc-4e1c-8fd4-4dcbc61ab6f4_min.36480a034376e363ea862e76cb4bd751dc8f35845e150a1856b9086ed79bcf62.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "9bd5913e-0ab5-4cea-b577-a5fa53c5d7e9",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/9bd5913e-0ab5-4cea-b577-a5fa53c5d7e9.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "A character sheet of ONE frog in four poses, on a fully transparent background: 2 columns, 2 rows, four separate figures, each centred in its own quarter with a wide empty margin all around, nothing crossing from one quarter to another.\nEvery figure is exactly the frog of the attached picture, as the same 3D model rendered again: same chubby body, big head, moss green moist skin with very fine bumps and natural soft highlights, pale cream-yellow belly, webbed feet with round toes. It wears exactly ONE pair of glasses: the same large thin round brown wire glasses, each lens around one eye. Same big white eyes with warm brown iris, black pupil and one small natural glint. Same modern 3D animated feature film render, warm soft sunlight from the upper right, cool teal bounce light from the lower left, real materials.\nTop left: explorer: standing, beige pith helmet, khaki vest with pockets, rolled paper map in one hand, brass compass in the other. Top right: standing calmly facing the viewer, relaxed, arms along its body, gentle closed smile. Bottom left: seen from straight above, lying on its back in the exact middle of one large round green lily pad with a notch on the right side, hands behind its head, legs stretched down and crossed, eyes closed by green eyelids, relaxed smile; the pad is a perfect circle seen from straight above. Bottom right: exactly the same view from straight above, the same round lily pad at the same size, the same frog lying on its back, but startled: eyes wide open, mouth open in surprise, arms and legs spread out.\nNo outline around the figures, no white border, no drawing style, no cartoon lines, no confetti, no stars, no drops, no symbols, no motion lines, no glow, no ground, no shadow on the ground, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130906_67b19b34-b2dc-4e1c-8fd4-4dcbc61ab6f4.d056b2ec7a3864476854668e1ab04004a1649f4793bf0cda9373a2aa62298880.png",
+    "status": "completed"
+  }
+]

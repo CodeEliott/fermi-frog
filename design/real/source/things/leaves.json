@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T13:08:59.947464Z",
+    "display_name": "Nano Banana 3",
+    "id": "929a5b8b-391a-47f5-8ea9-f289066fee38",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130859_929a5b8b-391a-47f5-8ea9-f289066fee38_min.c355ef478f413768ccec2624923f364c93a2a369e33f66e1a9f5937683fe4c8a.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1664,
+      "medias": [
+        {
+          "data": {
+            "id": "8780eb87-5c05-4973-9717-310809bde90d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/8780eb87-5c05-4973-9717-310809bde90d.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Six separate pond plants seen from STRAIGHT ABOVE, as if a camera looks down at still water, on a fully transparent background, in the same modern 3D animated feature film look, light and materials as the attached picture. Wide empty gaps, nothing touching. No outline, no cartoon lines, no text, no letters, no glow, no shadow on the ground. 3 columns, 2 rows, all the same size, each centred in its cell. Top row: three round lily pads, perfectly circular, each with one narrow notch: (1) fresh bright green, (2) deep green with a slightly reddish rim, (3) mossy olive green with a few water drops. Bottom row: three open water lily flowers seen from straight above, round and symmetrical: (4) pink, (5) deeper rose pink, (6) white, each with a golden centre.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2496
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_130859_929a5b8b-391a-47f5-8ea9-f289066fee38.f20c43481a29dc9edf3d4163c8c915682123f7ded35bf9fd218ee8ccc0ff53d9.png",
+    "status": "completed"
+  }
+]

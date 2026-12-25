@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:04:12.185048Z",
+    "display_name": "Nano Banana 3",
+    "id": "e83e0380-753b-4c00-bcef-86d6228cdc4d",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120412_e83e0380-753b-4c00-bcef-86d6228cdc4d_min.65933625663e252e658edcf0fc136b51505815034cb2a1ddb828e60a7e576bd7.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "182df555-34b5-4a38-a056-d09866f80ab3",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/182df555-34b5-4a38-a056-d09866f80ab3.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Edit the attached 3D frog. Keep EVERYTHING else exactly identical, pixel for pixel: same size, same position, same pose, same light, same colours, same wire glasses, same pencil and notepad, transparent background. Change only this: the frog is calmly asleep. Both blank white eyeballs are completely covered by closed eyelids of the same moist green skin as the head, rounded over the eyeball, meeting in one soft dark curved crease low on each eye. No white left in the eyes. The glasses stay in front, unchanged. Mouth unchanged.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120412_e83e0380-753b-4c00-bcef-86d6228cdc4d.99099a9f22948b9d0b3a78bedde2aa8a548b10a820f24dbdc73a4af81139157e.png",
+    "status": "completed"
+  }
+]

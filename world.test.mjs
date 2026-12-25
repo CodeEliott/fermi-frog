@@ -97,14 +97,18 @@ test('the camera follows the trunk but never shows past the picture', () => {
 test('the pond of the home screen keeps the frog above the buttons and under the title', () => {
   for (const [w, h, wide, head, dock] of [[390, 844, false, 260, 250], [375, 667, false, 240, 250], [320, 568, false, 210, 235], [390, 844, false, 260, 310], [1280, 900, true, 300, 260], [900, 544, true, 220, 250]]) {
     const p = World.pondLayout({ width: w, height: h, wide, head, dock });
-    assert.ok(p.tree >= w, 'the picture covers the window');
+    assert.ok(p.w >= w && p.h >= h, 'the picture covers the window');
     assert.ok(p.feet - p.frog > 0 && p.frog >= 90);
+    const home = World.HOME[wide ? 'wide' : 'tall'];
     if (!wide) {
-      assert.ok(p.feet < h - dock, 'the feet are above the buttons');
+      assert.ok(p.feet + home.rim * p.h <= h - dock + 1, 'the whole pad is above the buttons');
       assert.ok(p.feet - p.frog >= head - 1 || p.frog === 90, 'the head is under the title');
     }
-    assert.ok(Math.abs(p.left + TREE.places[0].x * p.tree - p.x) < 1, 'the painted pad is under the frog');
-    assert.ok(p.left <= 0 && p.left + p.tree >= w);
-    assert.ok(p.top + TREE.cut * p.tree <= 0, 'the pond picture reaches the top of the window');
+    assert.ok(Math.abs(p.left + home.pad.x * p.w - p.x) < 1, 'the painted pad is under the frog');
+    assert.ok(p.left <= 0.5 && p.left + p.w >= w - 0.5 && p.top <= 0.5 && p.top + p.h >= h - 0.5, 'no edge of the picture shows');
   }
+});
+
+test('the home screen has its pond and the map of its water, wide and tall', () => {
+  for (const name of ['home-wide', 'home-wide-map', 'home-tall', 'home-tall-map']) assert.ok(existsSync('img/world/' + name + '.webp'), name);
 });

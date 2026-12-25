@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:04:08.280921Z",
+    "display_name": "Nano Banana 3",
+    "id": "c353ffdd-cee7-451f-bd36-83f1f21c92ca",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120408_c353ffdd-cee7-451f-bd36-83f1f21c92ca_min.89038e825f2cd98e2f61dea17b460f845b39bb6801fa8fbed28b16deccad95bf.webp",
+    "params": {
+      "aspect_ratio": "9:16",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 5440,
+      "medias": [
+        {
+          "data": {
+            "id": "26b99371-8285-4533-986b-de7f9b83f11b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/26b99371-8285-4533-986b-de7f9b83f11b.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Repaint the attached background as a tall vertical phone background of the very same place, same materials, same morning light, same colours, same camera height. Edge to edge, one single continuous picture.\nFrom top to bottom: the top third is the soft, bright, out of focus sunlit forest, with the mossy giant tree trunk rising at the left edge and quiet open misty light in the middle and right, little detail, because a title goes there. Around 38 to 45% down, the mossy roots and the grassy bank meet the water. The one very large round lily pad with the raised rim lies EMPTY in the middle, centred exactly left to right, its centre 58% down from the top, about 75% as wide as the picture. Below it, the lower third is calm dark teal water with gentle ripples, with a pink water lily and small lily pads only near the left and right edges.\nCattail reeds rise at the far left and far right edges, thin, leaving the middle open.\nNo animals, no frog, no text, no buttons, no border, no glow effects, no sparkles, no lens flare.",
+      "reference_elements": [],
+      "resolution": "4k",
+      "thinking_level": "medium",
+      "width": 3060
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120408_c353ffdd-cee7-451f-bd36-83f1f21c92ca.7fecfc7ff9056eeeca7dae44f6d82b11cda708284a2ca51dcc73605bf2528d4c.png",
+    "status": "completed"
+  }
+]

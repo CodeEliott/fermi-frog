@@ -1,6 +1,6 @@
 /* Fermi Frog: the living frog on the start screen.
-   The detailed frog, cut into layers like a paper puppet (design/rive/frog2/cut.py): the body has two holes where its
-   eyes are, and the whites and the pupils lie behind them, so the pupils can never spill out and the glasses stay in front.
+   The realistic frog, cut into layers like a paper puppet (design/real/cut.py): the body has two holes where its
+   eyes are, and the eyeballs and the pupils lie behind them, so the pupils can never spill out and the glasses stay in front.
    Lids, an open mouth and a tongue go over it. design/rive/frog2 is the storyboard it follows, made in Rive.
 
    It breathes and blinks. Its eyes follow the mouse anywhere, or a finger while it touches the screen. Tap the frog: "?".
@@ -11,16 +11,15 @@
 (function (root) {
   'use strict';
 
-  // The picture is a square of 188 cells (its big pixels). Distances below are in cells, places in shares of the picture.
-  const EYES = { x: 0.552, y: 0.246 }; // the middle of the two eyes
+  // The picture is a square, measured in 188 cells. Distances below are in cells, places in shares of the picture.
+  const EYES = { x: 0.534, y: 0.281 }; // the middle of the two eyes
   const REACH = 0.6; // how far a pointer must be, in picture widths, to turn the eyes three quarters of the way
   const REST = { x: 0.34, y: 0.62 }; // where it looks when nobody is there: down at its notepad
   const GLIDE_MS = 90; // how quickly the eyes catch up with the pointer (the larger, the slower)
   const NAP_MS = 16000;
   const TRAVEL = { left: { x: 6, y: 5.8 }, right: { x: 4.4, y: 4.6 } }; // how far each pupil goes; the right eye is narrower
-  const PUPIL = { left: { w: 13, h: 14 }, right: { w: 9, h: 12 } }; // the pupils' own sizes
-  const LAYERS = ['body', 'mouth', 'pupil-left', 'pupil-right', 'lids-half', 'lids-shut', 'lids-joy',
-    'tongue', 'tongue-tip', 'question', 'zs'];
+  const PUPIL = { left: { w: 12.1, h: 12.7 }, right: { w: 9.7, h: 12.3 } }; // the pupils' own sizes
+  const LAYERS = ['whites', 'pupil-left', 'pupil-right', 'body', 'mouth', 'lids-half', 'lids-shut', 'lids-joy']; // from back to front
 
   // Where to look for a pointer at `point` (page pixels), the frog being drawn in `box`: -1 to 1 on each side.
   // It turns quickly near the frog, then less and less, so it never hits a hard stop.
@@ -56,7 +55,7 @@
   const pic = (name) => 'img/puppet/' + name + '.webp';
 
   // Builds the frog inside `spot`, a square box with the still frog in it (the home screen places it: app.js).
-  // `sound(name)` plays a sound; `hello` makes it hop in. Returns { leap(then) } for the Play button.
+  // `sound(name)` plays a sound; `hello` makes it hop in; `splash()` is called when it lands on its pad, or pushes off it. Returns { leap(then) } for the Play button.
   function mount(spot, options) {
     const doc = spot.ownerDocument;
     const make = (tag, cls, attrs) => {
@@ -68,16 +67,15 @@
     };
     const layer = {};
     const breath = make('div', 'p-breath');
-    breath.append(make('i', 'p-white p-white-left'), make('i', 'p-white p-white-right'));
-    ['pupil-left', 'pupil-right', 'body', 'mouth', 'lids-half', 'lids-shut', 'lids-joy'].forEach((name) => {
+    LAYERS.forEach((name) => {
       const kind = name.startsWith('pupil') ? 'p-pupil' : 'p-layer';
       layer[name] = breath.appendChild(make('img', kind + ' p-' + name, { src: pic(name) }));
     });
     const tongue = breath.appendChild(make('div', 'p-tongue'));
-    tongue.append(make('img', 'p-strip', { src: pic('tongue') }), make('img', 'p-tip', { src: pic('tongue-tip') }));
-    breath.append(make('img', 'p-question', { src: pic('question') }), make('img', 'p-zs', { src: pic('zs') }));
-    const sparkles = breath.appendChild(make('div', 'p-sparkles'));
-    for (let i = 0; i < 4; i++) sparkles.appendChild(make('i'));
+    tongue.append(make('i', 'p-strip'), make('i', 'p-tip'));
+    const zs = make('div', 'p-zs');
+    zs.append(make('i', '', { textContent: 'z' }), make('i', '', { textContent: 'z' }), make('i', '', { textContent: 'z' }));
+    breath.append(make('div', 'p-question', { textContent: '?' }), zs);
     const lean = make('div', 'p-lean');
     lean.appendChild(breath);
     const act = make('div', 'p-act');
@@ -89,13 +87,13 @@
     const pad = make('div', 'p-pad'), tummy = make('div', 'p-tummy'); // the two places to tap: the lily pad and the frog
     const el = make('div', 'puppet');
     el.setAttribute('aria-hidden', 'true');
-    el.append(make('div', 'p-ring'), pad, act, tummy, fly);
+    el.append(pad, act, tummy, fly);
     spot.appendChild(el);
     // The still frog stays until the body has arrived, then the living one takes its place (and hops hello)
     const appear = () => {
       if (!alive() || spot.classList.contains('alive')) return;
       spot.classList.add('alive');
-      if (options.hello) perform('hop', 1430);
+      if (options.hello) hop();
     };
     if (layer.body.complete) setTimeout(appear, 0); else layer.body.addEventListener('load', appear);
 
@@ -165,6 +163,9 @@
       return true;
     }
 
+    // a hop: the pad dips when the frog lands (58% of the way: p-hop in style.css), and the water rings around it
+    function hop(sound) { if (perform('hop', 1430, sound)) setTimeout(options.splash, 830); }
+
     // Somebody is here: look at them. The listeners sit on the window, and go when the frog's screen is gone.
     const gone = new AbortController();
     const listen = (on, type, act) => on.addEventListener(type, (e) => { if (alive()) act(e); else gone.abort(); }, { passive: true, signal: gone.signal });
@@ -177,7 +178,7 @@
 
     tummy.addEventListener('click', () => perform('poke', 1330, 'next'));
     fly.addEventListener('click', () => { if (perform('catching', 2170)) setTimeout(() => options.sound('catch'), 230); });
-    pad.addEventListener('click', () => perform('hop', 1430, 'hop'));
+    pad.addEventListener('click', () => hop('hop'));
 
     draw();
     blinkTimer = setTimeout(blink, 1500);
@@ -193,6 +194,7 @@
         busy = 'leap';
         el.classList.add('leap');
         options.sound('hop');
+        setTimeout(options.splash, 220);
         setTimeout(then, 480);
       },
     };

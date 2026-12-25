@@ -6,8 +6,9 @@
    slowly: a higher score shows a higher part of it. When the frog climbs into the next zone,
    the next scene comes down from above.
 
-   The home screen, the result and the leaderboard show the painted tree instead: one tall picture, from the pond to the
-   moon (design/home-v2), so the trunk is one trunk all the way up.
+   The result and the leaderboard show the painted tree instead: one tall picture, from the pond to the
+   moon (design/home-v2), so the trunk is one trunk all the way up. The home screen has its own realistic pond
+   (design/real), whose water moves (water.js).
 
    (Earlier worlds are kept: one drawn in code in design/archive, one made of two pictures in design/world/v1-*.) */
 (function (root) {
@@ -143,12 +144,12 @@
     };
   }
 
-  /* ---------- the painted tree: home, result and leaderboard ---------- */
+  /* ---------- the painted tree: result and leaderboard ---------- */
 
   // Every place is in tree widths (1 = the picture's width), from the picture's top left corner. Measured on the painting.
   const TREE = {
     height: 6604 / 1536,
-    cut: 2.5, // the picture is in two files that meet here: the home screen loads the lower one only (design/rive/frog2/game.py)
+    cut: 2.5, // the picture is in two files that meet here (design/rive/frog2/game.py)
     // where a frog stands in each zone: the lily pad, the mossy ledge, the mushroom, the nest, the cloud, the branch by the moon
     places: [{ x: 0.328, y: 3.81 }, { x: 0.81, y: 2.926 }, { x: 0.219, y: 2.312 }, { x: 0.787, y: 1.697 }, { x: 0.375, y: 0.973 }, { x: 0.726, y: 0.526 }],
     // where each zone begins, and its wooden sign (none for the pond: every frog starts there)
@@ -197,29 +198,42 @@
     return { tree, height };
   }
 
-  // The home screen: where the painting goes so that the frog, on the painted lily pad, sits above the buttons
-  // (`dock` pixels, on a phone) and under the title (`head` pixels). On a computer both are on the right, and the frog on the left.
-  // Returns the tree's width and its corner (left, top), the frog's feet (x, feet) and its height.
+  /* ---------- the home screen's pond: one realistic picture, wide or tall (design/real) ---------- */
+
+  // `ratio`: width divided by height. `pad`: the middle of the big lily pad, in shares of the picture. `across`: the pad's width, `rim`:
+  // from its middle down to the water in front of it, `lift`: how high it stands over the water, all in shares of the picture's height.
+  const HOME = {
+    wide: { ratio: 16 / 9, pad: { x: 0.325, y: 0.64 }, across: 0.644, rim: 0.112, lift: 0.045 },
+    tall: { ratio: 9 / 16, pad: { x: 0.5, y: 0.655 }, across: 0.438, rim: 0.075, lift: 0.025 },
+  };
+
+  // Where that picture goes so that the frog, on the painted lily pad, sits above the buttons (`dock` pixels, on a phone)
+  // and under the title (`head` pixels). On a computer both are on the right, and the frog on the left.
+  // Returns the picture's box (left, top, w, h), the frog's feet (x, feet) and its height.
   function pondLayout({ width, height, wide, head, dock }) {
-    const pad = TREE.places[0];
-    const tree = wide ? Math.max(width, height * 1.15) : width * 2;
-    const feet = height - (wide ? 0.248 * tree : Math.max(0.438 * tree, dock + 0.085 * tree));
-    const x = wide ? pad.x * tree : width / 2;
-    const frog = wide ? Math.min(340, height * 0.3) : clamp(feet - head, 90, 176);
-    return { tree, left: x - pad.x * tree, top: feet - pad.y * tree, x, feet, frog };
+    const { ratio, pad, across, rim } = HOME[wide ? 'wide' : 'tall'];
+    let h = Math.max(height, width / ratio), feet = pad.y * h - (h - height) * 0.7;
+    if (!wide) { // the pad goes up when the buttons need the room, and the picture grows to still reach the bottom
+      for (let i = 0; i < 8; i++) {
+        feet = Math.min(pad.y * h, height - dock - rim * h);
+        h = Math.max(h, (height - feet) / (1 - pad.y));
+      }
+    }
+    const w = h * ratio, x = wide ? clamp(width * 0.29, width - w + pad.x * w, pad.x * w) : width / 2;
+    const frog = clamp((wide ? 0.54 : 0.58) * across * h, 90, wide ? feet * 0.8 : Math.max(90, feet - head));
+    return { w, h, left: x - pad.x * w, top: feet - pad.y * h, x, feet, frog };
   }
 
-  // Paint the home screen's pond inside `el`. A supporter's season (setPond) has no painted tree: its own pond fills the window
+  // Paint the home screen's pond inside `el`. A supporter's season (setPond) has its own pond, which fills the window
   // instead, and the frog needs a lily pad. Returns true when the pad is already in the picture.
   function buildPond(el, at, wide) {
-    const painted = pondName === 'pond', name = painted ? 'tree-pond' : pondName + (wide ? '-wide' : '');
+    const painted = pondName === 'pond', name = painted ? 'home-' + (wide ? 'wide' : 'tall') : pondName + (wide ? '-wide' : '');
     if (el.dataset.name !== name) { el.dataset.name = name; el.replaceChildren(picture(name)); }
-    const cut = TREE.cut * at.tree;
     Object.assign(el.firstChild.style, painted
-      ? { width: at.tree + 'px', height: TREE.height * at.tree - cut + 'px', left: at.left + 'px', top: at.top + cut + 'px' }
+      ? { width: at.w + 'px', height: at.h + 'px', left: at.left + 'px', top: at.top + 'px' }
       : { width: '100%', height: '100%', left: '0', top: '0', objectFit: 'cover', objectPosition: '50% 100%' });
     return painted;
   }
 
-  root.FermiWorld = { createBackdrop, TREE, treeRows, treePath, treeCamera, buildTree, pondLayout, buildPond, perchFor, setPond, WIDE, trunkEdge, reedBox, branchBox };
+  root.FermiWorld = { createBackdrop, TREE, treeRows, treePath, treeCamera, buildTree, HOME, pondLayout, buildPond, perchFor, setPond, WIDE, trunkEdge, reedBox, branchBox };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

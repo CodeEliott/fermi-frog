@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:02:08.199092Z",
+    "display_name": "Nano Banana 3",
+    "id": "ae3df9ef-40f9-4a30-a18d-3aea82c9ce48",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120208_ae3df9ef-40f9-4a30-a18d-3aea82c9ce48_min.aa89db7d534b08e7f8dec46cf6db1ef12dbe16e8e71428f47c8dba65b012be3a.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 3060,
+      "medias": [
+        {
+          "data": {
+            "id": "14509639-9c4f-404f-9de4-46f2c693ed7a",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/14509639-9c4f-404f-9de4-46f2c693ed7a.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Repaint the attached game title screen as a clean empty background plate. Same place, same camera, same 3D animated feature film look, same morning light: the giant mossy tree with roots reaching into the pond, ferns, sunlit forest glade, cattail reeds at both sides, teal water, lily pads, pink water lilies.\nRemove completely: the frog, the fly, the title, all text, every button, every icon. Where the buttons were there is open calm water with a few small lily pads.\nThe one very large round lily pad with a raised rim stays at the left third, centred about 32% from the left edge and 66% down, EMPTY and clean, seen from slightly above, with nothing on it. No frog and no reflection of a frog anywhere.\nThe upper right is soft, bright, out of focus forest light with little detail. The lower right is quiet dark teal water.\nPhysically believable materials: wet bark, soft moss with real depth, translucent leaves lit from behind, clear water with gentle ripples and true reflections, a few water drops on the pads. Natural, restrained colours: moss green, warm brown, deep teal, soft gold light. Not oversaturated, no glow effects, no sparkles, no lens flare, no vignette. Edge to edge, no border, no rounded corners. No animals, no text.",
+      "reference_elements": [],
+      "resolution": "4k",
+      "thinking_level": "medium",
+      "width": 5440
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120208_ae3df9ef-40f9-4a30-a18d-3aea82c9ce48.996a3f30760953b654a5d7b7daefbadf9939042437da4b070338c213d11bb031.png",
+    "status": "completed"
+  }
+]

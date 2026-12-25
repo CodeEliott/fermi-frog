@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:04:09.374761Z",
+    "display_name": "Nano Banana 3",
+    "id": "eefeb3e2-4dcf-4594-accb-8cbb355501ff",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120409_eefeb3e2-4dcf-4594-accb-8cbb355501ff_min.29b43b112d4e20b12b22d5ca17d64764f6ffd7d92ee740675c84291f8d1ac5ba.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "6997c9e1-2ab7-4254-880d-9cbdf1f8982b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/6997c9e1-2ab7-4254-880d-9cbdf1f8982b.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Edit the attached 3D frog. Keep EVERYTHING else exactly identical, pixel for pixel: same size, same position, same pose, same light, same colours, same wire glasses, same pencil and notepad, transparent background. Change only this: the frog laughs with joy. The mouth is wide open in a big happy smile, dark warm red inside with a soft moist pink tongue, no teeth; the upper lip stays at the same place and the jaw drops a little. Both blank white eyeballs are completely covered by closed smiling eyelids of the same green skin, each with one soft dark crease curved upward like an arch. No white left in the eyes. The glasses stay in front, unchanged.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120409_eefeb3e2-4dcf-4594-accb-8cbb355501ff.d861dfa24010e9161afa6f513143e81473404ff1a9b45d3c1e95875e96327669.png",
+    "status": "completed"
+  }
+]

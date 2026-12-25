@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:02:10.596407Z",
+    "display_name": "Nano Banana 3",
+    "id": "976aab0b-ef66-4c10-ab86-76b88fc81ec9",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120210_976aab0b-ef66-4c10-ab86-76b88fc81ec9_min.41fb973dc4ffcc490971fb8319299c99f73831157111917fa008599fe037c475.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1664,
+      "medias": [
+        {
+          "data": {
+            "id": "0567ddbb-bc90-47d0-96f3-ece06631ece8",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/0567ddbb-bc90-47d0-96f3-ece06631ece8.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "A game logo, on a fully transparent background, in the same 3D animated feature film look and light as the attached picture. The two words, stacked on two lines, spelled exactly:\nFermi\nFrog\nChunky, rounded, friendly letters with the same shapes and the same arrangement as the title in the attached picture, but made of a real material: carved solid honey-coloured wood, polished and warm, rounded edges, fine wood grain, soft highlights from the upper right, darker thick sides that show their depth. A little soft green moss sits in a few of the corners and on top of two letters. A thin creamy carved rim follows the outside of the letters so that they read clearly on a light green background.\nAll ten letters complete and easy to read. No fly, no frog, no other text, no background, no glow, no shadow on the ground.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2496
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120210_976aab0b-ef66-4c10-ab86-76b88fc81ec9.5d322c99f22e221714ea073953ac0fce750e4f43dfb99fa8192febcf5e3f7767.png",
+    "status": "completed"
+  }
+]

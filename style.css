@@ -14,6 +14,7 @@
   --green-dark: #23703A;
   --red: #E5484D;
   --pixel: "Jersey 20", ui-monospace, "Courier New", monospace;
+  --round: "Baloo 2", ui-rounded, system-ui, sans-serif; /* the wooden signs of the start screen */
   --plain: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -108,46 +109,40 @@ h2:focus { outline: none; }
 /* The living frog of the start screen (puppet.js): layers of one picture, each moved on its own.
    The movements follow the storyboard made in Rive (design/rive/frog2). Distances are shares of the picture, a square.
    app.js places the box by the frog's feet, on the lily pad painted in the scene. */
-.living { --feet-x: 48.67%; --feet-y: 89.36%; position: absolute; aspect-ratio: 1; transform: translate(calc(-1 * var(--feet-x)), calc(-1 * var(--feet-y))); z-index: 2; }
+.living { --feet-x: 48.3%; --feet-y: 86%; position: absolute; aspect-ratio: 1; transform: translate(calc(-1 * var(--feet-x)), calc(-1 * var(--feet-y))); z-index: 2; }
 .living > img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
 .living.alive > img { visibility: hidden; } /* the still frog waits until the living one has loaded */
-.living::before { content: ""; position: absolute; left: 10.6%; top: 81.4%; width: 76%; height: 11%; border-radius: 50%; background: rgb(22 48 31 / 0.34); }
+.living::before { content: ""; position: absolute; left: 8%; top: 75%; width: 82%; height: 17%; border-radius: 50%; background: radial-gradient(closest-side, rgb(18 38 14 / 0.72) 35%, rgb(18 38 14 / 0.38) 65%, transparent); } /* its soft shadow on the pad */
 .puppet { position: absolute; inset: 0; }
 .puppet img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
 .p-act, .p-lean, .p-breath { position: absolute; inset: 0; transform-origin: var(--feet-x) var(--feet-y); pointer-events: none; }
 .p-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-.p-white { position: absolute; border-radius: 50%; background: #FBF5E4; translate: -50% -50%; }
-.p-white-left { left: 42.15%; top: 25.33%; width: 13.3%; height: 13.2%; }
-.p-white-right { left: 68.28%; top: 23.8%; width: 10%; height: 12.3%; }
-.p-pupil { position: absolute; image-rendering: pixelated; }
-.p-pupil-left { left: 42.15%; top: 25.33%; width: 6.91%; }
-.p-pupil-right { left: 68.28%; top: 23.8%; width: 4.79%; }
-.p-mouth, .p-lids-half, .p-lids-shut, .p-lids-joy, .p-tongue, .p-zs, .p-sparkles, .p-ring { opacity: 0; }
+.p-pupil { position: absolute; }
+.p-pupil-left { left: 40.92%; top: 28.61%; width: 6.45%; }
+.p-pupil-right { left: 65.87%; top: 27.56%; width: 5.18%; }
+.p-mouth, .p-lids-half, .p-lids-shut, .p-lids-joy, .p-tongue, .p-zs { opacity: 0; }
 .puppet[data-eyes="half"] .p-lids-half, .puppet[data-eyes="shut"] .p-lids-shut { opacity: 1; }
 .p-breath { animation: p-breath 1.83s ease-in-out infinite alternate; }
 @keyframes p-breath { from { transform: scale(1, 1); } to { transform: scale(0.993, 1.02); } }
-.p-question { position: absolute; left: 79.2%; top: 9.7%; width: 4.8%; image-rendering: pixelated; transform: scale(0); }
-.p-zs { position: absolute; left: 72.7%; top: 1.2%; width: 16%; image-rendering: pixelated; }
-/* the tongue: a strip that stretches from the mouth to the fly, and its round tip */
-.p-tongue { position: absolute; left: 56.38%; top: 43.62%; width: 54.9%; height: 3.2%; margin-top: -1.6%; transform-origin: 0 50%; rotate: -0.46rad; }
-.p-strip { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 50%; transform: scaleX(0); image-rendering: pixelated; }
-.p-tip { position: absolute; left: 0; top: -33%; width: 9.7%; height: 167%; transform: translateX(-50%); image-rendering: pixelated; }
-.p-sparkles { position: absolute; inset: 0; transform-origin: 55.2% 25.3%; }
-.p-sparkles i { position: absolute; width: 3.2%; aspect-ratio: 1; background: #FFE08A; rotate: 45deg; translate: -50% -50%; }
-.p-sparkles i:nth-child(1) { left: 23.3%; top: 14.7%; }
-.p-sparkles i:nth-child(2) { left: 44.6%; top: 4%; scale: 1.3; }
-.p-sparkles i:nth-child(3) { left: 71.2%; top: 5.8%; scale: 0.85; }
-.p-sparkles i:nth-child(4) { left: 88.9%; top: 18.2%; scale: 1.15; }
-.p-ring { position: absolute; left: -21%; top: 72%; width: 139%; height: 40%; border: 3px solid #D9F6F5; border-radius: 50%; pointer-events: none; }
+.p-question, .p-zs { font-family: var(--round); font-weight: 800; line-height: 1; color: #FFF6DF; text-shadow: 0 1px 0 #7A5A33, 0 2px 0 #5F4325, 0 4px 6px rgb(20 40 20 / 0.5); }
+.p-question { position: absolute; left: 82%; top: 5%; font-size: 2.6rem; transform: scale(0); }
+.p-zs { position: absolute; left: 76%; top: 2%; width: 20%; height: 18%; }
+.p-zs i { position: absolute; font-style: normal; font-size: 1.1rem; left: 0; bottom: 0; }
+.p-zs i:nth-child(2) { font-size: 1.5rem; left: 26%; bottom: 32%; }
+.p-zs i:nth-child(3) { font-size: 2rem; left: 58%; bottom: 66%; }
+/* the tongue: a wet strip that stretches from the mouth to the fly, and its round tip */
+.p-tongue { position: absolute; left: 51.6%; top: 46%; width: 56%; height: 2.8%; margin-top: -1.4%; transform-origin: 0 50%; rotate: -0.6rad; }
+.p-strip { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); border-radius: 0 50% 50% 0; background: linear-gradient(#F2A49B, #DB6E6C 35%, #B9484F 80%, #8E3440); }
+.p-tip { position: absolute; left: 0; top: -45%; width: 10%; height: 190%; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 60% 25%, #FFD3CB 0 8%, #E88482 22%, #C2525A 70%, #96394A); }
 /* the places to tap: the frog, and the pad around it */
 .p-tummy, .p-pad { position: absolute; border-radius: 45%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .p-tummy { left: 9%; top: 9%; width: 80%; height: 82%; }
 .p-pad { left: -18%; top: 72%; width: 133%; height: 36%; }
 /* the fly, beside the frog's head, wandering a little */
-.p-fly { position: absolute; left: 107.2%; top: 18.6%; width: 19.15%; aspect-ratio: 36 / 33; translate: -50% -50%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.p-fly { position: absolute; left: 98%; top: 14%; width: 15%; aspect-ratio: 240 / 244; translate: -50% -50%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .p-fly::after { content: ""; position: absolute; inset: -30%; } /* a bigger place to tap than the fly itself */
 .p-wander { position: absolute; inset: 0; animation: p-wander 4.3s ease-in-out infinite; }
-.p-wander img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.p-wander img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px rgb(20 40 20 / 0.3)); }
 .p-up { animation: flap 0.14s steps(1) infinite; }
 .p-down { animation: flap 0.14s steps(1) infinite reverse; }
 @keyframes p-wander { 0%, 100% { translate: 0 0; } 25% { translate: 15% -14%; } 50% { translate: -4% 12%; } 75% { translate: -13% -10%; } }
@@ -164,7 +159,7 @@ h2:focus { outline: none; }
   0%, 12.5% { transform: scale(0); animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1.5); }
   30%, 85% { transform: scale(1); animation-timing-function: ease-in; } 97.5%, 100% { transform: scale(0); } }
 
-/* a tap on the fly: the tongue, a gulp, a happy face and sparkles; a new fly comes back */
+/* a tap on the fly: the tongue, a gulp, a happy face; a new fly comes back */
 .puppet.catching .p-act { animation: p-gulp 2.17s; }
 .puppet.catching .p-mouth { animation: p-catch-mouth 2.17s steps(1); }
 .puppet.catching .p-tongue { animation: p-catch-tongue 2.17s steps(1); }
@@ -172,7 +167,6 @@ h2:focus { outline: none; }
 .puppet.catching .p-tip { animation: p-tip 2.17s; }
 .puppet.catching .p-fly { animation: p-eaten 2.17s; pointer-events: none; }
 .puppet.catching .p-lids-joy { animation: p-joy 2.17s steps(1); }
-.puppet.catching .p-sparkles { animation: p-sparkles 2.17s; }
 .puppet.catching .p-lids-half, .puppet.catching .p-lids-shut { opacity: 0; }
 @keyframes p-gulp {
   0% { transform: scale(1, 1); } 6.2% { transform: scale(1.03, 0.95); } 10.8% { transform: scale(0.985, 1.03); }
@@ -184,21 +178,17 @@ h2:focus { outline: none; }
   11.5%, 13.8% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); } 20.8%, 100% { transform: scaleX(0); } }
 @keyframes p-tip {
   0%, 6.2% { transform: translateX(-50%); animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1); }
-  11.5%, 13.8% { transform: translateX(983%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); } 20.8%, 100% { transform: translateX(-50%); } }
+  11.5%, 13.8% { transform: translateX(945%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); } 20.8%, 100% { transform: translateX(-50%); } }
 @keyframes p-eaten {
   0%, 13.8% { transform: translate(0, 0); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-  20% { opacity: 1; } 20.8% { transform: translate(-265%, 143%); opacity: 0; }
+  20% { opacity: 1; } 20.8% { transform: translate(-309%, 210%); opacity: 0; }
   20.9%, 64.6% { transform: translate(139%, -242%); opacity: 0; } 64.7% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.4, 0.4, 1); }
   98.5%, 100% { transform: translate(0, 0); opacity: 1; } }
 @keyframes p-joy { 0% { opacity: 0; } 21.5% { opacity: 1; } 67.7%, 100% { opacity: 0; } }
-@keyframes p-sparkles {
-  0%, 27.6% { opacity: 0; transform: scale(0.5); animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
-  27.7%, 43% { opacity: 1; } 57%, 100% { opacity: 0; transform: scale(1.15); } }
 
-/* a tap on the lily pad (and the hello, when the screen opens): a hop, and the water rings around the pad */
+/* a tap on the lily pad (and the hello, when the screen opens): a hop (water.js draws the rings around the pad) */
 .puppet.hop .p-act { animation: p-hop 1.43s; }
 .puppet.hop .p-mouth, .puppet.hop .p-lids-joy { animation: p-hop-face 1.43s steps(1); }
-.puppet.hop .p-ring { animation: p-ring 1.43s ease-out; }
 .living:has(.hop)::before { animation: p-shadow 1.43s ease-in-out; }
 @keyframes p-hop {
   0% { transform: translateY(0) scale(1, 1); }
@@ -209,7 +199,6 @@ h2:focus { outline: none; }
   65% { transform: translateY(0) scale(1.09, 0.86); } 79% { transform: translateY(0) scale(0.985, 1.03); }
   90%, 100% { transform: translateY(0) scale(1, 1); } }
 @keyframes p-hop-face { 0% { opacity: 0; } 17% { opacity: 1; } 84%, 100% { opacity: 0; } }
-@keyframes p-ring { 0%, 58% { opacity: 0; transform: scale(0.95); } 60% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.16); } }
 @keyframes p-shadow { 0%, 15%, 58%, 100% { scale: 1; opacity: 1; } 37% { scale: 0.55; opacity: 0.5; } }
 
 /* sixteen quiet seconds: a nap, with Zs, until the next touch */
@@ -349,14 +338,14 @@ h2:focus { outline: none; }
 
 /* The pixel button: a stepped outline, a lit top edge, and a thick lip it sinks into when pressed.
    Each kind of button only picks its colours. */
-.go, .ghost, .tile {
+.go, .ghost {
   --face: var(--cream); --lit: #fff; --lip: #C9BE97; --deep: 7px;
   position: relative; padding: 0.5rem 0.75rem calc(0.5rem + var(--deep)); border: 0; border-radius: 0;
   background: var(--face); color: var(--navy); line-height: 1.05; touch-action: manipulation;
   box-shadow: inset 0 3px 0 var(--lit), inset 0 calc(-1 * var(--deep)) 0 var(--lip),
     0 -3px 0 var(--night), 0 3px 0 var(--night), -3px 0 0 var(--night), 3px 0 0 var(--night), 0 8px 0 rgb(8 20 40 / 0.35);
 }
-.go:active, .ghost:active, .tile:active { translate: 0 4px; box-shadow: inset 0 3px 0 var(--lit), inset 0 -3px 0 var(--lip),
+.go:active, .ghost:active { translate: 0 4px; box-shadow: inset 0 3px 0 var(--lit), inset 0 -3px 0 var(--lip),
   0 -3px 0 var(--night), 0 3px 0 var(--night), -3px 0 0 var(--night), 3px 0 0 var(--night), 0 4px 0 rgb(8 20 40 / 0.35); }
 .go { --face: var(--pink); --lit: color-mix(in srgb, var(--pink) 55%, #fff); --lip: var(--pink-dark); --deep: 9px;
   width: 100%; color: var(--on-go); font-size: 1.75rem; }
@@ -373,42 +362,58 @@ h2:focus { outline: none; }
 
 /* ---------- start ---------- */
 
-/* The painted pond fills the screen; app.js (showHome) puts the frog on its lily pad, between the title and the dock. */
-.home { overflow: hidden; background: #2E6070; } /* the painting's deepest water, for a window taller than the picture */
+/* The pond fills the screen (a picture, and water.js moves its water); app.js (showHome) puts the frog on its lily pad,
+   between the title and the wooden signs. */
+.home { overflow: hidden; background: #1F4A57; font-family: var(--round); letter-spacing: 0; }
 .home .world { isolation: isolate; }
 .home .world img, .tree .world img { image-rendering: auto; transition: none; will-change: auto; }
-.home .world::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(14 30 52 / 0.55)); } /* deeper water behind the buttons */
+.home .water { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.home .water.on { opacity: 1; }
+.home .world::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgb(8 34 42 / 0.5)); pointer-events: none; } /* deeper water behind the signs */
 .home-pad { position: absolute; transform: translate(-50%, -42%); }
-.home-head { position: absolute; z-index: 3; left: 50%; top: 0.7rem; width: min(100% - 1.5rem, 24rem); translate: -50% 0; display: grid; justify-items: center; gap: 0.35rem; pointer-events: none; }
-.logo { display: block; width: min(58%, 14rem, 26dvh); height: auto; -webkit-user-drag: none; user-select: none; }
-.tagline { font-size: 1.4rem; font-weight: 400; line-height: 1.05; text-align: center; text-wrap: balance; color: #fff;
-  text-shadow: 2px 0 0 var(--navy), -2px 0 0 var(--navy), 0 2px 0 var(--navy), 0 -2px 0 var(--navy), 2px 2px 0 var(--navy), -2px 2px 0 var(--navy), 2px -2px 0 var(--navy), -2px -2px 0 var(--navy), 0 4px 0 var(--navy); }
-.dock { position: absolute; z-index: 3; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); translate: -50% 0; width: min(100% - 2rem, 32rem);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+.home-head { position: absolute; z-index: 3; left: 50%; top: 0.9rem; width: min(100% - 1.5rem, 24rem); translate: -50% 0; display: grid; justify-items: center; gap: 0.3rem; pointer-events: none; }
+.logo { display: block; width: min(56%, 14rem, 26dvh); height: auto; filter: drop-shadow(0 8px 10px rgb(24 32 12 / 0.45)); -webkit-user-drag: none; user-select: none; }
+.tagline { font-size: 1.12rem; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; color: #FFFBEE;
+  text-shadow: 0 1px 2px rgb(24 34 10 / 0.95), 0 0 6px rgb(24 34 10 / 0.75), 0 0 16px rgb(24 34 10 / 0.7); }
+
+/* The wooden signs: pictures of painted boards (design/real/cut.py), the words painted on them.
+   `--tall` is the height of a sign, `--deep` its thick wooden side, which it sinks into when pressed. */
+.dock { position: absolute; z-index: 3; left: 50%; bottom: calc(1.3rem + env(safe-area-inset-bottom)); translate: -50% 0; width: min(100% - 1.6rem, 32rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.95rem 0.6rem; }
 .dock:not(:has(.estimathon)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dock .go, .dock .ghost { grid-column: 1 / -1; }
-.dock .go { --deep: 11px; padding-top: 0.6rem; font-size: 3rem; line-height: 0.9; text-shadow: 0 3px 0 var(--pink-dark); }
-.dock .go:disabled { opacity: 1; translate: 0 4px; } /* pressed, while the frog leaps */
-.dock .go.long { font-size: 2.2rem; } /* "See my climb", and longer still in French */
-.dock .go small { display: block; margin-top: 0.4rem; font-size: 1.15rem; line-height: 1; text-shadow: none; }
-.dock .ghost { font-size: 1.15rem; padding-top: 0.3rem; }
-.tile { display: grid; justify-items: center; align-content: end; gap: 0.3rem; padding-left: 0.1rem; padding-right: 0.1rem; font-size: 1.2rem; white-space: nowrap; }
-.tile img { height: 2.6rem; width: auto; }
-.tile.estimathon { --face: #57C46F; --lit: #9BEBA6; --lip: var(--green-dark); }
-.tile.climbers { --face: var(--yellow); --lit: #FFEE9E; --lip: #C28A16; }
-.tile .secs { position: absolute; right: -0.3rem; top: -0.6rem; padding: 0.1rem 0.4rem 0.15rem; background: var(--navy); color: var(--yellow); font-size: 1rem; line-height: 1; }
+.dock .go, .tile, .home .me-chip { border: 0; background: none; box-shadow: none; color: #43291A; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 var(--deep) 0 #54331C) drop-shadow(0 6px 5px rgb(6 24 30 / 0.55)); transition: translate 0.09s ease-out, filter 0.09s ease-out; --deep: 7px; }
+.dock .go:active, .tile:active, .home .me-chip:active, .dock .go:disabled { translate: 0 calc(var(--deep) - 1px); filter: drop-shadow(0 1px 0 #54331C) drop-shadow(0 1px 2px rgb(6 24 30 / 0.6)) brightness(0.96); }
+.dock .go { --tall: 5.6rem; background: url("img/ui/board-pond.webp") 0 0 / 100% 100%; height: var(--tall); padding: 0 0 0.3rem; font-size: 2.5rem; font-weight: 800; line-height: 0.95;
+  color: #FFF7E6; text-shadow: 0 2px 0 rgb(80 20 30 / 0.55), 0 0 10px rgb(80 20 30 / 0.25); }
+[data-colour="reeds"] .dock .go { background-image: url("img/ui/board-reeds.webp"); }
+[data-colour="lotus"] .dock .go { background-image: url("img/ui/board-lotus.webp"); }
+[data-colour="dusk"] .dock .go { background-image: url("img/ui/board-dusk.webp"); }
+[data-colour="moon"] .dock .go { background-image: url("img/ui/board-moon.webp"); }
+[data-colour]:not([data-colour="pond"]) .dock .go { color: #3A2116; text-shadow: 0 1px 0 rgb(255 255 255 / 0.4); }
+.dock .go:disabled { opacity: 1; } /* pressed, while the frog leaps */
+.dock .go.long { font-size: 1.9rem; } /* "See my climb", and longer still in French */
+.dock .go small { display: block; margin-top: 0.1rem; font-size: 0.95rem; font-weight: 600; line-height: 1.1; }
+.dock .ghost { padding: 0.2rem; border: 0; background: none; box-shadow: none; color: #FFF7E6; font-size: 1.05rem; font-weight: 700; text-shadow: 0 1px 3px rgb(6 24 30 / 0.9); }
+.tile { --tall: 5.7rem; display: grid; justify-items: center; align-content: center; gap: 0.1rem; height: var(--tall); padding: 0 0.3rem 0.35rem; white-space: nowrap;
+  background: url("img/ui/tile-cream.webp") 0 0 / 100% 100%; font-size: 0.82rem; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 0 rgb(255 255 255 / 0.45); }
+.tile.estimathon { background-image: url("img/ui/tile-green.webp"); }
+.tile.climbers { background-image: url("img/ui/tile-honey.webp"); }
+.mark { display: flex; align-items: center; gap: 0.3rem; }
+.mark img { height: 2.5rem; width: auto; filter: drop-shadow(0 2px 2px rgb(50 30 10 / 0.4)); }
+.mark .secs { font-size: 1.05rem; font-weight: 800; }
 @media (max-height: 43rem) { /* a short phone: the frog needs the room */
-  .home-head { top: 0.4rem; gap: 0.1rem; }
-  .tagline { font-size: 1.15rem; }
-  .dock { bottom: calc(0.9rem + env(safe-area-inset-bottom)); row-gap: 0.8rem; }
-  .dock .go { font-size: 2.3rem; padding-top: 0.4rem; }
-  .dock .go.long { font-size: 1.8rem; }
-  .home .me-chip { width: 2.5rem; height: 2.5rem; top: 0.6rem; }
-  .home .me-chip.sound-chip { top: 3.6rem; width: 2.5rem; height: 2.2rem; padding: 0.2rem 0.4rem 0.5rem; }
-  .dock .go small { font-size: 1rem; margin-top: 0.2rem; }
-  .tile img { height: 1.9rem; }
+  .home-head { top: 0.5rem; gap: 0.1rem; }
+  .tagline { font-size: 0.95rem; }
+  .dock { bottom: calc(0.7rem + env(safe-area-inset-bottom)); gap: 0.75rem 0.5rem; }
+  .dock .go { --tall: 4.6rem; font-size: 2rem; }
+  .dock .go.long { font-size: 1.5rem; }
+  .dock .go small { font-size: 0.85rem; margin-top: 0; }
+  .tile { --tall: 4.7rem; }
+  .mark img { height: 1.8rem; }
 }
-@media (max-width: 22rem) { .tile { font-size: 1rem; } }
+@media (max-width: 22rem) { .tile { font-size: 0.78rem; } }
 .fine { font-size: 1.05rem; text-align: center; opacity: 0.8; }
 
 /* ---------- the climb: result and leaderboard ---------- */
@@ -470,9 +475,9 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 
 /* ---------- the pond: the frog on a lily pad, seen from above ---------- */
 
-.me-chip.pond-chip { left: auto; right: 0.8rem; } /* the same round button as the profile's, in the other corner */
-.me-chip.sound-chip { left: auto; right: 0.8rem; top: 4.6rem; width: 2.9rem; height: 2.7rem; padding: 0.35rem 0.4rem 0.6rem; color: var(--navy); } /* a smaller one under the lily pad */
-.sound-chip svg { display: block; width: 100%; height: 100%; }
+.me-chip.pond-chip { left: auto; right: 0.7rem; } /* the same round button as the profile's, in the other corner */
+.me-chip.sound-chip { left: auto; right: 0.7rem; top: 4.3rem; } /* and one under the lily pad */
+.sound-chip svg { display: block; width: 100%; height: 100%; padding: 4%; }
 .pond-screen .hud { pointer-events: none; }
 .pond-screen .hud > * { pointer-events: auto; }
 /* the water: paler where it is shallow in the middle, deeper at the banks */
@@ -501,10 +506,9 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 
 /* ---------- profile ---------- */
 
-/* the player's frog in the corner of the start screen: the way to the profile */
-.me-chip { position: absolute; left: 0.8rem; top: 0.8rem; z-index: 4; width: 2.9rem; height: 2.9rem; padding: 0.2rem 0.2rem 0.4rem; border: 0; background: var(--cream);
-  box-shadow: inset 0 -5px 0 #C9BE97, 0 -3px 0 var(--navy), 0 3px 0 var(--navy), -3px 0 0 var(--navy), 3px 0 0 var(--navy), 0 7px 0 rgb(8 20 40 / 0.35); }
-.me-chip:active { translate: 0 3px; }
+/* the round wooden buttons in the corners of the start screen */
+.me-chip { position: absolute; left: 0.7rem; top: 0.8rem; z-index: 4; width: 3.2rem; height: 3.2rem; padding: 0.6rem; }
+.home .me-chip { background: url("img/ui/icon-disc.webp") 0 0 / 100% 100%; --deep: 4px; }
 .me-chip img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .profile .stage { flex: none; height: 32%; min-height: 12rem; }
@@ -566,7 +570,7 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 .past .deck { overflow-y: auto; }
 
 /* The night (a supporter extra): the scenes darken and turn blue, and a few pixel stars come out. Made in code, no new pictures. */
-[data-night] .world img, [data-night] .home-pad, [data-night] .pond { filter: brightness(0.6) saturate(0.7); }
+[data-night] .world img, [data-night] .water, [data-night] .home-pad, [data-night] .pond { filter: brightness(0.6) saturate(0.7); }
 [data-night] .world::before, [data-night] .world::after { content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 [data-night] .world::before { background: #22307a; mix-blend-mode: multiply; opacity: 0.5; }
 [data-night] .world::after {
@@ -647,7 +651,8 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 
   /* a mouse can point: say what will answer */
   @media (hover: hover) {
-    .go:not(:disabled):hover, .ghost:hover, .tile:hover, .me-chip:hover { filter: brightness(1.06); }
+    .go:not(:disabled):hover, .ghost:hover { filter: brightness(1.06); }
+    .dock .go:not(:disabled):not(:active):hover, .tile:not(:active):hover, .home .me-chip:not(:active):hover { translate: 0 -2px; filter: drop-shadow(0 calc(var(--deep) + 2px) 0 #54331C) drop-shadow(0 8px 7px rgb(6 24 30 / 0.5)) brightness(1.07); }
     .link:hover, .choices button:hover { background: rgb(247 243 227 / 0.12); }
     .choices button[aria-pressed="true"]:hover { background: var(--yellow); }
     .widths button:not(.on):hover { background: #fff; }
@@ -746,17 +751,18 @@ a.note { display: block; color: var(--yellow); } /* the privacy link under "Sign
 /* ---------- Home on a computer: the frog on the left, the title and the dock on the right ---------- */
 @media (min-width: 56rem) and (min-height: 34rem) {
   .home-head { left: 74%; top: 1.8rem; width: min(42%, 34rem); gap: 0.6rem; }
-  .logo { width: min(80%, 24rem, 38dvh); }
-  .tagline { font-size: clamp(1.4rem, 3.4dvh, 2rem); }
-  .dock { left: 74%; bottom: 2.8rem; width: min(42%, 36rem); gap: 1.2rem 1rem; }
-  .dock .go { font-size: clamp(2.6rem, 6.5dvh, 4rem); }
-  .dock .go.long { font-size: clamp(2rem, 5dvh, 3rem); }
-  .dock .go small { font-size: 1.4rem; }
-  .tile { font-size: clamp(1.15rem, 2cqw + 0.6rem, 1.6rem); padding-top: 0.7rem; }
-  .tile img { height: clamp(2.2rem, 6dvh, 3.6rem); }
-  .home .me-chip { left: 1.5rem; top: 1.5rem; width: 3.6rem; height: 3.6rem; }
+  .logo { width: min(80%, 25rem, 42dvh); }
+  .tagline { font-size: clamp(1.2rem, 2.9dvh, 1.7rem); }
+  .dock { left: 74%; bottom: 2.4rem; width: min(43%, 36rem); gap: 0.9rem; }
+  .dock .go { --tall: clamp(6rem, 15dvh, 8.6rem); font-size: clamp(2.6rem, 6.4dvh, 3.9rem); }
+  .dock .go.long { font-size: clamp(1.9rem, 4.6dvh, 2.8rem); }
+  .dock .go small { font-size: clamp(1rem, 2.2dvh, 1.3rem); }
+  .tile { --tall: clamp(6rem, 14.5dvh, 8.4rem); font-size: clamp(1rem, 0.55rem + 0.75vw, 1.4rem); }
+  .mark img { height: clamp(2.5rem, 6.4dvh, 3.8rem); }
+  .mark .secs { font-size: 1.3rem; }
+  .home .me-chip { left: 1.5rem; top: 1.5rem; width: 4rem; height: 4rem; padding: 0.75rem; }
   .home .me-chip.pond-chip { left: auto; right: 1.5rem; }
-  .home .me-chip.sound-chip { left: auto; right: 1.5rem; top: 6rem; height: 3.2rem; }
+  .home .me-chip.sound-chip { left: auto; right: 1.5rem; top: 6rem; }
 }
 
 /* ---------- The result on a computer ----------

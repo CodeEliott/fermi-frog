@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:03:54.851135Z",
+    "display_name": "Nano Banana 3",
+    "id": "5f44a11b-a196-47cf-b74c-c3490c55520f",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120354_5f44a11b-a196-47cf-b74c-c3490c55520f_min.df166708992e1e4d920113d2bfd9d8c915fe470dc47ec214f9a1456c55187f15.webp",
+    "params": {
+      "aspect_ratio": "3:2",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1664,
+      "medias": [
+        {
+          "data": {
+            "id": "dc4eb504-73bd-48fa-ad0d-5c72a6c60972",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/dc4eb504-73bd-48fa-ad0d-5c72a6c60972.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "The small housefly of the attached picture, as a 3D animated feature film character, twice, side by side, on a fully transparent background, with a wide empty gap between them. Both have exactly the same size, same body, same pose, three-quarter view facing left, legs hanging as in flight: on the left, both wings raised up; on the right, both wings swept down. Dark blue-grey fuzzy body, big warm red compound eyes with a soft natural shine, thin translucent veined wings. Charming, not disgusting. Warm soft sunlight from the upper right. No motion blur, no outline, no shadow, no glow, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2496
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120354_5f44a11b-a196-47cf-b74c-c3490c55520f.6ef24fc19e81cda6c3dc96d94b8f9246e2140b5be05f74b06acb9961469b98c7.png",
+    "status": "completed"
+  }
+]

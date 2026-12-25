@@ -47,6 +47,7 @@ const PAGES = {
   '/sprites.js': ['sprites.js', 'text/javascript; charset=utf-8'],
   '/sheets.js': ['sheets.js', 'text/javascript; charset=utf-8'],
   '/sound.js': ['sound.js', 'text/javascript; charset=utf-8'],
+  '/water.js': ['water.js', 'text/javascript; charset=utf-8'],
   '/puppet.js': ['puppet.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
 };

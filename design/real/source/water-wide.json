@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:05:22.117006Z",
+    "display_name": "Nano Banana 3",
+    "id": "78c5eca7-b02e-4c12-8c25-dcf9e2abfdaf",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120522_78c5eca7-b02e-4c12-8c25-dcf9e2abfdaf_min.d072e1e13f717495bada997d12311e0e22859821899ab211a1d4e959aa0edca7.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "background": "opaque",
+      "batch_size": 1,
+      "height": 1530,
+      "medias": [
+        {
+          "data": {
+            "id": "0424c552-09b1-45cd-9a86-ee07d3f866d6",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/0424c552-09b1-45cd-9a86-ee07d3f866d6.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Turn the attached picture into an exact two-colour mask for compositing. Same framing, every shape at exactly the same place, pixel aligned. All the visible water surface of the pond (including its reflections, ripples and tiny floating specks) is flat pure white. Everything else is flat pure black: the tree, roots, bank, rocks, grass, sky, every reed and leaf, every flower, every lily pad with its rim, the big lily pad. Hard clean edges, no grey, no texture, no outlines.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2720
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120522_78c5eca7-b02e-4c12-8c25-dcf9e2abfdaf.ec3bc6786e3d2aa5efe483215f8cd9dc6bbf2b8ee475879b500279d26495061e.png",
+    "status": "completed"
+  }
+]

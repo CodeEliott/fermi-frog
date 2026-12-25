@@ -21,6 +21,7 @@
   const SHEETS = window.FERMI_SHEETS;
   const Sound = window.FermiSound;
   const Puppet = window.FermiPuppet;
+  const Water = window.FermiWater;
   const ROUND = C.ROUND;
   const STORE_KEY = 'fermi-frog:v1'; // boot.js reads the same key
   const FEET = 0.74; // where the frog's feet are in the scene, as a share of the scene's height (same as style.css)
@@ -480,7 +481,9 @@
     const pad = h('img', { class: 'home-pad', src: 'img/perch/pad.webp', alt: '', hidden: true }); // for a pond without a painted one
     const spot = h('div', { class: 'living' }, h('img', { src: 'img/puppet/still.webp', alt: '', draggable: 'false' }));
     // The living frog moves, looks and naps (puppet.js). Players who ask for less motion keep the still one.
-    const puppet = still ? null : Puppet.mount(spot, { sound: (name) => Sound.play(name), hello: !greeted });
+    // So does the water: rings spread where a finger touches it, and around the pad when the frog lands (water.js).
+    const water = still ? null : Water.mount(scenery);
+    const puppet = still ? null : Puppet.mount(spot, { sound: (name) => Sound.play(name), hello: !greeted, splash: () => water.splash() });
     greeted = true;
 
     const started = !!store.days[today] && !isDone(today);
@@ -493,29 +496,30 @@
     if (isDone(today)) fine += ' ' + T('end.midnight');
 
     const head = h('div', { class: 'home-head' },
-      h('img', { class: 'logo', src: 'img/ui/logo.webp', alt: '', draggable: 'false', width: '820', height: '522' }),
+      h('img', { class: 'logo', src: 'img/ui/logo-wood.webp', alt: '', draggable: 'false', width: '960', height: '633' }),
       h('h2', { class: 'tagline', text: T('home.tagline') }));
     const tile = (name, picture, text, onclick, extra) => h('button', { class: 'tile ' + name, type: 'button', onclick },
-      h('img', { src: picture, alt: '' }), text, extra);
+      h('span', { class: 'mark' }, h('img', { src: picture, alt: '' }), extra), text);
     const dock = h('div', { class: 'dock' },
       h('button', { class: 'go' + (label.length > 8 ? ' long' : ''), type: 'button', onclick: (e) => {
         if (!puppet) return startDaily();
         e.currentTarget.disabled = true; // one leap: a second tap must not start the round twice
+        water.leave();
         puppet.leap(startDaily);
       } }, label, h('small', { text: fine })),
-      tile('practice', 'img/puppet/still.webp', T('home.practice'), startPractice),
-      ESTIMATHON.length ? tile('estimathon', 'img/puppet/fly-up.webp', T('home.estimathon'), startEstimathon,
+      tile('practice', 'img/ui/icon-notepad.webp', T('home.practice'), startPractice),
+      ESTIMATHON.length ? tile('estimathon', 'img/ui/icon-stopwatch.webp', T('home.estimathon'), startEstimathon,
         h('span', { class: 'secs', text: T('home.estimathon.time') })) : null,
-      tile('climbers', 'img/badge/moon.webp', T('home.leaderboard'), showBoard),
+      tile('climbers', 'img/ui/icon-cup.webp', T('home.leaderboard'), showBoard),
       supports() ? ghost(T('home.past'), showPast) : null);
 
     const screen = h('div', { class: 'screen home' }, scenery, pad, spot,
-      // the player's frog, in the corner: the way to the profile
+      // the frog's face, in the corner: the way to the profile
       h('button', { class: 'me-chip', type: 'button', 'aria-label': T('home.profile'), title: T('home.profile'), onclick: () => showProfile() },
-        h('img', { src: face(profile.avatar), alt: '' })),
+        h('img', { src: 'img/puppet/face.webp', alt: '' })),
       // a lily pad in the other corner: the pond, on the whole screen
       h('button', { class: 'me-chip pond-chip', type: 'button', 'aria-label': T('home.pond'), title: T('home.pond'), onclick: showPond },
-        h('img', { src: 'img/pond/leaf-1.webp', alt: '' })),
+        h('img', { src: 'img/ui/icon-lily.webp', alt: '' })),
       soundChip(), head, dock);
 
     function layout() {
@@ -524,7 +528,8 @@
       const at = World.pondLayout({ width: screen.clientWidth, height: screen.clientHeight, wide,
         head: head.offsetTop + head.offsetHeight, dock: screen.clientHeight - dock.offsetTop });
       pad.hidden = World.buildPond(scenery, at, wide);
-      const size = at.frog * 1.29; // the picture has room around the frog
+      if (water) water.layout(pad.hidden ? at : null, wide);
+      const size = at.frog * 1.45; // the picture has room around the frog
       Object.assign(spot.style, { left: at.x + 'px', top: at.feet + 'px', width: size + 'px' });
       Object.assign(pad.style, { left: at.x + 'px', top: at.feet + 'px', width: size * 1.15 + 'px' });
     }

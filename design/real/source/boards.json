@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:02:10.02369Z",
+    "display_name": "Nano Banana 3",
+    "id": "085ab850-89f7-4957-bf3b-3a0254f80530",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120210_085ab850-89f7-4957-bf3b-3a0254f80530_min.b1a8761efb61633303641f3506cea53be381be3e4a44ad0c4c267a7cadf67d1e.webp",
+    "params": {
+      "aspect_ratio": "4:3",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 1752,
+      "medias": [
+        {
+          "data": {
+            "id": "cf789274-e54b-4a26-9a62-605af19cf02f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/cf789274-e54b-4a26-9a62-605af19cf02f.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "Game interface parts photographed straight from the front, on a fully transparent background, in the same 3D animated feature film look, light and materials as the attached picture. Two BLANK wooden sign boards, one above the other, far apart, not touching:\ntop: one very wide board, about 4 times wider than tall; bottom: one smaller board, about 1.3 times wider than tall.\nBoth are cut from one thick plank with softly rounded corners. The front face is painted with old matt WHITE paint, slightly worn, so the fine horizontal wood grain shows through softly; the paint is even and calm in the middle so that words can be put on it. All around, a bevelled edge of bare warm brown wood, and along the bottom the plank's thick bare wood side is visible, as if seen from very slightly below. A little real green moss grows on two corners of the edge only, never on the face.\nPerfectly straight front view, edges exactly horizontal and vertical, warm light from the upper right. No text, no letters, no symbols, no nails, no ropes, no shadow on the ground, no glow.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2336
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120210_085ab850-89f7-4957-bf3b-3a0254f80530.a6cab93620e7b71f4254c382ada775f55215657231cf3ea3f1800ef95346c9a1.png",
+    "status": "completed"
+  }
+]

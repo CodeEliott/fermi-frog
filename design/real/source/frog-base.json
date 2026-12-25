@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-25T12:02:15.066193Z",
+    "display_name": "Nano Banana 3",
+    "id": "fbeb6486-0783-4715-9f69-19c52614b9d1",
+    "job_type": "nano_banana_3",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120215_fbeb6486-0783-4715-9f69-19c52614b9d1_min.8fcc9b6dabfadc6dba051a9867ed4232bd25fcf865b0b2ed9e06e223d7856321.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background": "transparent",
+      "batch_size": 1,
+      "height": 2048,
+      "medias": [
+        {
+          "data": {
+            "id": "a3e9be06-bf59-422f-bcb3-6b55563ca5ba",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/a3e9be06-bf59-422f-bcb3-6b55563ca5ba.png"
+          },
+          "role": "image"
+        }
+      ],
+      "output_format": "png",
+      "prompt": "The frog of the attached picture alone, on a fully transparent background, as a 3D animated feature film character. Same character, same pose, three-quarter view facing right, sitting: chubby, moss green, pale cream-yellow belly, thin round brown wire glasses, holding a yellow pencil and a spiral notepad, webbed feet flat on the ground.\nBelievable materials: smooth moist amphibian skin with very fine bumps, slightly darker soft spots on the back and legs, soft light passing through the thin skin of fingers and toes, real wood pencil, real paper. Warm soft sunlight from the upper right, cool teal bounce light from the water on the left and underneath. Natural restrained greens, not neon, not plastic.\nIMPORTANT: both eyes are big round completely blank plain off-white eyeballs, softly shaded like porcelain: NO pupils, NO irises, NO reflections, no dots. The wire glasses have clear empty lenses with no glare and sit around the eyes. Mouth closed, calm slight smile.\nWhole body visible with an even margin all around. No lily pad, no ground, no shadow on the ground, no outline, no glow, no text.",
+      "reference_elements": [],
+      "resolution": "2k",
+      "thinking_level": "medium",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3KnrXWbzel3wMc0KHbQ0KI6wo3p/hf_20261225_120215_fbeb6486-0783-4715-9f69-19c52614b9d1.9f8b7e069a4e72e84215b7eaf2b4a96792831971b033fee418feb75d89fe02d3.png",
+    "status": "completed"
+  }
+]
